@@ -31,6 +31,8 @@ from pathlib import Path
 
 import yaml
 
+import collab as COLLAB_MOD
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site"
 DATA = ROOT / "data"
@@ -40,6 +42,7 @@ DOMAIN = SITE["domain"].rstrip("/")
 PUBS = json.loads((DATA / "publications.json").read_text("utf-8"))
 PAPERS = PUBS["papers"]
 BY_PMID = {p["pmid"]: p for p in PAPERS}
+COLLAB = COLLAB_MOD.analyse(PAPERS)
 TODAY = dt.date.today()
 esc = html.escape
 
@@ -48,7 +51,7 @@ esc = html.escape
 THEMES = [
     ("4D flow", "#3987e5", r"4d flow|four-dimensional|4-dimensional|flow cmr|flow mri|kinetic energy|vorte|haemodynamic force|hemodynamic force|streamline|phase.contrast|flow imaging"),
     ("Heart failure", "#d95926", r"heart failure|hfpef|hfref|filling pressure|wedge|pcwp|diastolic|pulmonary hypertension|congestion"),
-    ("Valve disease", "#199e70", r"valv|stenosis|regurgitation|tavi|tavr|mitral|tricuspid|transcatheter"),
+    ("Structural interventions", "#199e70", r"valv|stenosis|regurgitation|tavi|tavr|savr|mitral|tricuspid|transcatheter|edge-to-edge|teer|valve-in-valve|left atrial appendage|structural"),
     ("Artificial intelligence", "#c98500", r"artificial intelligence|deep learning|machine learning|neural network|automated|automatic|segmentation|\bai\b|convolutional"),
     ("Heart ageing", "#d55181", r"uk biobank|ageing|aging|age-related|age- and sex|older adults|elderly|sex differen|sex-specific|sex-related|women|healthy volunteers|normal values|reference values|reference ranges"),
     ("Atrial fibrillation", "#0ca30c", r"atrial fibrillation|arrhythm|ablation|electrophysiolog|left atri|atrial function|atrial strain"),
@@ -59,7 +62,7 @@ THEME_COLOUR = {t: c for t, c, _ in THEMES}
 THEME_BLURB = {
     "4D flow": "Following blood through every chamber and valve across the heartbeat.",
     "Heart failure": "Measuring pressure inside the heart without a catheter.",
-    "Valve disease": "Grading leaking and narrowed valves more precisely.",
+    "Structural interventions": "Valve disease and transcatheter treatment: who needs it, when, and how well it works.",
     "Artificial intelligence": "Automated analysis that turns hours of measurement into seconds.",
     "Heart ageing": "How the heart changes with age and sex, and what healthy looks like.",
     "Atrial fibrillation": "How the upper chambers, pressures and rhythm interact.",
@@ -123,6 +126,7 @@ LOGO = """<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="
 
 NAV = [("/", "Home"), ("/research.html", "Research"), ("/team.html", "Team"),
        ("/publications.html", "Publications"), ("/impact.html", "Impact"),
+       (None, "Network", [("/collaborators.html", "Collaborators worldwide"), ("/funders.html", "Funders"), ("/structural-interventions.html", "Structural interventions")]),
        ("/patients/", "Patients"),
        (None, "Study with us", [("/mres.html", "Masters of Research"), ("/phd.html", "PhD and fellowships")]),
        ("/blog/", "Blog"), ("/media.html", "Media"), ("/contact.html", "Contact")]
@@ -279,6 +283,43 @@ def shortcode(m: re.Match) -> str:
         return chip(arg)
     if kind == "clip":
         return clip(arg)
+    if kind == "countries":
+        rows = "".join(f'<tr><td>{esc(c["name"])}</td><td class="num">{c["papers"]}</td></tr>' for c in COLLAB["countries"])
+        return f'<table class="data-table"><thead><tr><th>Country</th><th class="num">Papers</th></tr></thead><tbody>{rows}</tbody></table>'
+    if kind == "institutions":
+        n = int(arg or 20)
+        rows = "".join(f'<tr><td>{esc(i["name"])}</td><td>{esc(i["country"])}</td><td class="num">{i["papers"]}</td></tr>' for i in COLLAB["institutions"][:n])
+        return f'<table class="data-table"><thead><tr><th>Institution</th><th>Country</th><th class="num">Papers</th></tr></thead><tbody>{rows}</tbody></table>'
+    if kind == "collab":
+        return str({"countries": len(COLLAB["countries"]), "international": COLLAB["international"],
+                    "institutions": len(COLLAB["institutions"]), "people": len(COLLAB["nodes"])}[arg])
+    if kind == "themecount":
+        return str(sum(1 for p in PAPERS if arg in p["themes"]))
+    if kind == "themecites":
+        return f'{sum(p["citations"] for p in PAPERS if arg in p["themes"]):,}'
+    if kind == "authorcount":
+        return str(sum(1 for p in PAPERS if arg in p["authors"]))
+    if kind == "authorpapers":
+        who, _, n = arg.partition(":")
+        ps = [p for p in PAPERS if who in p["authors"]][: int(n or 8)]
+        return '<ul class="papers">' + "".join(paper_li(p) for p in ps) + "</ul>"
+    if kind == "funders":
+        fp = dict(COLLAB["funders_papers"])
+        top = max(fp.values() or [1])
+        cards = []
+        for f in sorted(SITE["funder_profiles"], key=lambda f: -fp.get(f["match"], 0)):
+            n = fp.get(f["match"], 0) if f["match"] else 0
+            count = f'<span class="n">{n}<small>papers</small></span>' if n else ""
+            bar = f'<div class="bar" title="{n} papers acknowledge this funder"><i style="width:{max(3, 100 * n / top):.0f}%"></i></div>' if n else ""
+            cards.append(f'<div class="funder reveal">{count}<div class="mark" style="background:linear-gradient(135deg,{f["colour"]},#0d0607 160%)">{esc(f["short"])}</div>'
+                         f'<h3>{esc(f["name"])}</h3><p>{esc(f["note"])}</p>{bar}</div>')
+        return '<div class="funder-grid">' + "".join(cards) + "</div>"
+    if kind == "inst":
+        return str(next((i["papers"] for i in COLLAB["institutions"] if i["name"] == arg), 0))
+    if kind == "country":
+        return str(next((c["papers"] for c in COLLAB["countries"] if c["name"] == arg), 0))
+    if kind == "funderpapers":
+        return str(dict(COLLAB["funders_papers"]).get(arg, 0))
     if kind == "topcited":
         ps = sorted(PAPERS, key=lambda p: -p["citations"])[: int(arg or 8)]
         return "".join(f'<li><a href="{paper_url(p)}" target="_blank" rel="noopener">{esc(p["title"])}</a> <i>{esc(p["journal"])}</i> {p["year"]}. <b>{p["citations"]:,}</b> citations.</li>' for p in ps)
@@ -354,14 +395,14 @@ def head(meta: dict) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.classList.add('js')</script>
 <title>{esc(meta['title'])}</title>
-<meta name="description" content="{esc(meta['description'])}">
+<meta name="description" content="{esc(render(meta['description']))}">
 <link rel="canonical" href="{canon}">
 <meta name="theme-color" content="#0d0607">
 <meta name="author" content="Norwich 4D Lab">
 <meta property="og:type" content="{meta.get('ogtype', 'website')}">
 <meta property="og:site_name" content="Norwich 4D Lab">
 <meta property="og:title" content="{esc(meta['title'])}">
-<meta property="og:description" content="{esc(meta['description'])}">
+<meta property="og:description" content="{esc(render(meta['description']))}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="{img}">
 <meta property="og:locale" content="en_GB">
@@ -444,11 +485,11 @@ def publications_page() -> tuple[dict, str]:
     meta = {"title": f"Publications: {STATS['papers']} papers in cardiac MRI and 4D flow | Norwich 4D Lab",
             "description": f"All {STATS['papers']} peer-reviewed papers from Dr Pankaj Garg and the Norwich 4D Lab: 4D flow MRI, heart failure, valve disease and AI. Updated daily from PubMed.",
             "path": "publications.html",
-            "head": '<script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>'}
+            "head": '<script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script><script src="/static/js/altmetric.js?v=' + BUILD_ID + '" defer></script>'}
     body = f"""<section class="page-hero"><canvas aria-hidden="true"></canvas><div class="wrap">
 <span class="eyebrow">Publications</span><h1>{STATS['papers']} papers, and counting</h1>
 <p class="lead">Every paper in Dr Pankaj Garg's PubMed bibliography, refreshed automatically each day. Citation counts come from OpenAlex; the coloured rings are live Altmetric attention badges.</p>
-<div class="stat-row"><div><b data-count="{STATS['papers']}">{STATS['papers']}</b><span>papers</span></div><div><b data-count="{STATS['citations']}">{STATS['citations']:,}</b><span>citations</span></div><div><b data-count="{STATS['hindex']}">{STATS['hindex']}</b><span>h-index</span></div><div><b data-count="{STATS['top10']}">{STATS['top10']}</b><span>in the top 10% of their field</span></div></div>
+<div class="stat-row"><div><b data-count="{STATS['papers']}">{STATS['papers']}</b><span>papers</span></div><div><b data-count="{STATS['citations']}">{STATS['citations']:,}</b><span>citations</span></div><div><b data-count="{STATS['hindex']}">{STATS['hindex']}</b><span>h-index</span></div><div><b data-count="{STATS['top10']}">{STATS['top10']}</b><span>in the top 10% of their field</span></div><div hidden><b id="alt-total" style="color:var(--gold2)">…</b><span>Altmetric attention (live)</span></div></div>
 </div></section>
 <section class="section"><div class="wrap">
 <div class="filters" role="search">
@@ -499,7 +540,7 @@ def impact_data() -> dict:
             row.append(run)
         surface.append(row)
     pts = [{"t": p["title"], "j": p["journal"], "y": p["year"], "d": p["date"], "c": p["citations"],
-            "th": p["theme"], "u": paper_url(p)} for p in PAPERS if p["year"]]
+            "th": p["theme"], "u": paper_url(p), "pm": p["pmid"]} for p in PAPERS if p["year"]]
     hist = []
     hf = DATA / "metrics_history.csv"
     if hf.exists():
@@ -596,7 +637,7 @@ def main() -> None:
     POSTS = blog_posts()
     for p in POSTS:
         p["theme_key"] = {"4D flow": "4D flow", "Heart failure": "Heart failure", "Heart ageing": "Heart ageing",
-                          "Valve disease": "Valve disease", "Artificial intelligence": "Artificial intelligence",
+                          "Valve disease": "Structural interventions", "Artificial intelligence": "Artificial intelligence",
                           "Atrial fibrillation": "Atrial fibrillation", "Coronary disease": "Coronary disease",
                           "Tissue mapping": "Tissue mapping", "Right heart": "Heart failure",
                           "Women's hearts": "Heart ageing"}.get(p.get("theme", ""), "")
@@ -614,6 +655,7 @@ def main() -> None:
         m, b = blog_post_page(p); write(m["path"], page(m, b)); urls.append((m["path"], p["date"]))
 
     (OUT / "static" / "data").mkdir(parents=True, exist_ok=True)
+    (OUT / "static" / "data" / "collab.json").write_text(json.dumps(COLLAB, ensure_ascii=False), "utf-8")
     (OUT / "static" / "data" / "impact.json").write_text(json.dumps(impact_data(), ensure_ascii=False), "utf-8")
     write("feed.xml", feed())
     write("llms.txt", llms_txt())

@@ -1,4 +1,4 @@
-<!--{"title": "Research impact: citations and attention in 3D | Norwich 4D Lab", "description": "Cumulative research impact of the Norwich 4D Lab: papers, citations and attention growing over time, explored in interactive 3D charts. Updated automatically every day.", "path": "impact.html", "head": "<script src=\"https://cdn.plot.ly/plotly-gl3d-2.35.2.min.js\" defer></script><script src=\"/static/js/impact.js\" defer></script>"}-->
+<!--{"title": "Research impact: citations and attention in 3D | Norwich 4D Lab", "description": "Cumulative research impact of the Norwich 4D Lab: papers, citations and attention growing over time, explored in interactive 3D charts. Updated automatically every day.", "path": "impact.html", "head": "<script src=\"https://cdn.plot.ly/plotly-gl3d-2.35.2.min.js\" defer></script><script src=\"/static/js/impact.js\" defer></script><script src=\"/static/js/altmetric.js\" defer></script>"}-->
 <section class="page-hero"><canvas aria-hidden="true"></canvas><div class="wrap">
 <span class="eyebrow">Research impact</span><h1>Impact that keeps compounding</h1>
 <p class="lead">Every chart on this page is cumulative: a citation earned in 2016 still counts today. The data are read from PubMed and OpenAlex every morning, and a daily snapshot is stored so growth can be tracked from day to day.</p>
@@ -24,10 +24,18 @@
 <div class="chart reveal" style="margin-top:22px"><h3>Daily tracker</h3><p class="sub" id="tracker-sub">Total citations recorded each morning since tracking began</p><div id="tracker" class="plot2d"></div></div>
 </div></section>
 
-<section class="section alt"><div class="wrap grid-2" style="align-items:start">
-<div class="reveal"><span class="eyebrow">Attention</span><h2>Beyond citations</h2>
-<p class="lead">Research reaches people through news, policy and social media long before it is cited. Our research has appeared in more than 260 media stories in 36 countries.</p>
-<p>Each paper on the <a href="/publications.html">publications page</a> carries a live Altmetric badge showing its news, policy and social-media attention. <span id="alt-note">The total Altmetric attention score will appear here, and be tracked daily, once an Altmetric API key is added to the site's settings.</span></p></div>
-<div class="reveal d2"><h3>Most-cited papers</h3><table class="data-table" id="top-table"><thead><tr><th>Paper</th><th>Year</th><th class="num">Citations</th></tr></thead><tbody></tbody></table></div>
+<section class="section alt" id="altmetric"><div class="wrap">
+<div class="section-head reveal"><div><span class="eyebrow">Altmetric</span><h2>Attention beyond citations</h2></div><p>Altmetric tracks how often research is discussed in the news, cited in policy, posted about and saved. These figures are read live from the official Altmetric badge of every paper each time the page opens. <span id="alt-status" class="note">Reading Altmetric records…</span></p></div>
+<div class="alt-tiles" id="alt-tiles"></div>
+<div class="grid-2" style="align-items:start">
+<div class="chart"><h3>Attention, cumulative</h3><p class="sub">Altmetric score of all papers published up to each year</p><div id="alt-cum" class="plot2d"></div></div>
+<div class="chart"><h3>Where the attention comes from</h3><p class="sub">Mentions across all papers, by source</p><div id="alt-sources" class="plot2d"></div></div>
+</div>
+<div class="chart" style="margin-top:22px"><h3>The attention landscape</h3><p class="sub">Cumulative mentions by source and by the year the research was published. Drag to rotate.</p><div id="alt-3d" class="plot3d"></div></div>
+<div class="grid-2" style="align-items:start;margin-top:22px">
+<div class="chart"><h3>Most-discussed papers</h3><table class="data-table" id="alt-top"><thead><tr><th>Paper</th><th class="num">Altmetric</th></tr></thead><tbody></tbody></table></div>
+<div class="chart"><h3>Most-cited papers</h3><table class="data-table" id="top-table"><thead><tr><th>Paper</th><th>Year</th><th class="num">Citations</th></tr></thead><tbody></tbody></table></div>
+</div>
+<p class="note" style="margin-top:16px">Our research also featured in more than 260 media stories in 36 countries between 2020 and 2025. Altmetric data are provided by Altmetric.com.</p>
 </div></section>
 <p class="note wrap" style="padding:20px 0">Citations: OpenAlex, which counts citations from the scholarly literature it indexes and may differ from Google Scholar. Papers: My NCBI public bibliography. Themes are assigned automatically.</p>

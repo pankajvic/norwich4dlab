@@ -77,3 +77,15 @@ Shortcodes usable in any page: `[[pmid:123]]` citation chip, `[[clip:name]]` MRI
   Hilmar Spohr, Hosam Assadi and Zia Mehmood were on the old site and are now listed only as alumni or not at all.
 - The UK HFpEF Registry involvement mentioned on the heart-failure patient page.
 - Tom Newman's and Sam Jenkins's award entries come from the CV; check the wording.
+- **Gareth Matthews's CV** (a Gmail draft asking for it is waiting in pankajvic@gmail.com Drafts): his page
+  states only what is confirmed (Associate Professor in Electrophysiology, former NIHR Clinical Lecturer, BSCMR
+  Young Investigator Award 2023, research focus).
+- Captions on the two new photos: the London Valves photo names Alex Gall; the evening photo is captioned only
+  "Members of the 4D Lab" (tell me the event and names if you want them shown).
+
+## Altmetric, collaborators and funders
+- **Altmetric** figures on the Impact and Publications pages are read live, in the visitor's browser, from
+  the official Altmetric badges (the same data each badge displays). On 28 Nov 2026: total score 7,699 across
+  192 papers. A daily history needs an Altmetric API key (see Going live, step 3).
+- **Collaborators** (globe, network, institutions) and **funders** (papers acknowledging each funder) are
+  computed by `pipeline/collab.py` from PubMed affiliations and grant lists on every build.

@@ -30,7 +30,7 @@ pi:
 
 team:
   - {name: Dr Pankaj Garg, role: "Founder and Clinical Lead, 4D Lab", detail: "Associate Professor in Cardiovascular Medicine, UEA; Honorary Consultant Cardiologist, NNUH.", photo: head-pankaj.jpg, link: /pankaj-garg.html}
-  - {name: Dr Gareth Matthews, role: "Associate Professor in Electrophysiology", detail: "Associate Professor in Electrophysiology at UEA and consultant electrophysiologist at NNUH. Combines cardiac MRI with electroanatomical mapping to improve atrial fibrillation ablation.", photo: head-gareth.jpg}
+  - {name: Dr Gareth Matthews, role: "Associate Professor in Electrophysiology", detail: "Associate Professor in Electrophysiology at UEA. Combines cardiac MRI with electroanatomical mapping to improve atrial fibrillation ablation.", photo: head-gareth.jpg, link: /gareth-matthews.html}
   - {name: Dr Ciaran Grafton-Clarke, role: "BHF Clinical Research Training Fellow", detail: "PhD on pulmonary artery flow in pulmonary hypertension, funded by a British Heart Foundation fellowship.", photo: head-ciaran.jpg}
   - {name: Dr Alex Gall, role: "Research Fellow", detail: "PhD on right atrial flow in pulmonary hypertension, supported by an Edwards Lifesciences fellowship.", photo: head-alex.jpg}
   - {name: Dr Rui Li, role: "Research Associate", detail: "Cardiac MRI analysis, data handling and computational methods.", photo: head-rui.jpg}
@@ -109,3 +109,16 @@ media:
   reach: {mentions: 260, countries: 36, languages: 14, period: "2020 to 2025"}
 
 partners: [Philips Healthcare, Siemens Healthineers, GE HealthCare, Pie Medical Imaging, Medis Medical Imaging, Edwards Lifesciences, Anteris Technologies]
+
+# Funders page. "match" is the name used in PubMed grant lists (papers acknowledging the funder are counted
+# automatically); "grants" are the awards held by the lab, from Pankaj's CV.
+funder_profiles:
+  - {name: "Wellcome Trust", short: "W", colour: "#1f3a93", match: "Wellcome Trust", note: "Clinical Research Career Development Fellowship that founded the 4D Lab: non-invasive haemodynamics in HFpEF."}
+  - {name: "British Heart Foundation", short: "BHF", colour: "#c8102e", match: "British Heart Foundation", note: "Clinical Research Training Fellowship on pulmonary flow biomarkers in pulmonary hypertension, and earlier fellowships of co-authors."}
+  - {name: "National Institute for Health and Care Research", short: "NIHR", colour: "#193e72", match: "NIHR", note: "AI in Health and Care Award, the JET-AF trial, Research Capability Funding, clinical lectureships and academic clinical fellowships."}
+  - {name: "Medical Research Council", short: "MRC", colour: "#2c5f2d", match: "Medical Research Council", note: "Clinician scientist and programme support for co-authors' work on cardiac imaging."}
+  - {name: "Norfolk Heart Trust", short: "NHT", colour: "#b5121b", match: "Norfolk Heart Trust", note: "Fellowship support for aortic flow research in aortic stenosis and TAVI."}
+  - {name: "Edwards Lifesciences", short: "EW", colour: "#8a1538", match: "Edwards Lifesciences", note: "Research grant on the clinical relevance of right heart flow haemodynamics, and an Edwards fellowship."}
+  - {name: "Norfolk and Norwich University Hospitals", short: "NNUH", colour: "#005eb8", match: "", note: "Host trust: imaging, research radiography and clinical time for the 4D Lab, and the PREFER-CMR registry."}
+  - {name: "University of East Anglia", short: "UEA", colour: "#5b2c86", match: "", note: "Host university: the 4D Lab, its staff and its students at Norwich Medical School."}
+  - {name: "Sheffield Hospitals Charity", short: "SHC", colour: "#6d2077", match: "Sheffield Hospitals Charity", note: "Virtual models of coronary blood flow and myocardial ischaemia."}

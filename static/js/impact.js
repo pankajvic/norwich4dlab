@@ -61,5 +61,4 @@
   const tb = document.querySelector('#top-table tbody');
   d.points.slice().sort((a, b) => b.c - a.c).slice(0, 12).forEach(p => {
     const tr = document.createElement('tr'); tr.innerHTML = `<td><a href="${p.u}" target="_blank" rel="noopener">${p.t}</a></td><td>${p.y}</td><td class="num">${fmt(p.c)}</td>`; tb.appendChild(tr); });
-  if (d.altmetric_total) document.getElementById('alt-note').textContent = `Total Altmetric attention score across all papers: ${fmt(d.altmetric_total)}.`;
 })();

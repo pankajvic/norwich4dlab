@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PMIDS = {p["pmid"] for p in json.loads((ROOT / "data" / "publications.json").read_text("utf-8"))["papers"]}
 CLIPS = {f.stem for f in (ROOT / "static" / "media").glob("*.mp4")}
 BANNED = re.compile(r"\b(revolutionary|revolutionise|cutting-edge|game-changing|groundbreaking|ground-breaking|unprecedented|paradigm)\b", re.I)
-THEMES = {"4D flow", "Heart failure", "Heart ageing", "Valve disease", "Artificial intelligence", "Atrial fibrillation",
+THEMES = {"Structural interventions", "4D flow", "Heart failure", "Heart ageing", "Valve disease", "Artificial intelligence", "Atrial fibrillation",
           "Coronary disease", "Tissue mapping", "Right heart", "Women's hearts"}
 
 

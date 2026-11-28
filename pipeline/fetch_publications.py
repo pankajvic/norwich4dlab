@@ -81,12 +81,15 @@ def pubmed_records(pmids: list[str]) -> dict[str, dict]:
             abstract = " ".join(
                 ((t.get("Label") + ": ") if t.get("Label") else "") + "".join(t.itertext()).strip()
                 for t in a.findall("Abstract/AbstractText"))
-            authors = []
+            authors, affils = [], []
             for au in a.findall("AuthorList/Author"):
                 if au.findtext("CollectiveName"):
                     authors.append(au.findtext("CollectiveName"))
+                    affils.append([])
                 elif au.findtext("LastName"):
                     authors.append(f"{au.findtext('LastName')} {au.findtext('Initials') or ''}".strip())
+                    affils.append([" ".join("".join(x.itertext()).split()) for x in au.findall("AffiliationInfo/Affiliation")])
+            grants = sorted({(g.findtext("Agency") or "").strip() for g in a.findall("GrantList/Grant")} - {""})
             journal = a.findtext("Journal/ISOAbbreviation") or a.findtext("Journal/Title") or ""
             jfull = a.findtext("Journal/Title") or journal
             year = (a.findtext("Journal/JournalIssue/PubDate/Year")
@@ -113,6 +116,7 @@ def pubmed_records(pmids: list[str]) -> dict[str, dict]:
                 "journal": journal, "journal_full": jfull, "year": int(year) if year.isdigit() else None,
                 "month": month, "date": date, "doi": doi, "pmcid": pmcid or "",
                 "types": ptypes, "mesh": [m for m in mesh if m], "keywords": kws,
+                "affiliations": affils, "grants": grants,
             }
         time.sleep(0.4)
     return out

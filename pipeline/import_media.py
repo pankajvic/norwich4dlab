@@ -53,6 +53,8 @@ PHOTOS = {
     "lab-1.jpg": LABWEB / "20230609_112003.jpg",
     "lab-2.jpg": LABWEB / "20230613_091841.jpg",
     "lab-3.jpg": LABWEB / "20241020_192842.jpg",
+    "team-evening.jpg": ROOT / "source-photos" / "team-evening.jpg",
+    "london-valves-alex-gall.jpg": ROOT / "source-photos" / "london-valves-alex-gall.jpg",
 }
 
 
