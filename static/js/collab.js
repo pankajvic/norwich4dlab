@@ -1,69 +1,53 @@
-/* Collaborators: 3D globe of partner countries and a 3D co-author network.
+/* Collaborators: a 3D world map. Partner countries are shaded and carry a column whose
+   height is the number of shared papers; arcs run from Norwich to each partner.
    Data: /static/data/collab.json, rebuilt daily from PubMed affiliations. */
 (async () => {
   const d = await (await fetch('/static/data/collab.json')).json();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const max = Math.max(...d.countries.filter(c => c.name !== 'United Kingdom').map(c => c.papers));
-  const frac = n => Math.log(1 + n) / Math.log(1 + max);
-  const warm = t => `rgba(${255},${Math.round(70 + 150 * t)},${Math.round(80 - 30 * t)},`;
+  const fmt = n => n.toLocaleString('en-GB');
+  const byName = Object.fromEntries(d.countries.map(c => [c.name, c]));
+  const alias = { 'United States of America': 'United States', 'Republic of Serbia': 'Serbia' };
+  const abroad = d.countries.filter(c => c.name !== 'United Kingdom');
+  const max = Math.max(...abroad.map(c => c.papers));
+  const t = n => Math.log(1 + n) / Math.log(1 + max);            // 0..1, log so smaller partners stay visible
+  const shade = n => `rgba(255,${Math.round(110 + 120 * t(n))},${Math.round(90 - 40 * t(n))},`;
 
-  /* ---------- Globe ---------- */
-  const gEl = document.getElementById('globe');
-  if (gEl && window.Globe) {
-    const abroad = d.countries.filter(c => c.name !== 'United Kingdom');
-    const arcs = abroad.map(c => ({ startLat: d.home.lat, startLng: d.home.lng, endLat: c.lat, endLng: c.lng, c }));
-    const pts = d.countries.map(c => ({ ...c, home: c.name === 'United Kingdom' }));
-    const globe = Globe()(gEl)
-      .backgroundColor('rgba(0,0,0,0)')
-      .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-night.jpg')
-      .bumpImageUrl('https://unpkg.com/three-globe/example/img/earth-topology.png')
-      .showAtmosphere(true).atmosphereColor('#ff4d62').atmosphereAltitude(.18)
-      .arcsData(arcs)
-      .arcColor(a => [warm(frac(a.c.papers)) + '0.25)', warm(frac(a.c.papers)) + '0.95)'])
-      .arcStroke(a => .25 + 1.6 * frac(a.c.papers))
-      .arcAltitudeAutoScale(.45)
-      .arcDashLength(.45).arcDashGap(.15).arcDashAnimateTime(a => 4200 - 2400 * frac(a.c.papers))
-      .arcLabel(a => `<b>${a.c.name}</b><br>${a.c.papers} shared paper${a.c.papers > 1 ? 's' : ''}`)
-      .pointsData(pts).pointLat('lat').pointLng('lng')
-      .pointColor(p => p.home ? '#ffffff' : '#e8b04b')
-      .pointAltitude(p => p.home ? .02 : .01 + .12 * frac(p.papers))
-      .pointRadius(p => p.home ? .9 : .35 + .9 * frac(p.papers))
-      .pointLabel(p => `<b>${p.name}</b><br>${p.papers} paper${p.papers > 1 ? 's' : ''}${p.home ? ' (home)' : ''}`)
-      .ringsData([d.home]).ringColor(() => t => `rgba(255,77,98,${1 - t})`).ringMaxRadius(6).ringPropagationSpeed(2.5).ringRepeatPeriod(1100)
-      .labelsData([{ ...d.home, text: 'Norwich' }]).labelText('text').labelSize(1.1).labelDotRadius(.4).labelColor(() => '#ffffff').labelResolution(2);
-    globe.pointOfView({ lat: 35, lng: 30, altitude: 1.75 });
-    const ctl = globe.controls(); ctl.autoRotate = !reduce; ctl.autoRotateSpeed = .55; ctl.enableZoom = false;
-    const size = () => { globe.width(gEl.clientWidth); globe.height(gEl.clientHeight); };
-    size(); addEventListener('resize', size);
+  // simple 2D ranking beside the map: the clearest way to read the numbers
+  const list = document.getElementById('country-bars');
+  if (list) {
+    const top = d.countries.filter(c => c.name !== 'United Kingdom').slice(0, 14), m = top[0].papers;
+    list.innerHTML = '<div class="hbars">' + top.map(c => `<div class="hbar"><span>${c.name}</span><div><i style="width:${Math.max(2, 100 * c.papers / m)}%;background:#e8b04b"></i></div><b>${fmt(c.papers)}</b></div>`).join('') + '</div>';
   }
 
-  /* ---------- Co-author network ---------- */
-  const nEl = document.getElementById('network');
-  if (nEl && window.ForceGraph3D) {
-    // colour by country: fixed order, validated categorical slots; everything else grey
-    const order = ['United Kingdom', 'Netherlands', 'Singapore', 'United States', 'Germany', 'Switzerland', 'Italy', 'Sweden'];
-    const pal = ['#e66767', '#3987e5', '#c98500', '#199e70', '#9085e9', '#d55181', '#0ca30c', '#d95926'];
-    const col = c => pal[order.indexOf(c)] || '#8a7f80';
-    const lg = document.getElementById('net-legend');
-    const present = order.filter(c => d.nodes.some(n => n.country === c));
-    lg.innerHTML = present.map(c => `<span><i style="background:${col(c)}"></i>${c} (${d.nodes.filter(n => n.country === c).length})</span>`).join('') +
-      (d.nodes.some(n => !order.includes(n.country)) ? `<span><i style="background:#8a7f80"></i>Other</span>` : '');
-    const maxP = Math.max(...d.nodes.map(n => n.papers));
-    const g = ForceGraph3D()(nEl)
-      .backgroundColor('rgba(0,0,0,0)')
-      .graphData({ nodes: d.nodes.map(n => ({ ...n })), links: d.links.map(l => ({ ...l })) })
-      .nodeLabel(n => `<b>${n.id}</b><br>${n.papers} papers with the lab${n.country ? ' · ' + n.country : ''}`)
-      .nodeVal(n => 1 + 30 * (n.papers / maxP))
-      .nodeColor(n => n.id.startsWith('Garg P') ? '#ffffff' : col(n.country))
-      .nodeOpacity(.95).nodeResolution(14)
-      .linkWidth(l => Math.min(3, .2 + l.value / 8)).linkOpacity(.18).linkColor(() => '#ff8a97')
-      .linkDirectionalParticles(l => (l.value > 6 ? 1 : 0)).linkDirectionalParticleWidth(1.2).linkDirectionalParticleColor(() => '#ffd27a')
-      .d3VelocityDecay(.3).warmupTicks(60).cooldownTicks(120)
-      .enableNodeDrag(false);
-    g.d3Force('charge').strength(-70);
-    g.onEngineStop(() => g.zoomToFit(600, 40));
-    const size = () => { g.width(nEl.clientWidth); g.height(nEl.clientHeight); };
-    size(); addEventListener('resize', size);
-    if (!reduce) { let a = 0; setInterval(() => { a += .0025; const r = 520; g.cameraPosition({ x: r * Math.sin(a), z: r * Math.cos(a) }); }, 40); }
-  }
+  const el = document.getElementById('globe');
+  if (!el || !window.Globe) return;
+  const geo = await (await fetch('https://unpkg.com/globe.gl/example/datasets/ne_110m_admin_0_countries.geojson')).json();
+  const partner = f => byName[alias[f.properties.ADMIN] || f.properties.ADMIN];
+  const globe = Globe()(el)
+    .backgroundColor('rgba(0,0,0,0)')
+    .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-dark.jpg')
+    .showAtmosphere(true).atmosphereColor('#ff4d62').atmosphereAltitude(.2)
+    // land: every country outlined, partners shaded and slightly raised
+    .polygonsData(geo.features)
+    .polygonAltitude(f => partner(f) ? (f.properties.ADMIN === 'United Kingdom' ? .02 : .006 + .02 * t(partner(f).papers)) : .004)
+    .polygonCapColor(f => partner(f) ? (f.properties.ADMIN === 'United Kingdom' ? 'rgba(255,255,255,.85)' : shade(partner(f).papers) + '0.85)') : 'rgba(120,70,76,.55)')
+    .polygonSideColor(() => 'rgba(255,120,130,.15)')
+    .polygonStrokeColor(() => 'rgba(255,190,195,.25)')
+    .polygonLabel(f => { const c = partner(f); return c ? `<b>${c.name}</b><br>${fmt(c.papers)} shared paper${c.papers > 1 ? 's' : ''}` : f.properties.ADMIN; })
+    // columns: height = shared papers (also covers small countries such as Singapore)
+    .pointsData(abroad).pointLat('lat').pointLng('lng')
+    .pointAltitude(c => .05 + .6 * (c.papers / max)).pointRadius(c => .45 + .5 * t(c.papers))
+    .pointColor(c => shade(c.papers) + '1)').pointResolution(12)
+    .pointLabel(c => `<b>${c.name}</b><br>${fmt(c.papers)} shared paper${c.papers > 1 ? 's' : ''}`)
+    // arcs from Norwich
+    .arcsData(abroad.map(c => ({ startLat: d.home.lat, startLng: d.home.lng, endLat: c.lat, endLng: c.lng, c })))
+    .arcColor(a => [shade(a.c.papers) + '0.15)', shade(a.c.papers) + '0.8)']).arcStroke(a => .2 + .9 * t(a.c.papers))
+    .arcAltitudeAutoScale(.4).arcDashLength(.5).arcDashGap(.2).arcDashAnimateTime(3500)
+    .labelsData([{ ...d.home, text: 'Norwich' }].concat(abroad.slice(0, 6).map(c => ({ lat: c.lat, lng: c.lng, text: `${c.name} ${c.papers}` }))))
+    .labelText('text').labelSize(l => l.text === 'Norwich' ? 1.2 : .9).labelDotRadius(.3).labelColor(() => '#ffffff').labelAltitude(.02).labelResolution(2)
+    .ringsData([d.home]).ringColor(() => k => `rgba(255,77,98,${1 - k})`).ringMaxRadius(5).ringPropagationSpeed(2.5).ringRepeatPeriod(1200);
+  globe.pointOfView({ lat: 40, lng: 20, altitude: 1.9 });
+  const ctl = globe.controls(); ctl.autoRotate = !reduce; ctl.autoRotateSpeed = .45; ctl.enableZoom = true;
+  const size = () => { globe.width(el.clientWidth); globe.height(el.clientHeight); };
+  size(); addEventListener('resize', size);
 })();

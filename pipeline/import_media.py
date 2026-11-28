@@ -88,6 +88,12 @@ def main() -> None:
     for name, src in PHOTOS.items():
         if src.exists():
             photo(name, src)
+    # photos from the old Weebly team page: square crop on the face (centred), 600 px
+    for f in (ROOT / "source-photos" / "weebly").glob("*.*"):
+        im = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
+        w, h = im.size; side = min(w, h)
+        im = im.crop(((w - side) // 2, 0, (w - side) // 2 + side, side)).resize((600, 600), Image.LANCZOS)
+        im.save(OUT / f"head-{f.stem}.jpg", "JPEG", quality=84)
     heads = LABWEB / "team photos" / "headshots"
     for f in heads.glob("*.jp*g"):
         photo(f"head-{f.stem.lower()}.jpg", f, 600)

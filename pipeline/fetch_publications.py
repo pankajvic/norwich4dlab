@@ -206,7 +206,9 @@ def main() -> None:
         rows = list(csv.reader(hist.open(encoding="utf-8"))) if not new else []
         if not any(r and r[0] == today for r in rows):
             alt = [p["altmetric"] for p in papers if p.get("altmetric")]
-            w.writerow([today, len(papers), sum(p["citations"] for p in papers),
+            sch = DATA / "scholar.json"
+            total = json.loads(sch.read_text("utf-8"))["total"] if sch.exists() else sum(p["citations"] for p in papers)
+            w.writerow([today, len(papers), total,
                         round(sum(a["score"] for a in alt), 1) if alt else "",
                         sum(a["news"] for a in alt) if alt else "", sum(a["policy"] for a in alt) if alt else ""])
     print(f"Wrote {len(papers)} papers; {sum(p['citations'] for p in papers)} citations (OpenAlex)")

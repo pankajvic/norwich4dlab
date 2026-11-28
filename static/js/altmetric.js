@@ -70,6 +70,7 @@
     const sum = k => rows.reduce((a, r) => a + (+r.info[k] || 0), 0);
     const readers = rows.reduce((a, r) => a + (+(r.info.readers || {}).mendeley || 0), 0);
     status.textContent = `${rows.length} of ${d.points.length} papers have recorded online attention.`;
+    document.querySelectorAll('.alt-live').forEach(el => { el.textContent = fmt(el.dataset.k === 'news' ? sum('cited_by_msm_count') : total); });
     document.getElementById('alt-tiles').innerHTML = [
       [fmt(total), 'total Altmetric attention score'], [fmt(sum('cited_by_msm_count')), 'news stories'],
       [fmt(sum('cited_by_policies_count')), 'policy documents'], [fmt(sum('cited_by_tweeters_count') + sum('cited_by_bluesky_count')), 'people posting on X and Bluesky'],
@@ -77,7 +78,7 @@
     ].map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join('');
 
     const ink = '#f6ecec', muted = '#a88e90', grid = 'rgba(255,190,195,.12)';
-    const base = { paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { family: 'Inter, system-ui', color: ink, size: 12 },
+    const base = { margin: { l: 56, r: 16, t: 10, b: 36 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { family: 'Inter, system-ui', color: ink, size: 12 },
       hoverlabel: { bgcolor: '#1b0d10', bordercolor: '#ff8a97', font: { color: ink } } };
     const cfg = { displaylogo: false, responsive: true };
     // cumulative attention by the year each paper was published
@@ -92,18 +93,6 @@
     const srcMax = src.length ? src[src.length - 1][1] : 1;
     document.getElementById('alt-sources').innerHTML = '<div class="hbars">' + src.slice().reverse().map(([n, v]) =>
       `<div class="hbar"><span>${n}</span><div><i style="width:${Math.max(1.5, 100 * v / srcMax)}%"></i></div><b>${fmt(v)}</b></div>`).join('') + '</div>';
-    // 3D: cumulative mentions by source and publication year
-    const top = SOURCES.filter(([, k]) => sum(k) > 0).slice(0, 6);
-    const raw = top.map(([, k]) => { let r = 0; return years.map(y => (r += rows.filter(x => x.p.y === y).reduce((a, x) => a + (+x.info[k] || 0), 0))); });
-    const z = raw.map(r => r.map(v => Math.log10(1 + v))); // log scale, so news and policy are not flattened by social media
-    Plotly.newPlot('alt-3d', [{ type: 'surface', x: years, y: top.map((_, i) => i), z, showscale: false,
-      colorscale: [[0, '#1d0b04'], [.3, '#6b3a08'], [.65, '#c98500'], [1, '#ffe6a6']], customdata: raw.map((r, i) => r.map(v => [top[i][0], v])),
-      hovertemplate: '<b>%{customdata[0]}</b><br>papers to %{x}: %{customdata[1]:,} mentions<extra></extra>' }],
-      { ...base, margin: { l: 0, r: 0, t: 0, b: 0 }, scene: {
-        xaxis: { title: { text: 'Year published' }, color: muted, gridcolor: grid, showbackground: false },
-        yaxis: { title: { text: '' }, tickvals: top.map((_, i) => i), ticktext: top.map(t => t[0]), color: muted, gridcolor: grid, showbackground: false },
-        zaxis: { title: { text: 'Mentions (cumulative, log)' }, tickvals: [0, 1, 2, 3, 4], ticktext: ['0', '10', '100', '1,000', '10,000'], color: muted, gridcolor: grid, showbackground: false },
-        camera: { eye: { x: -1.25, y: -1.15, z: .6 } }, aspectratio: { x: 1.5, y: 1.1, z: .75 } } }, cfg);
     // top papers by attention, with their donuts
     const best = rows.sort((a, b) => b.info.score - a.info.score).slice(0, 10);
     document.querySelector('#alt-top tbody').innerHTML = best.map(r => `<tr><td><a href="${r.p.u}" target="_blank" rel="noopener">${r.p.t}</a><br><small style="color:var(--muted)">${r.p.j} ${r.p.y} · ${fmt(r.info.cited_by_msm_count || 0)} news · ${fmt(r.info.cited_by_policies_count || 0)} policy</small></td><td class="num">${fmt(r.info.score)}</td></tr>`).join('');

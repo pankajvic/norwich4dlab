@@ -30,7 +30,10 @@ pi:
 
 team:
   - {name: Dr Pankaj Garg, role: "Founder and Clinical Lead, 4D Lab", detail: "Associate Professor in Cardiovascular Medicine, UEA; Honorary Consultant Cardiologist, NNUH.", photo: head-pankaj.jpg, link: /pankaj-garg.html}
+  - {name: Dr Chris Sawh, role: "Clinical Lead for Invasive Haemodynamics", detail: "Interventional cardiologist trained in advanced coronary procedures in Sheffield and in invasive haemodynamics in Toronto. Leads right heart and pressure-volume loop studies at NNUH.", photo: head-chris-sawh.jpg}
   - {name: Dr Gareth Matthews, role: "Associate Professor in Electrophysiology", detail: "Associate Professor in Electrophysiology at UEA. Combines cardiac MRI with electroanatomical mapping to improve atrial fibrillation ablation.", photo: head-gareth.jpg, link: /gareth-matthews.html}
+  - {name: Dr Hilmar Spohr, role: "Consultant Radiologist, app development lead", detail: "Radiologist with interests in chest, cardiac and neuro-imaging. Developed the CMR Guide app for Android and iOS with the BSCMR.", photo: head-hilmar-spohr.jpg}
+  - {name: Dr Alisdair Ryding, role: "Consultant Interventional Cardiologist", detail: "Academic interventional cardiologist supporting the lab's invasive and coronary physiology research at NNUH."}
   - {name: Dr Ciaran Grafton-Clarke, role: "BHF Clinical Research Training Fellow", detail: "PhD on pulmonary artery flow in pulmonary hypertension, funded by a British Heart Foundation fellowship.", photo: head-ciaran.jpg}
   - {name: Dr Alex Gall, role: "Research Fellow", detail: "PhD on right atrial flow in pulmonary hypertension, supported by an Edwards Lifesciences fellowship.", photo: head-alex.jpg}
   - {name: Dr Rui Li, role: "Research Associate", detail: "Cardiac MRI analysis, data handling and computational methods.", photo: head-rui.jpg}
@@ -38,22 +41,15 @@ team:
   - {name: Victoria Underwood, role: "Imaging Research Administrator", detail: "Runs the administration of our imaging registries and studies.", photo: head-victoria.jpg}
   - {name: Isabel Wills, role: "Imaging Research Team", detail: "Supports recruitment and imaging research delivery.", photo: head-isabel.jpg}
   - {name: Kurian Thampi, role: "MRI Research Radiographer", detail: "Protocol development and translational cardiac MRI studies; Diploma in Advanced Medical Imaging.", photo: head-kurian.jpg}
+  - {name: Mike Shemko, role: "Head of Data Science, NNUH", detail: "Leads data science and digital transformation at NNUH, with expertise in applying artificial intelligence to healthcare.", photo: head-mike-shemko.jpg}
+  - {name: Bahman Kasmai, role: "Principal Clinical Scientist", detail: "Over 30 years developing clinical computer systems; leads image processing, quality assurance and research databases in NNUH Radiology.", photo: head-bahman-kasmai.jpg}
   - {name: David Hewson, role: "MRI Lead Radiographer", detail: "Led the development and optimisation of 4D flow imaging at NNUH and leads MRI safety.", photo: head-david.jpg}
 
-collaborators:
-  - {name: Dr Chris Sawh, role: "Clinical Lead for Invasive Haemodynamics, NNUH"}
-  - {name: Dr Alisdair Ryding, role: "Consultant Interventional Cardiologist, NNUH"}
 
-alumni:
-  - {name: Dr Hosamadin Assadi, note: "PhD 2022 (AI in CMR segmentation); UEA PGR Innovation Award 2024"}
-  - {name: Dr Zia Mehmood, note: "Norfolk Heart Trust fellowship; aortic flow in aortic stenosis and TAVI"}
-  - {name: Dr Gareth Archer, note: "PhD 2020 (secondary supervision), EurValve valvular flow models"}
-  - {name: Tiya Bali, note: "MRes 2025, distinction: sex differences in pressure-volume loops"}
-  - {name: Aradhai Bana, note: "MRes 2025, distinction: CMR-derived PCWP after myocardial infarction"}
-  - {name: Benjamin Fidock, note: "MRes 2018, distinction; Young Investigator Award, British Heart Valve Society 2019"}
-  - {name: Saul Crandon, note: "MRes 2017, distinction: diastolic assessment by 4D flow"}
-  - {name: Natasha Barker, note: "MRes 2018, distinction: right ventricular diastolic assessment by 4D flow"}
-  - {name: Rachel Johns, note: "MRes 2019, distinction: left ventricular filling pressure by CMR"}
+previous_fellows:
+  - {name: Dr Hosamadin Assadi, note: "PhD, AI for cardiac MRI analysis", photo: head-hosam-assadi.jpg}
+  - {name: Dr Zia Mehmood, note: "Aortic flow in aortic stenosis and TAVI", photo: head-zia-mehmood.jpg}
+  - {name: Dr Preethi Suresh, note: "Coronary flow and myocardial ischaemia", photo: head-preethi-suresh.jpg}
 
 # Lab and student awards. "lab: true" counts towards the lab's award tally.
 awards:
@@ -113,12 +109,12 @@ partners: [Philips Healthcare, Siemens Healthineers, GE HealthCare, Pie Medical 
 # Funders page. "match" is the name used in PubMed grant lists (papers acknowledging the funder are counted
 # automatically); "grants" are the awards held by the lab, from Pankaj's CV.
 funder_profiles:
-  - {name: "Wellcome Trust", short: "W", colour: "#1f3a93", match: "Wellcome Trust", note: "Clinical Research Career Development Fellowship that founded the 4D Lab: non-invasive haemodynamics in HFpEF."}
-  - {name: "British Heart Foundation", short: "BHF", colour: "#c8102e", match: "British Heart Foundation", note: "Clinical Research Training Fellowship on pulmonary flow biomarkers in pulmonary hypertension, and earlier fellowships of co-authors."}
-  - {name: "National Institute for Health and Care Research", short: "NIHR", colour: "#193e72", match: "NIHR", note: "AI in Health and Care Award, the JET-AF trial, Research Capability Funding, clinical lectureships and academic clinical fellowships."}
-  - {name: "Medical Research Council", short: "MRC", colour: "#2c5f2d", match: "Medical Research Council", note: "Clinician scientist and programme support for co-authors' work on cardiac imaging."}
-  - {name: "Norfolk Heart Trust", short: "NHT", colour: "#b5121b", match: "Norfolk Heart Trust", note: "Fellowship support for aortic flow research in aortic stenosis and TAVI."}
-  - {name: "Edwards Lifesciences", short: "EW", colour: "#8a1538", match: "Edwards Lifesciences", note: "Research grant on the clinical relevance of right heart flow haemodynamics, and an Edwards fellowship."}
-  - {name: "Norfolk and Norwich University Hospitals", short: "NNUH", colour: "#005eb8", match: "", note: "Host trust: imaging, research radiography and clinical time for the 4D Lab, and the PREFER-CMR registry."}
-  - {name: "University of East Anglia", short: "UEA", colour: "#5b2c86", match: "", note: "Host university: the 4D Lab, its staff and its students at Norwich Medical School."}
-  - {name: "Sheffield Hospitals Charity", short: "SHC", colour: "#6d2077", match: "Sheffield Hospitals Charity", note: "Virtual models of coronary blood flow and myocardial ischaemia."}
+  - {name: "Wellcome Trust", short: "W", colour: "#1f3a93", match: "Wellcome Trust", note: "Fellowship support that founded the 4D Lab."}
+  - {name: "British Heart Foundation", short: "BHF", colour: "#c8102e", match: "British Heart Foundation", note: "Clinical research training fellowships."}
+  - {name: "National Institute for Health and Care Research", short: "NIHR", colour: "#193e72", match: "NIHR", note: "Research awards, a clinical trial and academic training posts."}
+  - {name: "Medical Research Council", short: "MRC", colour: "#2c5f2d", match: "Medical Research Council", note: "Fellowship and programme support for our collaborative work."}
+  - {name: "Norfolk Heart Trust", short: "NHT", colour: "#b5121b", match: "Norfolk Heart Trust", note: "Local charity support for research fellowships."}
+  - {name: "Edwards Lifesciences", short: "EW", colour: "#8a1538", match: "Edwards Lifesciences", note: "Industry research partnership on right heart blood flow."}
+  - {name: "Norfolk and Norwich University Hospitals", short: "NNUH", colour: "#005eb8", match: "", note: "Our host hospital: imaging, research radiography and the PREFER-CMR registry."}
+  - {name: "University of East Anglia", short: "UEA", colour: "#5b2c86", match: "", note: "Our host university, at Norwich Medical School."}
+  - {name: "Sheffield Hospitals Charity", short: "SHC", colour: "#6d2077", match: "Sheffield Hospitals Charity", note: "Support for virtual models of coronary blood flow."}

@@ -351,3 +351,11 @@ lite-youtube iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .hbar div{height:12px;border-radius:4px;background:rgba(255,255,255,.05);overflow:hidden}
 .hbar i{display:block;height:100%;border-radius:0 4px 4px 0;background:#ff4d62}
 .hbar b{color:#fff;text-align:right;font-variant-numeric:tabular-nums}
+.fellows{display:flex;flex-wrap:wrap;gap:28px}
+.fellow{margin:0;display:flex;align-items:center;gap:16px;min-width:260px}
+.fellow img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--line2);filter:saturate(.9)}
+.fellow b{display:block;color:#fff}
+.fellow span{color:var(--muted);font-size:.88rem}
+.plot2d.tall{height:400px}
+.hbars a.hbar{color:inherit}
+.hbars a.hbar:hover span{color:#fff}

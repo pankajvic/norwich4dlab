@@ -26,6 +26,10 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
 
+      - name: Read citations from Google Scholar (keeps the last figures if blocked)
+        if: github.event_name != 'push'
+        run: python pipeline/fetch_scholar.py
+
       - name: Refresh publications and metrics
         if: github.event_name != 'push'
         env:

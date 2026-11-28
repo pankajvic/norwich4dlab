@@ -19,6 +19,7 @@ pulls citations (OpenAlex) and attention (Altmetric), publishes the next blog po
 
 ## Scripts
 ```
+python pipeline/fetch_scholar.py        # Google Scholar citations (total, by year, top 100 papers)
 python pipeline/fetch_publications.py   # My NCBI + PubMed + OpenAlex (+ Altmetric if ALTMETRIC_API_KEY set)
 python pipeline/publish_next_post.py    # move the next queued post to posts/ with today's date
 python pipeline/check_content.py        # guard: real PMIDs, valid clips, house style
@@ -89,3 +90,9 @@ Shortcodes usable in any page: `[[pmid:123]]` citation chip, `[[clip:name]]` MRI
   192 papers. A daily history needs an Altmetric API key (see Going live, step 3).
 - **Collaborators** (globe, network, institutions) and **funders** (papers acknowledging each funder) are
   computed by `pipeline/collab.py` from PubMed affiliations and grant lists on every build.
+
+## Citations
+Citations shown on the site are Google Scholar's (profile sLtSJawAAAAJ), read once a day. Scholar's robots
+rules allow the profile page but not paging, so per-paper counts come from Scholar for the 100 papers on the
+profile page and from OpenAlex for the rest. If Google blocks a run, the previous figures are kept.
+The site does not show an h-index or funding amounts (investigator's decision, 28 Nov 2026).
