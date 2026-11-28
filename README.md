@@ -101,5 +101,5 @@ The site does not show an h-index or funding amounts (investigator's decision, 2
 - data/press.yaml holds every news story (linked, with a headline snapshot from pipeline/capture_press.py),
   the BBC and UEA films, and broadcast or print coverage recorded by the UEA press office (listed, not linked).
   Add a story there, then run capture_press.py and build.py.
-- pipeline/photo_bokeh.py gives the team photo a portrait-lens look: nobody is removed or altered; only
-  the background is blurred (bokeh) and the light warmed (investigator's choice, 28 Nov 2026). It needs rembg: python -m venv .venv-photo, then .venv-photo/Scripts/pip install "rembg[cpu]" opencv-python-headless.
+- pipeline/photo_bokeh.py gives the team photo its final look: the original, top white strip trimmed,
+  with a subtle background blur only (investigator's choice, 28 Nov 2026). It needs rembg: python -m venv .venv-photo, then .venv-photo/Scripts/pip install "rembg[cpu]" opencv-python-headless.
