@@ -68,7 +68,6 @@ Shortcodes usable in any page: `[[pmid:123]]` citation chip, `[[clip:name]]` MRI
 6. Do the search-engine steps in `SEO.md`.
 
 ## Still to confirm (Pankaj)
-- Year and category of the **second NNUH Staff Award** (shown as 2025 in `data/site.yaml`).
 - **BBC links** (Look East or BBC News) to embed on the Media page: paste them under `media.broadcast`.
 - **Photographs** you want used (the home page uses you at the Siemens scanner; the portrait headshot
   is low resolution). Drop new photos into `D:\My Drive\PG MAIN\Norwich\UEA\4dlab website\` and re-run

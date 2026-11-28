@@ -53,7 +53,8 @@ previous_fellows:
 
 # Lab and student awards. "lab: true" counts towards the lab's award tally.
 awards:
-  - {year: 2025, title: "NNUH Staff Awards: winner (second win)", body: "Norfolk and Norwich University Hospitals", who: "4D Lab team", lab: true, highlight: true, confirm: "year and category of the second NNUH staff award"}
+  - {year: 2026, title: "Research and Innovation Award, NNUH Staff Awards", body: "Norfolk and Norwich University Hospitals (November 2026)", who: "4D Lab team", lab: true, highlight: true}
+  - {year: 2026, title: "Exceptional Congress Grant Award", body: "EAPCI Summit, Munich", who: "Dr Pankaj Garg"}
   - {year: 2024, title: "Best of the Best Select Presentation", body: "British Cardiovascular Society", who: "Tom Newman", student: true}
   - {year: 2024, title: "PGR Innovation Award", body: "University of East Anglia", who: "Dr Hosamadin Assadi", student: true}
   - {year: 2023, title: "Young Investigator Award", body: "British Society of Cardiovascular Magnetic Resonance", who: "Dr Gareth Matthews", student: true, highlight: true}
@@ -62,6 +63,7 @@ awards:
   - {year: 2022, title: "Silvia Pica Prize, runner-up", body: "Royal Society of Medicine, London", who: "Dr Ciaran Grafton-Clarke", student: true}
   - {year: 2022, title: "International Education Award", body: "NRI Society (UK), University of Oxford", who: "Dr Pankaj Garg"}
   - {year: 2021, title: "Young Investigator Award Select", body: "British Society of Echocardiography", who: "Sam Jenkins", student: true, highlight: true}
+  - {year: 2020, title: "Hind Rattan (Jewel of India) Award", body: "New Delhi, India", who: "Dr Pankaj Garg"}
   - {year: 2020, title: "Top Three Paper Award", body: "ESC Heart Failure", who: "Dr Pankaj Garg and colleagues", lab: true}
   - {year: 2020, title: "JCMR Gold Star Reviewer Award", body: "Journal of Cardiovascular Magnetic Resonance", who: "Dr Pankaj Garg"}
   - {year: 2019, title: "Young Investigator Award", body: "British Heart Valve Society, London", who: "Benjamin Fidock", student: true}
@@ -70,11 +72,13 @@ awards:
   - {year: 2019, title: "SmartHeart AI Travel Award", body: "Imperial College London", who: "Dr Pankaj Garg"}
   - {year: 2018, title: "Young Investigator Award finalist", body: "BSCMR / BSCI", who: "Dr Pankaj Garg"}
   - {year: 2018, title: "JCMR Gold Star Reviewer Award", body: "Journal of Cardiovascular Magnetic Resonance", who: "Dr Pankaj Garg"}
+  - {year: 2018, title: "IamScientist finalist", body: "UK school engagement (Wellcome funded)", who: "Dr Pankaj Garg"}
   - {year: 2018, title: "ESC Travel Award", body: "European Society of Cardiology", who: "Dr Pankaj Garg"}
   - {year: 2017, title: "Best CMR Paper", body: "Circulation: Cardiovascular Imaging, American Heart Association", who: "Dr Pankaj Garg", highlight: true}
   - {year: 2017, title: "Five-year Policy Strategic Award", body: "Philips Healthcare, the Netherlands", who: "Dr Pankaj Garg"}
   - {year: 2016, title: "Best Radiology Application Award", body: "AuntMinnie.com, USA", who: "CMR Pocket Guide app"}
   - {year: 2012, title: "Best Paper Award finalist", body: "International Congress of Cardiology, Hong Kong", who: "Dr Pankaj Garg"}
+  - {year: 2003, title: "Certificate of Excellence", body: "Moscow Medical Academy, Russia", who: "Dr Pankaj Garg"}
 
 funding:
   - {year: 2025, funder: "NIHR HTA", title: "JET-AF trial (co-PI, mentor)", amount: "£1.6 million"}

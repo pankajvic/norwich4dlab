@@ -662,7 +662,7 @@ def llms_txt() -> str:
     lines = [f"# Norwich 4D Lab", "", f"> {SITE['summary'].strip()}", "",
              f"Led by Dr Pankaj Garg ({SITE['pi']['honorifics']}), {SITE['pi']['role']}; {SITE['pi']['role2']}.",
              f"Publications: {STATS['papers']} peer-reviewed papers, {STATS['citations']:,} citations (Google Scholar, {SCHOLAR['fetched'] if SCHOLAR else PUBS['updated'][:10]}).",
-             "Awards: NNUH Staff Awards winners twice (Research Team Award 2022); student Young Investigator awards from BSCMR, BSE and the British Heart Valve Society.",
+             "Awards: NNUH Staff Awards winners twice (Research Team Award, November 2022; Research and Innovation Award, November 2026); student Young Investigator awards from BSCMR, BSE and the British Heart Valve Society.",
              "", "## Key pages", ""]
     for path, label in [("/", "Home"), ("/pankaj-garg.html", "Dr Pankaj Garg, cardiologist and 4D flow MRI researcher"),
                         ("/4d-flow-mri.html", "4D flow MRI in Norwich"), ("/research.html", "Research themes"),
