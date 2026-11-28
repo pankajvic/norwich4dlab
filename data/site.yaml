@@ -1,0 +1,111 @@
+# Everything on the site that is not a paper lives here. Edit, then rebuild
+# (or push: the daily job rebuilds). Items marked "confirm:" need Pankaj's check.
+
+domain: https://www.norwich4dlab.com
+name: Norwich 4D Lab
+tagline: Award-winning cardiovascular imaging research in Norwich
+summary: >-
+  The Norwich 4D Lab is an award-winning cardiovascular imaging and physiology
+  research group at the University of East Anglia and the Norfolk and Norwich
+  University Hospitals, led by Dr Pankaj Garg. We develop 4D flow MRI, cardiac
+  MRI and artificial-intelligence methods that measure how the heart pumps,
+  fills and ages, without invasive tests.
+
+socials:
+  - {label: "Norwich 4D Lab on X", url: "https://x.com/Norwich4DLab", icon: x, handle: "@Norwich4DLab"}
+  - {label: "Pankaj Garg on X", url: "https://x.com/HeartinMagnet", icon: x, handle: "@HeartinMagnet"}
+  - {label: "Publications on PubMed (My NCBI)", url: "https://www.ncbi.nlm.nih.gov/myncbi/1NQJa8wIuyFQa/bibliography/public/", icon: pubmed}
+  - {label: "ORCID", url: "https://orcid.org/0000-0002-5483-169X", icon: orcid}
+  - {label: "UEA research profile", url: "https://research-portal.uea.ac.uk/en/persons/pankaj-garg/", icon: uea}
+  - {label: "UEA 4D Lab page", url: "https://www.uea.ac.uk/groups-and-centres/metabolic-health/cardio-respiratory/4d-lab", icon: uea}
+
+pi:
+  name: Dr Pankaj Garg
+  honorifics: MD (Hons), PGCME, PhD, MRCP, FHEA, FESC, FRCP
+  role: Associate Professor in Cardiovascular Medicine, University of East Anglia
+  role2: Honorary Consultant Cardiologist, Norfolk and Norwich University Hospitals
+  photo: pankaj-garg.jpg
+  orcid: 0000-0002-5483-169X
+  gmc: "6077219"
+
+team:
+  - {name: Dr Pankaj Garg, role: "Founder and Clinical Lead, 4D Lab", detail: "Associate Professor in Cardiovascular Medicine, UEA; Honorary Consultant Cardiologist, NNUH.", photo: head-pankaj.jpg, link: /pankaj-garg.html}
+  - {name: Dr Gareth Matthews, role: "Associate Professor in Electrophysiology", detail: "Associate Professor in Electrophysiology at UEA and consultant electrophysiologist at NNUH. Combines cardiac MRI with electroanatomical mapping to improve atrial fibrillation ablation.", photo: head-gareth.jpg}
+  - {name: Dr Ciaran Grafton-Clarke, role: "BHF Clinical Research Training Fellow", detail: "PhD on pulmonary artery flow in pulmonary hypertension, funded by a British Heart Foundation fellowship.", photo: head-ciaran.jpg}
+  - {name: Dr Alex Gall, role: "Research Fellow", detail: "PhD on right atrial flow in pulmonary hypertension, supported by an Edwards Lifesciences fellowship.", photo: head-alex.jpg}
+  - {name: Dr Rui Li, role: "Research Associate", detail: "Cardiac MRI analysis, data handling and computational methods.", photo: head-rui.jpg}
+  - {name: Rebekah Girling, role: "Clinical Services Research Lead", detail: "Leads research delivery across the imaging studies.", photo: head-rebekah.jpg}
+  - {name: Victoria Underwood, role: "Imaging Research Administrator", detail: "Runs the administration of our imaging registries and studies.", photo: head-victoria.jpg}
+  - {name: Isabel Wills, role: "Imaging Research Team", detail: "Supports recruitment and imaging research delivery.", photo: head-isabel.jpg}
+  - {name: Kurian Thampi, role: "MRI Research Radiographer", detail: "Protocol development and translational cardiac MRI studies; Diploma in Advanced Medical Imaging.", photo: head-kurian.jpg}
+  - {name: David Hewson, role: "MRI Lead Radiographer", detail: "Led the development and optimisation of 4D flow imaging at NNUH and leads MRI safety.", photo: head-david.jpg}
+
+collaborators:
+  - {name: Dr Chris Sawh, role: "Clinical Lead for Invasive Haemodynamics, NNUH"}
+  - {name: Dr Alisdair Ryding, role: "Consultant Interventional Cardiologist, NNUH"}
+
+alumni:
+  - {name: Dr Hosamadin Assadi, note: "PhD 2022 (AI in CMR segmentation); UEA PGR Innovation Award 2024"}
+  - {name: Dr Zia Mehmood, note: "Norfolk Heart Trust fellowship; aortic flow in aortic stenosis and TAVI"}
+  - {name: Dr Gareth Archer, note: "PhD 2020 (secondary supervision), EurValve valvular flow models"}
+  - {name: Tiya Bali, note: "MRes 2025, distinction: sex differences in pressure-volume loops"}
+  - {name: Aradhai Bana, note: "MRes 2025, distinction: CMR-derived PCWP after myocardial infarction"}
+  - {name: Benjamin Fidock, note: "MRes 2018, distinction; Young Investigator Award, British Heart Valve Society 2019"}
+  - {name: Saul Crandon, note: "MRes 2017, distinction: diastolic assessment by 4D flow"}
+  - {name: Natasha Barker, note: "MRes 2018, distinction: right ventricular diastolic assessment by 4D flow"}
+  - {name: Rachel Johns, note: "MRes 2019, distinction: left ventricular filling pressure by CMR"}
+
+# Lab and student awards. "lab: true" counts towards the lab's award tally.
+awards:
+  - {year: 2025, title: "NNUH Staff Awards: winner (second win)", body: "Norfolk and Norwich University Hospitals", who: "4D Lab team", lab: true, highlight: true, confirm: "year and category of the second NNUH staff award"}
+  - {year: 2024, title: "Best of the Best Select Presentation", body: "British Cardiovascular Society", who: "Tom Newman", student: true}
+  - {year: 2024, title: "PGR Innovation Award", body: "University of East Anglia", who: "Dr Hosamadin Assadi", student: true}
+  - {year: 2023, title: "Young Investigator Award", body: "British Society of Cardiovascular Magnetic Resonance", who: "Dr Gareth Matthews", student: true, highlight: true}
+  - {year: 2023, title: "Top 10 papers in cardiovascular imaging", body: "European Heart Journal", who: "4D Lab", lab: true, highlight: true}
+  - {year: 2022, title: "Research Team Award, NNUH Staff Awards", body: "Norfolk and Norwich University Hospitals", who: "4D Lab team", lab: true, highlight: true}
+  - {year: 2022, title: "Silvia Pica Prize, runner-up", body: "Royal Society of Medicine, London", who: "Dr Ciaran Grafton-Clarke", student: true}
+  - {year: 2022, title: "International Education Award", body: "NRI Society (UK), University of Oxford", who: "Dr Pankaj Garg"}
+  - {year: 2021, title: "Young Investigator Award Select", body: "British Society of Echocardiography", who: "Sam Jenkins", student: true, highlight: true}
+  - {year: 2020, title: "Top Three Paper Award", body: "ESC Heart Failure", who: "Dr Pankaj Garg and colleagues", lab: true}
+  - {year: 2020, title: "JCMR Gold Star Reviewer Award", body: "Journal of Cardiovascular Magnetic Resonance", who: "Dr Pankaj Garg"}
+  - {year: 2019, title: "Young Investigator Award", body: "British Heart Valve Society, London", who: "Benjamin Fidock", student: true}
+  - {year: 2019, title: "Outstanding Scientific Work Presentation", body: "EuroCMR, Venice", who: "Benjamin Fidock", student: true}
+  - {year: 2019, title: "Recognition Award for Innovative Teaching", body: "University of Sheffield", who: "Dr Pankaj Garg"}
+  - {year: 2019, title: "SmartHeart AI Travel Award", body: "Imperial College London", who: "Dr Pankaj Garg"}
+  - {year: 2018, title: "Young Investigator Award finalist", body: "BSCMR / BSCI", who: "Dr Pankaj Garg"}
+  - {year: 2018, title: "JCMR Gold Star Reviewer Award", body: "Journal of Cardiovascular Magnetic Resonance", who: "Dr Pankaj Garg"}
+  - {year: 2018, title: "ESC Travel Award", body: "European Society of Cardiology", who: "Dr Pankaj Garg"}
+  - {year: 2017, title: "Best CMR Paper", body: "Circulation: Cardiovascular Imaging, American Heart Association", who: "Dr Pankaj Garg", highlight: true}
+  - {year: 2017, title: "Five-year Policy Strategic Award", body: "Philips Healthcare, the Netherlands", who: "Dr Pankaj Garg"}
+  - {year: 2016, title: "Best Radiology Application Award", body: "AuntMinnie.com, USA", who: "CMR Pocket Guide app"}
+  - {year: 2012, title: "Best Paper Award finalist", body: "International Congress of Cardiology, Hong Kong", who: "Dr Pankaj Garg"}
+
+funding:
+  - {year: 2025, funder: "NIHR HTA", title: "JET-AF trial (co-PI, mentor)", amount: "£1.6 million"}
+  - {year: 2024, funder: "British Heart Foundation", title: "Pulmonary flow haemodynamic biomarkers in pulmonary hypertension (CRTF)", amount: "~£300,000"}
+  - {year: 2024, funder: "Edwards Lifesciences", title: "Clinical relevance of right heart flow haemodynamics", amount: "£270,000"}
+  - {year: 2024, funder: "Norfolk Heart Trust", title: "Fellowship, Dr Mehmood", amount: "£45,000"}
+  - {year: 2020, funder: "NIHR AI in Health and Care Award", title: "Human-in-the-loop deep learning for cardiac CT and MRI (co-PI)", amount: "£832,682"}
+  - {year: 2020, funder: "Wellcome Trust", title: "Clinical Research Career Development Fellowship: non-invasive haemodynamics in HFpEF", amount: "£717,907"}
+
+media:
+  videos:
+    - {id: HdG9cQyJhDw, title: "UEA: research that changes lives (4D Lab)", source: "University of East Anglia"}
+    - {id: riNjvjae1Dg, title: "How is UEA revolutionising disease diagnosis? Dr Pankaj Garg and patient Anthea Barry", source: "University of East Anglia"}
+    - {id: JfcJzD0m1kE, title: "HealthUEA: revolutionising disease diagnosis", source: "University of East Anglia"}
+  # Paste BBC Look East or other broadcast links here: {url: ..., title: ..., date: ...}
+  broadcast: []
+  press:
+    - {title: "Is your heart ageing too fast? MRI technology reveals unhealthy lifestyles add decades", url: "https://www.uea.ac.uk/about/news/article/is-your-heart-aging-too-fast-mri-technology-reveals-unhealthy-lifestyles-add-decades", outlet: "UEA News"}
+    - {title: "Artificial intelligence speeds up heart scans", url: "https://www.uea.ac.uk/about/news/article/artificial-intelligence-speeds-up-heart-scans-saving-doctors-time-and-could-lead-to-better-treatment-for-heart-conditions", outlet: "UEA News"}
+    - {title: "Breakthrough heart MRI technique predicts heart failure risk in the general population", url: "https://www.uea.ac.uk/about/news/article/breakthrough-heart-mri-technique-accurately-predicts-heart-failure-risk-in-general-population", outlet: "UEA News"}
+    - {title: "The super-fast MRI scan that could revolutionise heart failure diagnosis", url: "https://www.uea.ac.uk/about/news/article/the-super-fast-mri-scan-that-could-revolutionise-heart-failure-diagnosis", outlet: "UEA News"}
+    - {title: "New cardiac research to improve detection of heart failure in women", url: "https://www.uea.ac.uk/about/news/article/new-cardiac-research-will-save-womens-lives-by-improving-detection-of-heart-failure", outlet: "UEA News"}
+    - {title: "MRI scan could spare heart patients from invasive tests", url: "https://www.uea.ac.uk/about/news/article/mri-scan-breakthrough-could-spare-thousands-of-heart-patients-from-risky-invasive-tests", outlet: "UEA News"}
+    - {title: "MRI could transform diagnosis of aortic stenosis", url: "https://www.uea.ac.uk/about/news/article/mri-breakthrough-could-revolutionise-diagnosis-of-common-heart-problem-aortic-stenosis", outlet: "UEA News"}
+    - {title: "We're first to use 4D flow MRI scans to help patients with heart disease", url: "https://www.nnuh.nhs.uk/?p=32675", outlet: "NNUH"}
+    - {title: "AI creates accurate 4D heart scans in seconds", url: "https://cardiovascularbusiness.com/topics/cardiac-imaging/magnetic-resonance-imaging-mri/ai-creates-accurate-4d-heart-scans-seconds", outlet: "Cardiovascular Business"}
+    - {title: "Artificial intelligence speeds up analysis of MRI heart scans", url: "https://www.sciencedaily.com/releases/2024/07/240711215630.htm", outlet: "ScienceDaily"}
+  reach: {mentions: 260, countries: 36, languages: 14, period: "2020 to 2025"}
+
+partners: [Philips Healthcare, Siemens Healthineers, GE HealthCare, Pie Medical Imaging, Medis Medical Imaging, Edwards Lifesciences, Anteris Technologies]

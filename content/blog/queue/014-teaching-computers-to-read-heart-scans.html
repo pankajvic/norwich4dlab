@@ -1,0 +1,27 @@
+<!--{"title": "Teaching a computer to read heart scans from any hospital", "description": "We trained deep learning software to measure the heart's main pumping chamber on MRI. Trained on varied scans, it matched experts across scanners and centres.", "theme": "Artificial intelligence", "pmids": ["30299231"], "clip": "lv-inflow-sax", "reading_minutes": 4}-->
+<p class="standfirst">Software that learns from examples can be very good at the job it was trained on, and poor at anything slightly different. We asked what it takes for an automated heart scan tool to work on scans from different hospitals and different machines.</p>
+
+<h2>The question</h2>
+<p>One of the most common tasks in cardiac MRI is measuring the left ventricle, the heart's main pumping chamber. To do this, someone traces its inner and outer edges on a stack of images taken across the heart, called short-axis cine images, at the moments when the heart is fullest and emptiest. From these outlines come key numbers, such as the ejection fraction: the proportion of blood pumped out with each beat. Our page on <a href="/patients/the-heart-pump.html">the heart as a pump</a> explains these measures.</p>
+<p>Deep learning, a type of artificial intelligence, can learn to draw these outlines automatically. A known problem is that MRI scans look slightly different depending on the hospital and the manufacturer of the scanner. We wanted to find out how the variety of scans used for training affected how well the software worked on new scans.</p>
+
+<h2>What we did</h2>
+<p>We used cine MRI scans collected between 2008 and 2016 from four medical centres, on machines from three major MRI manufacturers. We trained three versions of a deep learning network, each on a more varied set of scans:</p>
+<ul>
+<li>the first on 100 patients from one centre and one manufacturer;</li>
+<li>the second on 200 patients from several centres but one manufacturer;</li>
+<li>the third on 400 patients from several centres and several manufacturers.</li>
+</ul>
+<p>We then tested all three on a separate set of 196 patients, also from several centres and manufacturers, and compared their results with outlines drawn by three experienced observers.</p>
+
+<h2>What we found</h2>
+<p>The third network, trained on the most varied scans, performed best. On average, its outlines were 1.1 mm from the experts' outlines, compared with 1.5 mm for the first network and 1.3 mm for the second [[pmid:30299231]].</p>
+<p>The heart function measurements from the third network were highly correlated with those from the experts (r² of 0.98 or more), and agreed well across scans from different manufacturers and centres [[pmid:30299231]].</p>
+
+<h2>Why it matters</h2>
+<p>This study shows that what a deep learning tool learns from matters as much as how it is built. Training on a wide mix of patients, hospitals and scanners helped the software cope with the variety it will meet in real practice. Fully automated measurement could save specialists a great deal of time and make results more consistent from one hospital to the next. The paper has since been widely cited by other researchers working on automated heart MRI analysis.</p>
+
+<h2>What it does not tell us</h2>
+<p>The study looked back at existing scans and compared the software with expert outlines. It did not test whether using the software changes patient care or outcomes. It focused on the left ventricle only. Scanners and imaging methods continue to change, so tools like this need regular checking on new data, and the results should still be reviewed by a trained person.</p>
+
+<div class="callout"><p>In one sentence: a deep learning tool trained on scans from many hospitals and scanner makers measured the heart's main pumping chamber about as accurately as experts, across centres and machines.</p></div>

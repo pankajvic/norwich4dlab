@@ -1,0 +1,22 @@
+<!--{"title": "One view of all four chambers, measured automatically by AI", "description": "We trained AI to measure all four heart chambers from one MRI view. It agreed closely with experts and predicted survival as well as manual analysis did.", "theme": "Artificial intelligence", "pmids": ["38992116"], "clip": "atrial-contours", "reading_minutes": 4}-->
+<p class="standfirst">One MRI view shows all four chambers of the heart at once, beating in real time. We asked whether artificial intelligence could measure every chamber in that view automatically, and whether the results would be as meaningful as an expert's.</p>
+
+<h2>The question</h2>
+<p>The heart has four chambers: two upper chambers (the atria) that collect blood, and two lower chambers (the ventricles) that pump it out. On cardiac MRI, the four-chamber view slices through the heart so that all four can be seen together. It is one of the most informative images in a heart scan. Our page on <a href="/patients/what-is-cardiac-mri.html">cardiac MRI</a> explains the different views.</p>
+<p>Measuring the chambers in this view by hand, across every frame of the heartbeat, takes time. We wanted to build an artificial intelligence tool to do it automatically, and to test whether its measurements were accurate, repeatable and linked to how patients fared.</p>
+
+<h2>What we did</h2>
+<p>We trained a deep learning algorithm, a type of AI that learns from examples, using four-chamber MRI scans from 814 people. The scans came from several hospitals and from MRI machines made by different manufacturers. We then tested the tool on a separate group of 101 people (average age 54; 65% men). We compared its measurements with those drawn by hand, checked repeatability, and looked at whether its results were linked to death over the following years.</p>
+
+<h2>What we found</h2>
+<p>For both the left and right sides of the heart, the AI measurements correlated strongly with manual analysis, with correlation values from 0.89 to 0.98 and minimal bias. On repeat analysis, the AI measurements were highly consistent (correlation 0.99 to 1.00) [[pmid:38992116]].</p>
+<p>Measurements from the four-chamber view underestimated the size of both ventricles compared with the standard method, which uses a stack of slices across the heart (the short-axis view). We proposed correction factors to adjust for this. After correction, the left ventricular measurements agreed well with the standard method [[pmid:38992116]].</p>
+<p>Over an average follow-up of 6.75 years, 16 patients died. The left atrial ejection fraction, how much blood the left atrium pushes onward with each beat, was independently linked to death, and this held for both manual analysis and AI analysis (hazard ratio 0.96 in each) [[pmid:38992116]].</p>
+
+<h2>Why it matters</h2>
+<p>Automated analysis of the four-chamber view could give a quick, consistent picture of all four chambers from a single set of images, with the same link to outcomes as an expert's measurements. That could save time and make results more consistent between hospitals. The finding that left atrial function carried information about survival also adds to growing interest in this small chamber.</p>
+
+<h2>What it does not tell us</h2>
+<p>The test group was modest (101 people), and only 16 died during follow-up, so the survival findings are based on small numbers. The correction factors were derived in this group and need checking elsewhere. Four-chamber measurements do not replace the standard short-axis method when precise ventricular volumes are needed. The study does not show that using the AI tool improves patient care, and its results still need checking by a trained person.</p>
+
+<div class="callout"><p>In one sentence: an AI tool measured all four heart chambers from a single MRI view, closely matched expert measurements, and its results were linked to survival just as the experts' were.</p></div>

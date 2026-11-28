@@ -1,0 +1,103 @@
+# Every morning: refresh publications and metrics from PubMed / OpenAlex / Altmetric,
+# publish the next queued blog post, rebuild, deploy to Cloudflare Pages, and tell
+# search engines what changed. Nobody has to remember to run anything.
+name: Daily update
+
+on:
+  schedule:
+    - cron: "30 5 * * *"      # 05:30 UTC, every day
+  workflow_dispatch: {}        # "Run workflow" button for an immediate refresh
+  push:
+    branches: [main]
+    paths: ["content/**", "data/site.yaml", "static/**", "pipeline/build.py"]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: { group: daily, cancel-in-progress: false }
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+
+      - name: Refresh publications and metrics
+        if: github.event_name != 'push'
+        env:
+          ALTMETRIC_API_KEY: ${{ secrets.ALTMETRIC_API_KEY }}
+          OPENALEX_MAILTO: ${{ secrets.OPENALEX_MAILTO }}
+        run: python pipeline/fetch_publications.py
+
+      - name: Publish today's blog post
+        if: github.event_name != 'push'
+        run: python pipeline/publish_next_post.py
+
+      - name: Check content
+        run: python pipeline/check_content.py
+
+      - name: Build
+        run: python pipeline/build.py
+
+      - name: Save data and published posts
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "4D Lab bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data content/blog
+          git diff --cached --quiet || git commit -m "chore: daily publications, metrics and blog post"
+          git push
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=norwich4dlab --branch=main
+
+      - name: "Tell search engines via IndexNow (Bing, Yandex, Seznam, Naver)"
+        run: |
+          KEY=$(basename static/*.txt .txt)
+          URLS=$(python - <<'EOF'
+          import json,re
+          sm=open('site/sitemap.xml').read()
+          print(json.dumps(re.findall(r'<loc>([^<]+)</loc>',sm)[:200]))
+          EOF
+          )
+          curl -s -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' \
+            -d "{\"host\":\"www.norwich4dlab.com\",\"key\":\"$KEY\",\"keyLocation\":\"https://www.norwich4dlab.com/static/$KEY.txt\",\"urlList\":$URLS}" || true
+
+  # When fewer than 7 posts are queued, draft more with Claude and open a pull request for review.
+  top-up-blog:
+    needs: update
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - id: q
+        run: echo "n=$(ls content/blog/queue/*.html 2>/dev/null | wc -l)" >> "$GITHUB_OUTPUT"
+      - if: steps.q.outputs.n < 7
+        uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - if: steps.q.outputs.n < 7
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -r requirements.txt
+          python pipeline/draft_blog_posts.py --n 14
+          git config user.name "4D Lab bot"
+          git config user.email "actions@users.noreply.github.com"
+          BR="blog-drafts-$(date +%Y%m%d)"
+          git checkout -b "$BR"
+          git add content/blog/queue
+          git diff --cached --quiet && exit 0
+          git commit -m "content: draft blog posts for review"
+          git push -u origin "$BR"
+          gh pr create --title "Blog drafts for review ($(date '+%d %b'))" \
+            --body "New plain-language posts drafted from papers not yet covered. Each passed the automatic content check (real PMIDs, house style). Please read, edit if needed, and merge; one is published each day."

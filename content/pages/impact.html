@@ -1,0 +1,33 @@
+<!--{"title": "Research impact: citations and attention in 3D | Norwich 4D Lab", "description": "Cumulative research impact of the Norwich 4D Lab: papers, citations and attention growing over time, explored in interactive 3D charts. Updated automatically every day.", "path": "impact.html", "head": "<script src=\"https://cdn.plot.ly/plotly-gl3d-2.35.2.min.js\" defer></script><script src=\"/static/js/impact.js\" defer></script>"}-->
+<section class="page-hero"><canvas aria-hidden="true"></canvas><div class="wrap">
+<span class="eyebrow">Research impact</span><h1>Impact that keeps compounding</h1>
+<p class="lead">Every chart on this page is cumulative: a citation earned in 2016 still counts today. The data are read from PubMed and OpenAlex every morning, and a daily snapshot is stored so growth can be tracked from day to day.</p>
+<div class="stat-row"><div><b data-count="[[num:papers]]">[[stat:papers]]</b><span>papers</span></div><div><b data-count="[[num:citations]]">[[stat:citations]]</b><span>citations</span></div><div><b data-count="[[num:hindex]]">[[stat:hindex]]</b><span>h-index</span></div><div><b data-count="[[num:i10]]">[[stat:i10]]</b><span>papers cited 10+ times</span></div><div><b data-count="[[num:citations_this_year]]">[[stat:citations_this_year]]</b><span>citations so far this year</span></div></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="section-head reveal"><div><span class="eyebrow">In three dimensions</span><h2>The impact landscape</h2></div><p>Cumulative citations by research theme and year. Each ridge is a theme; its height is every citation that theme's papers have collected up to that year. Drag to rotate, scroll to zoom.</p></div>
+<div class="chart reveal"><div id="landscape" class="plot3d" role="img" aria-label="3D surface of cumulative citations by research theme and year"></div></div>
+</div></section>
+
+<section class="section alt"><div class="wrap">
+<div class="section-head reveal"><div><span class="eyebrow">Every paper</span><h2>The publication constellation</h2></div><p>Each point is one paper: when it was published, its theme, and how often it has been cited (height, on a log scale). Hover for the title; click to open the paper.</p></div>
+<div class="chart reveal"><div class="legend" id="legend"></div><div id="constellation" class="plot3d" role="img" aria-label="3D scatter of every paper by year, theme and citations"></div></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="section-head reveal"><div><span class="eyebrow">Growth over time</span><h2>Cumulative papers and citations</h2></div><p>Two measures on two charts, each with its own scale.</p></div>
+<div class="grid-2">
+<div class="chart reveal"><h3>Papers published, cumulative</h3><p class="sub">Running total by year</p><div id="papers-cum" class="plot2d"></div></div>
+<div class="chart reveal d1"><h3>Citations received, cumulative</h3><p class="sub">Running total by the year each citation was made</p><div id="cites-cum" class="plot2d"></div></div>
+</div>
+<div class="chart reveal" style="margin-top:22px"><h3>Daily tracker</h3><p class="sub" id="tracker-sub">Total citations recorded each morning since tracking began</p><div id="tracker" class="plot2d"></div></div>
+</div></section>
+
+<section class="section alt"><div class="wrap grid-2" style="align-items:start">
+<div class="reveal"><span class="eyebrow">Attention</span><h2>Beyond citations</h2>
+<p class="lead">Research reaches people through news, policy and social media long before it is cited. Our research has appeared in more than 260 media stories in 36 countries.</p>
+<p>Each paper on the <a href="/publications.html">publications page</a> carries a live Altmetric badge showing its news, policy and social-media attention. <span id="alt-note">The total Altmetric attention score will appear here, and be tracked daily, once an Altmetric API key is added to the site's settings.</span></p></div>
+<div class="reveal d2"><h3>Most-cited papers</h3><table class="data-table" id="top-table"><thead><tr><th>Paper</th><th>Year</th><th class="num">Citations</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+<p class="note wrap" style="padding:20px 0">Citations: OpenAlex, which counts citations from the scholarly literature it indexes and may differ from Google Scholar. Papers: My NCBI public bibliography. Themes are assigned automatically.</p>

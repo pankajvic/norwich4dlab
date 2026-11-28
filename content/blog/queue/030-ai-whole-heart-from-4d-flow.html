@@ -1,0 +1,25 @@
+<!--{"title": "Getting more from one scan: AI and the whole heart in 4D flow", "description": "We showed 4D flow MRI's built-in anatomy images measure heart chamber size accurately, and trained AI to outline the whole heart automatically from them.", "theme": "Artificial intelligence", "pmids": ["42500508"], "clip": "whole-heart-flow-2", "reading_minutes": 4}-->
+<p class="standfirst">4D flow MRI captures how blood moves through the whole heart, but analysing it takes time and skill. We asked whether the pictures it already contains could be used to measure the heart's chambers, and whether AI could do that work automatically.</p>
+
+<h2>The question</h2>
+<p>4D flow MRI measures the speed and direction of blood in three dimensions across the whole heartbeat. Our page on <a href="/patients/4d-flow.html">4D flow MRI</a> explains how. It offers a detailed picture of blood flow, but it has two practical drawbacks: the scan takes a while, and the analysis afterwards is complex. In particular, someone has to outline the heart's chambers and vessels before flow can be measured inside them.</p>
+<p>Alongside the flow data, a 4D flow scan also produces "magnitude" images. These show the heart's anatomy in three dimensions over time, rather like a moving 3D picture. We wanted to know whether these images are accurate enough to measure the size of the heart's chambers, and whether an artificial intelligence model could outline them automatically.</p>
+
+<h2>What we did</h2>
+<p>We studied 40 patients from our PREFER-CMR registry (average age 69; 60% men) who had a cardiac MRI including standard moving images (cine) and 4D flow. The study had two stages.</p>
+<ol>
+<li>We outlined the heart's chambers and great vessels by hand on the 4D flow magnitude images, and compared the volumes with standard cine measurements for the ventricles and with published normal values for the atria.</li>
+<li>We trained and tested a deep learning model, a type of AI that learns from examples, to outline the heart automatically. We then compared flow measurements calculated using the AI outlines with those using manual outlines.</li>
+</ol>
+
+<h2>What we found</h2>
+<p>Volumes measured on the 4D flow magnitude images agreed very closely with standard cine measurements. For the volume of the left ventricle when full, the correlation was 0.98 (intraclass correlation 0.99). For the right ventricle it was 0.97 (intraclass correlation 0.98) [[pmid:42500508]].</p>
+<p>The AI model outlined the heart well, with an average Dice score of 0.88. (A Dice score measures how much two outlines overlap, where 1 means a perfect match.) Flow measurements calculated from the AI outlines agreed strongly with those from manual outlines, with correlations of 0.88 or higher for all peak measures [[pmid:42500508]].</p>
+
+<h2>Why it matters</h2>
+<p>If the anatomy images already inside a 4D flow scan can be used to measure the heart's chambers accurately, a single scan could give both structure and blood flow together. Automating the outlining step with AI could make 4D flow analysis much quicker. Both changes could help make this detailed form of imaging practical for more patients in routine care.</p>
+
+<h2>What it does not tell us</h2>
+<p>This study included only 40 patients from one registry, so the AI model needs testing on larger groups and on scans from other hospitals and scanner makers. The atria were compared with published normal values rather than a direct measurement in the same patients. The study did not test whether faster analysis changes patient care or outcomes, and AI outlines still need checking by a trained person.</p>
+
+<div class="callout"><p>In one sentence: the anatomy images within a 4D flow MRI scan measured heart chamber size accurately, and an AI model could outline the whole heart from them automatically, which may make 4D flow quicker to analyse.</p></div>

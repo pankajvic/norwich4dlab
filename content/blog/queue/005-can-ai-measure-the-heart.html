@@ -1,0 +1,28 @@
+<!--{"title": "Can a computer measure the heart as well as an expert?", "description": "We tested an AI tool that measures heart MRI scans automatically. It matched catheter readings at least as well as experts, and its results linked to survival.", "theme": "Artificial intelligence", "pmids": ["35699578"], "clip": "rv-four-chamber", "reading_minutes": 4}-->
+<p class="standfirst">Drawing around the heart's chambers on MRI images, frame by frame, is slow, skilled work. We developed and tested an artificial intelligence tool to do it automatically, and then asked the harder question: do its numbers mean anything for patients?</p>
+
+<h2>The question</h2>
+<p>A cardiac MRI produces hundreds of images. To turn them into useful numbers, such as how much blood the heart pumps with each beat, someone has to trace the outline of each chamber. This is called contouring or segmentation. Done by hand, it takes time and different people can draw slightly different lines.</p>
+<p>Artificial intelligence (AI) methods called deep learning can learn to do this by studying many examples drawn by experts. Many such tools have been built, but fewer have been tested against the things that matter in practice: invasive measurements, repeat scans, and patient outcomes. That was our aim.</p>
+
+<h2>What we did</h2>
+<p>Working with colleagues at the Sheffield pulmonary hypertension centre, we trained a deep learning model on scans from 539 patients with a wide range of heart and lung conditions. The scans came from several hospitals and from MRI machines made by different manufacturers.</p>
+<p>We then tested the tool in four ways:</p>
+<ul>
+<li>against right heart catheterisation (a test in which a thin tube measures pressures and blood flow directly inside the heart) done on the same day;</li>
+<li>by scanning people twice to see whether the automated numbers were repeatable;</li>
+<li>by checking whether its measurements were linked to survival in 3,487 patients from the ASPIRE registry of people assessed for pulmonary hypertension (high blood pressure in the lungs), including 920 with pulmonary arterial hypertension;</li>
+<li>by running it on 40 scans from 32 other centres to see whether it worked beyond the hospitals it learned from.</li>
+</ul>
+
+<h2>What we found</h2>
+<p>The automated measurements were more closely correlated with the catheter readings than manual measurements were. For example, for left ventricular stroke volume, the amount of blood pumped out of the main chamber with each beat, the correlation was 0.72 for the AI tool compared with 0.68 for manual measurement [[pmid:35699578]].</p>
+<p>Repeatability between scans was high for all the automated measurements (intraclass correlation coefficients from 0.79 to 0.99), and similar to manual measurements. Automated measurements of both the right and left ventricles were associated with mortality in patients with suspected pulmonary hypertension [[pmid:35699578]].</p>
+
+<h2>Why it matters</h2>
+<p>For AI to be trusted in heart imaging, it needs to do more than draw neat outlines. It should agree with direct measurements, give the same answer on a repeat scan, work on different machines and in different hospitals, and carry information about how patients fare. This study tested all four. Automated analysis could free up time for specialists and make measurements more consistent between hospitals. Our page on <a href="/patients/what-is-cardiac-mri.html">cardiac MRI</a> explains what these scans show.</p>
+
+<h2>What it does not tell us</h2>
+<p>Most patients were being assessed for pulmonary hypertension at a specialist centre, so the tool may perform differently in other groups. The survival analysis was based on a registry, which shows links rather than proof that using the tool improves care. The external test of 40 scans was relatively small. Like any automated tool, it still needs a trained person to check that the outlines make sense.</p>
+
+<div class="callout"><p>In one sentence: an AI tool that measures heart MRI scans automatically agreed with invasive catheter readings at least as well as manual measurement, gave repeatable results, and produced measurements linked to survival.</p></div>
