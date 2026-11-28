@@ -1,18 +1,17 @@
-<!--{"title": "Collaborators worldwide: a global cardiac MRI research network | Norwich 4D Lab", "description": "The Norwich 4D Lab publishes with partners in [[collab:countries]] countries, from Leiden and Singapore to the USA. Explore our collaborations on an interactive world map.", "path": "collaborators.html", "nav": "/collaborators.html", "head": "<script src=\"https://cdn.jsdelivr.net/npm/d3@7\" defer></script><script src=\"https://cdn.jsdelivr.net/npm/topojson-client@3\" defer></script><script src=\"/static/js/collab.js\" defer></script>"}-->
+<!--{"title": "Collaborators worldwide: a global cardiac MRI research network | Norwich 4D Lab", "description": "The Norwich 4D Lab publishes with partners in [[collab:countries]] countries, from Leiden and Singapore to the USA. Explore our collaborations on an interactive 3D globe.", "path": "collaborators.html", "nav": "/collaborators.html", "head": "<script src=\"https://cdn.jsdelivr.net/npm/d3@7\" defer></script><script src=\"https://cdn.jsdelivr.net/npm/topojson-client@3\" defer></script><script src=\"https://cdn.jsdelivr.net/npm/globe.gl@2\" defer></script><script src=\"/static/js/collab.js\" defer></script>"}-->
 <section class="page-hero"><canvas aria-hidden="true"></canvas><div class="wrap">
 <span class="eyebrow">Collaborators</span><h1>Norwich to the world</h1>
-<p class="lead">Heart imaging research is a team effort. Our papers bring together cardiologists, physicists, engineers and data scientists in [[collab:countries]] countries. The map is drawn from the author addresses in PubMed and updates as new papers appear.</p>
+<p class="lead">Heart imaging research is a team effort. Our papers bring together cardiologists, physicists, engineers and data scientists in [[collab:countries]] countries. The globe is drawn from the author addresses in PubMed and updates as new papers appear.</p>
 <div class="stat-row"><div><b>[[collab:countries]]</b><span>countries</span></div><div><b>[[collab:international]]</b><span>papers with international co-authors</span></div></div>
 </div></section>
 
 <section class="section"><div class="wrap">
-<div class="section-head reveal"><div><span class="eyebrow">World map</span><h2>Where our research partners are</h2></div><p>The deeper the red, the more papers we have written together. Arcs fly from Norwich to each partner. Hover over a country for its institutions; click a country or a name below to focus on it.</p></div>
-<div class="atlas reveal">
-<div class="atlas-map"><svg id="worldmap" data-w="1000" data-h="520" role="img" aria-label="World map with partner countries shaded by number of shared papers and arcs from Norwich"></svg><div id="map-tip" class="map-tip" hidden></div>
-<div class="atlas-key"><span>Shared papers</span><i></i><span class="ends"><em>1</em><em>[[countrymax]]</em></span></div></div>
-<aside class="atlas-side">
-<div id="spot" class="spot"><span class="eyebrow">Spotlight</span><h3>Our partners</h3><p>Each of our main partner countries is highlighted in turn.</p></div>
-<div class="europe"><span class="eyebrow">Europe close-up</span><svg id="europemap" data-w="420" data-h="360" role="img" aria-label="Close-up map of European partner countries"></svg></div>
+<div class="section-head reveal"><div><span class="eyebrow">The globe</span><h2>Where our research partners are</h2></div><p>Each country is coloured by the number of papers we have written together: violet and blue for a few, through green and yellow, to red for the most. Grey countries have no shared papers yet. Drag to turn the globe, scroll to zoom, hover for details.</p></div>
+<div class="space reveal">
+<div class="space-globe"><div id="globe" role="img" aria-label="Rotating 3D globe with countries coloured by number of shared papers and arcs from Norwich"></div><div class="rainbow-key"></div></div>
+<aside class="space-side">
+<div id="spot" class="spot"><span class="eyebrow">Spotlight</span><h3>Our partners</h3><p>Each main partner country is highlighted in turn.</p></div>
+<div class="europe-dark"><span class="eyebrow">Europe close-up</span><svg id="europemap" data-w="420" data-h="380" role="img" aria-label="Europe coloured on the same scale"></svg><div class="rainbow-key small"></div></div>
 </aside>
 </div>
 <div id="map-chips" class="chips" style="margin-top:20px"></div>

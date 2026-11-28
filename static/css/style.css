@@ -429,3 +429,26 @@ lite-youtube iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .pcard p{margin:0;color:var(--muted);font-size:.85rem}
 @media (max-width:900px){.atlas{grid-template-columns:1fr}.atlas-key{display:none}}
 .fellow-ini{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;flex:none;font:700 1.8rem var(--f-head);color:var(--rose);border:2px solid var(--line2);background:rgba(224,40,62,.12)}
+
+/* globe in space (collaborators) */
+.space{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:18px;align-items:start}
+.space-globe{position:relative;height:min(720px,80vh);border-radius:24px;overflow:hidden;background:#02030a url(/static/img/night-sky.jpg) center/cover;border:1px solid rgba(124,196,255,.25);box-shadow:0 30px 80px -30px rgba(40,120,255,.35)}
+.space-globe>#globe{width:100%;height:100%}
+.space-side{display:grid;gap:18px}
+.spot h3 i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:10px;vertical-align:1px;box-shadow:0 0 12px currentColor}
+.europe-dark{background:#0b1c3a;border:1px solid rgba(124,196,255,.25);border-radius:22px;padding:12px}
+.europe-dark .eyebrow{color:#9cd2ff;margin:4px 6px 8px}
+.europe-dark svg{display:block;width:100%;height:auto;border-radius:12px}
+.eu-label{font:700 11px var(--f-head);fill:#fff;paint-order:stroke;stroke:#0b1c3a;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.rainbow-key{position:absolute;left:18px;right:18px;bottom:16px;max-width:420px;background:rgba(5,10,25,.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px 14px 22px;color:#dfe9f5;font-size:.75rem;display:grid;gap:6px}
+.rainbow-key .bar{position:relative;height:10px;border-radius:5px}
+.rainbow-key em{position:absolute;top:13px;transform:translateX(-50%);font-style:normal;color:#dfe9f5}
+.rainbow-key .zero{display:flex;align-items:center;gap:6px;margin-top:10px}
+.rainbow-key .zero i{width:12px;height:12px;border-radius:3px;background:#6b7280;display:inline-block}
+.rainbow-key .zero i.home{background:#f8f1e4;margin-left:14px}
+.rainbow-key.small{position:static;max-width:none;margin-top:10px}
+.gtip{background:rgba(8,14,32,.92);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 12px;font:13px var(--f-body);max-width:260px}
+.gtip b{display:block;font:700 15px var(--f-head)}
+.gtip span{color:#9cd2ff}
+.gtip ul{margin:6px 0 0;padding-left:16px;color:#dfe9f5}
+@media (max-width:900px){.space{grid-template-columns:1fr}.space-globe{height:440px}}

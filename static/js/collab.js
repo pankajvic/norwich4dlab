@@ -1,7 +1,7 @@
-/* Collaborators: a bright atlas-style world map (D3, Natural Earth projection).
-   Partner countries are shaded by shared papers and labelled; arcs fly from Norwich;
-   a spotlight tour steps through the main partners; a Europe close-up shows the crowded
-   centre. Data: /static/data/collab.json, rebuilt daily from PubMed affiliations. */
+/* Collaborators: a rotating 3D globe in space and a Europe close-up, both coloured on one
+   rainbow scale by shared papers (violet/blue = few, red = most; grey = none).
+   Data: /static/data/collab.json (rebuilt daily from PubMed affiliations) and
+   world-atlas country outlines. */
 (async () => {
   const d = await (await fetch('/static/data/collab.json')).json();
   const world = await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')).json();
@@ -10,128 +10,114 @@
   const alias = { 'United States of America': 'United States' };
   const byName = Object.fromEntries(d.countries.map(c => [c.name, c]));
   const partners = d.countries.filter(c => c.name !== 'United Kingdom');
-  const max = Math.max(...partners.map(c => c.papers));
+  const max = Math.max(...partners.map(c => c.papers));             // scale is set by partner countries; the UK is home
   const t = n => Math.log(1 + n) / Math.log(1 + max);
-  const shade = d3.interpolateRgbBasis(['#ffd9c9', '#ff9e7a', '#f2603f', '#c8102e', '#7d0a1d']);
+  // rainbow: violet-blue for one paper through green and yellow to red for the most
+  const rainbow = n => d3.interpolateTurbo(0.1 + 0.88 * t(n));
+  const ZERO = '#6b7280';
   const instOf = name => d.institutions.filter(i => i.country === name).slice(0, 3);
   const countries = topojson.feature(world, world.objects.countries).features;
   countries.forEach(f => { f.c = byName[alias[f.properties.name] || f.properties.name]; });
-  const home = [d.home.lng, d.home.lat];
+  const HOME = '#f8f1e4';   // the UK: home of the lab, shown apart from the scale
+  const colourOf = f => !f.c ? ZERO : (f.c.name === 'United Kingdom' ? HOME : rainbow(f.c.papers));
 
-  const tip = document.getElementById('map-tip');
-  if (!tip) return;
-  const showTip = (e, c, home) => {
-    if (!c) { tip.hidden = true; return; }
-    const ins = instOf(c.name).map(i => `<li>${i.name}</li>`).join('');
-    tip.innerHTML = `<b>${c.name}</b><span>${home ? 'Home of the 4D Lab · ' : ''}${fmt(c.papers)} shared paper${c.papers > 1 ? 's' : ''}</span>${ins ? `<ul>${ins}</ul>` : ''}`;
-    const r = tip.parentElement.getBoundingClientRect();
-    tip.style.left = Math.max(0, Math.min(r.width - 260, e.clientX - r.left + 14)) + 'px';
-    tip.style.top = (e.clientY - r.top + 14) + 'px';
-    tip.hidden = false;
-  };
+  // legend (shared by globe and Europe map)
+  const ticks = [1, 3, 10, 30, max].filter((v, i, a) => v <= max && a.indexOf(v) === i);
+  const stops = d3.range(0, 1.0001, 0.1).map(k => d3.interpolateTurbo(0.1 + 0.88 * k)).join(',');
+  document.querySelectorAll('.rainbow-key').forEach(el => {
+    el.innerHTML = `<span class="lbl">Shared papers</span><div class="bar" style="background:linear-gradient(90deg,${stops})">` +
+      ticks.map(v => `<em style="left:${100 * t(v)}%">${v}</em>`).join('') + `</div><span class="zero"><i></i>No shared papers <i class="home"></i>UK, home of the lab</span>`;
+  });
 
-  function draw(svgId, projection, { labels = 'all', small = false } = {}) {
-    const svg = d3.select('#' + svgId);
-    const width = +svg.attr('data-w'), height = +svg.attr('data-h');   // fixed drawing size; CSS scales it
-    svg.attr('viewBox', `0 0 ${width} ${height}`).attr('preserveAspectRatio', 'xMidYMid meet').selectAll('*').remove();
-    if (small) projection.center([7.5, 49.5]).scale(width * 1.3).translate([width / 2, height / 2]);
-    else projection.fitExtent([[6, 6], [width - 6, height - 6]], { type: 'Sphere' });
-    const path = d3.geoPath(projection);
-    const defs = svg.append('defs');
-    const glow = defs.append('filter').attr('id', svgId + '-glow');
-    glow.append('feGaussianBlur').attr('stdDeviation', 3).attr('result', 'b');
-    const fm = glow.append('feMerge'); fm.append('feMergeNode').attr('in', 'b'); fm.append('feMergeNode').attr('in', 'SourceGraphic');
-    // ocean and graticule
-    svg.append('path').datum({ type: 'Sphere' }).attr('d', path).attr('fill', '#dcebf3');
-    svg.append('path').datum(d3.geoGraticule10()).attr('d', path).attr('fill', 'none').attr('stroke', '#c4dbe7').attr('stroke-width', .5);
-    // land
-    const g = svg.append('g');
-    g.selectAll('path').data(countries).join('path').attr('d', path)
-      .attr('class', f => f.c ? 'land partner' : 'land')
-      .attr('fill', f => f.c ? (f.c.name === 'United Kingdom' ? '#3b0d15' : shade(t(f.c.papers))) : '#f4ece2')
-      .attr('stroke', '#ffffff').attr('stroke-width', small ? .8 : .5)
-      .on('mousemove', (e, f) => showTip(e, f.c, f.c && f.c.name === 'United Kingdom'))
-      .on('mouseleave', () => { tip.hidden = true; })
-      .on('click', (e, f) => f.c && spotlight(f.c.name, true));
-    // arcs from Norwich: curved, width by papers, with a travelling pulse
-    const arcs = svg.append('g');
-    const arcPath = c => {
-      const [x0, y0] = projection(home), [x1, y1] = projection([c.lng, c.lat]);
-      const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy);
-      const lift = Math.min(160, L * 0.32);
-      return `M${x0},${y0} Q${mx - dy / L * lift},${my + dx / L * lift - lift * .2} ${x1},${y1}`;
-    };
-    const visible = partners.filter(c => { const p = projection([c.lng, c.lat]); return p && p[0] > 0 && p[0] < width && p[1] > 0 && p[1] < height; });
-    arcs.selectAll('path.arc').data(visible).join('path').attr('class', 'arc').attr('d', arcPath)
-      .attr('fill', 'none').attr('stroke', c => shade(.55 + .45 * t(c.papers))).attr('stroke-opacity', .55)
-      .attr('stroke-width', c => (small ? .8 : 1) + 3.2 * t(c.papers)).attr('stroke-linecap', 'round');
-    if (!reduce) arcs.selectAll('circle.pulse').data(visible).join('circle').attr('class', 'pulse').attr('r', small ? 2 : 3)
-      .attr('fill', '#fff').attr('filter', `url(#${svgId}-glow)`)
-      .each(function (c, i) {
-        const el = d3.select(this), p = arcPath(c), tmp = svg.append('path').attr('d', p).attr('visibility', 'hidden'), len = tmp.node().getTotalLength();
-        const loop = () => el.attr('opacity', 1).transition().delay((i % 6) * 350).duration(2400 - 1200 * t(c.papers)).ease(d3.easeCubicInOut)
-          .attrTween('transform', () => k => { const q = tmp.node().getPointAtLength(k * len); return `translate(${q.x},${q.y})`; })
-          .on('end', loop);
-        loop();
-      });
-    // bubbles (also for small countries such as Singapore that have no outline at this scale)
-    const bub = svg.append('g');
-    bub.selectAll('circle').data(visible).join('circle')
-      .attr('cx', c => projection([c.lng, c.lat])[0]).attr('cy', c => projection([c.lng, c.lat])[1])
-      .attr('r', c => (small ? 3 : 3.5) + (small ? 9 : 13) * t(c.papers)).attr('fill', c => shade(t(c.papers))).attr('fill-opacity', .85)
-      .attr('stroke', '#fff').attr('stroke-width', 1.5).style('cursor', 'pointer')
-      .on('mousemove', (e, c) => showTip(e, c)).on('mouseleave', () => { tip.hidden = true; }).on('click', (e, c) => spotlight(c.name, true));
-    // Norwich
-    const [hx, hy] = projection(home);
-    const hg = svg.append('g').attr('transform', `translate(${hx},${hy})`);
-    if (!reduce) hg.append('circle').attr('r', 6).attr('fill', 'none').attr('stroke', '#c8102e').attr('stroke-width', 2)
-      .call(s => { const ping = () => s.attr('r', 6).attr('opacity', 1).transition().duration(1600).attr('r', small ? 18 : 26).attr('opacity', 0).on('end', ping); ping(); });
-    hg.append('circle').attr('r', 5.5).attr('fill', '#c8102e').attr('stroke', '#fff').attr('stroke-width', 2);
-    hg.append('text').attr('x', small ? -8 : 9).attr('y', small ? -10 : -9).attr('text-anchor', small ? 'end' : 'start').attr('class', 'map-label home').text(small ? 'Norwich' : 'Norwich 4D Lab');
-    // labels: partner countries with counts; a few large countries for orientation
-    const lab = svg.append('g');
-    // on the world map, European partners are labelled in the close-up instead
-    const inEurope = c => c.lng > -12 && c.lng < 32 && c.lat > 35 && c.lat < 66;
-    const show = small ? visible : visible.filter(c => !inEurope(c));
-    lab.selectAll('text.p').data(show).join('text').attr('class', 'map-label')
-      .attr('x', c => projection([c.lng, c.lat])[0]).attr('y', c => projection([c.lng, c.lat])[1] - ((small ? 6 : 8) + (small ? 9 : 13) * t(c.papers)))
-      .attr('text-anchor', 'middle').text(c => `${c.name} ${c.papers}`)
-      .style('font-size', c => small ? '11px' : (11 + 4 * t(c.papers)) + 'px');
-    if (!small) {
-      const orient = [['Russia', 95, 62], ['Brazil', -52, -10], ['Africa', 20, 5], ['Pacific Ocean', -150, 5], ['Atlantic Ocean', -38, 22], ['Indian Ocean', 78, -25]];
-      orient.push(['Europe: see close-up', 14, 70]);
-      lab.selectAll('text.o').data(orient).join('text').attr('class', 'map-label faint')
-        .attr('x', o => projection([o[1], o[2]])[0]).attr('y', o => projection([o[1], o[2]])[1]).attr('text-anchor', 'middle').text(o => o[0]);
-    }
-    return { svg, g, projection, path };
+  /* ---------- Globe ---------- */
+  const el = document.getElementById('globe');
+  let globe = null;
+  if (el && window.Globe) {
+    const home = { lat: d.home.lat, lng: d.home.lng };
+    const tiny = partners.filter(c => !countries.some(f => f.c && f.c.name === c.name));   // e.g. Singapore
+    globe = Globe()(el)
+      .backgroundImageUrl('/static/img/night-sky.jpg')
+      .showAtmosphere(true).atmosphereColor('#7cc4ff').atmosphereAltitude(.22)
+      .polygonsData(countries)
+      .polygonCapColor(colourOf)
+      .polygonSideColor(f => f.c ? 'rgba(255,255,255,.18)' : 'rgba(0,0,0,.15)')
+      .polygonStrokeColor(() => 'rgba(255,255,255,.75)')
+      .polygonAltitude(f => f.c ? 0.012 + 0.05 * t(f.c.papers) : 0.006)
+      .polygonLabel(f => {
+        const c = f.c, name = f.properties.name;
+        if (!c) return `<div class="gtip"><b>${name}</b><span>No shared papers yet</span></div>`;
+        const ins = instOf(c.name).map(i => `<li>${i.name}</li>`).join('');
+        return `<div class="gtip"><b>${c.name}</b><span>${c.name === 'United Kingdom' ? 'Home of the 4D Lab · ' : ''}${fmt(c.papers)} shared paper${c.papers > 1 ? 's' : ''}</span>${ins ? `<ul>${ins}</ul>` : ''}</div>`;
+      })
+      .onPolygonClick(f => f.c && focus(f.c.name, true))
+      .onPolygonHover(f => globe.polygonAltitude(p => p === f ? 0.09 : (p.c ? 0.012 + 0.05 * t(p.c.papers) : 0.006)))
+      .polygonsTransitionDuration(300)
+      // arcs from Norwich, coloured on the same scale
+      .arcsData(partners.map(c => ({ startLat: home.lat, startLng: home.lng, endLat: c.lat, endLng: c.lng, c })))
+      .arcColor(a => ['rgba(255,255,255,.85)', rainbow(a.c.papers)])
+      .arcStroke(a => .25 + 1.1 * t(a.c.papers)).arcAltitudeAutoScale(.42)
+      .arcDashLength(.5).arcDashGap(.15).arcDashAnimateTime(a => 4000 - 2000 * t(a.c.papers))
+      // markers for partners too small to show as a country outline (Singapore)
+      .pointsData(tiny).pointLat('lat').pointLng('lng').pointColor(c => rainbow(c.papers))
+      .pointAltitude(c => .02 + .1 * t(c.papers)).pointRadius(.9)
+      .pointLabel(c => `<div class="gtip"><b>${c.name}</b><span>${fmt(c.papers)} shared papers</span></div>`)
+      // labels on the globe for the main partners and Norwich
+      .labelsData([{ lat: home.lat, lng: home.lng, text: 'Norwich', home: true }].concat(partners.slice(0, 10).map(c => ({ lat: c.lat, lng: c.lng, text: `${c.name} ${c.papers}` }))))
+      .labelText('text').labelSize(l => l.home ? 1.3 : 0.95).labelDotRadius(l => l.home ? .55 : .3)
+      .labelColor(l => l.home ? '#ffffff' : 'rgba(255,255,255,.92)').labelAltitude(.07).labelResolution(3)
+      .ringsData([home]).ringColor(() => k => `rgba(255,255,255,${1 - k})`).ringMaxRadius(5).ringPropagationSpeed(2.5).ringRepeatPeriod(1300);
+    // brighter ocean than the default dark globe
+    const mat = globe.globeMaterial();
+    mat.color.set('#1f5fae'); mat.emissive.set('#0d2f66'); mat.emissiveIntensity = 0.55; mat.shininess = 12;
+    globe.pointOfView({ lat: 42, lng: 10, altitude: 2.1 });
+    const ctl = globe.controls(); ctl.autoRotate = !reduce; ctl.autoRotateSpeed = 0.6; ctl.enableZoom = true;
+    const size = () => { globe.width(el.clientWidth); globe.height(el.clientHeight); };
+    size(); addEventListener('resize', size);
   }
 
-  const main = draw('worldmap', d3.geoNaturalEarth1());
-  const eu = draw('europemap', d3.geoMercator(), { small: true });
+  /* ---------- Europe close-up (same scale) ---------- */
+  const svg = d3.select('#europemap');
+  const W = +svg.attr('data-w'), H = +svg.attr('data-h');
+  svg.attr('viewBox', `0 0 ${W} ${H}`);
+  const proj = d3.geoMercator().center([9, 50]).scale(W * 1.3).translate([W / 2, H / 2]);
+  const path = d3.geoPath(proj);
+  svg.append('rect').attr('width', W).attr('height', H).attr('fill', '#123a72');
+  const land = svg.append('g').selectAll('path').data(countries).join('path').attr('d', path)
+    .attr('fill', colourOf).attr('stroke', 'rgba(255,255,255,.8)').attr('stroke-width', .7)
+    .style('cursor', f => f.c ? 'pointer' : 'default').on('click', (e, f) => f.c && focus(f.c.name, true));
+  land.append('title').text(f => f.c ? `${f.c.name}: ${f.c.papers} shared paper${f.c.papers > 1 ? 's' : ''}` : `${f.properties.name}: no shared papers`);
+  const eu = d.countries.filter(c => c.lng > -12 && c.lng < 32 && c.lat > 35 && c.lat < 66);
+  const lab = svg.append('g');
+  lab.selectAll('text').data(eu).join('text').attr('class', 'eu-label')
+    .attr('x', c => proj([c.lng, c.lat])[0]).attr('y', c => proj([c.lng, c.lat])[1]).attr('text-anchor', 'middle')
+    .text(c => c.name === 'United Kingdom' ? 'UK (home)' : `${c.name} ${c.papers}`);
+  const [nx, ny] = proj([d.home.lng, d.home.lat]);
+  svg.append('circle').attr('cx', nx).attr('cy', ny).attr('r', 4).attr('fill', '#fff').attr('stroke', '#c8102e').attr('stroke-width', 2);
 
-  // spotlight tour: step through the main partners; clicking a country or chip stops the tour on it
+  /* ---------- Spotlight, chips and partner cards ---------- */
   const card = document.getElementById('spot');
   const order = partners.slice(0, 8).map(c => c.name);
   let i = 0, timer = null;
-  function spotlight(name, manual) {
+  function focus(name, manual) {
     const c = byName[name]; if (!c) return;
-    [main, eu].forEach(m => m.g.selectAll('path').classed('dim', f => !(f.c && (f.c.name === name || f.c.name === 'United Kingdom'))));
     const ins = instOf(name).map(x => `<li>${x.name}<span>${x.papers} papers</span></li>`).join('');
-    card.innerHTML = `<span class="eyebrow">Spotlight</span><h3>${name}</h3><p class="big">${fmt(c.papers)}<small> shared papers</small></p>${ins ? `<ul>${ins}</ul>` : ''}`;
+    card.innerHTML = `<span class="eyebrow">Spotlight</span><h3><i style="background:${rainbow(c.papers)}"></i>${name}</h3><p class="big">${fmt(c.papers)}<small> shared papers</small></p>${ins ? `<ul>${ins}</ul>` : ''}`;
+    land.attr('stroke', f => f.c && f.c.name === name ? '#ffffff' : 'rgba(255,255,255,.8)').attr('stroke-width', f => f.c && f.c.name === name ? 2.6 : .7);
+    land.filter(f => f.c && f.c.name === name).raise();
     document.querySelectorAll('#map-chips button').forEach(b => b.classList.toggle('on', b.dataset.n === name));
-    if (manual && timer) { clearInterval(timer); timer = null; }
+    if (manual) {
+      if (timer) { clearInterval(timer); timer = null; }
+      if (globe) { globe.controls().autoRotate = false; globe.pointOfView({ lat: c.lat, lng: c.lng, altitude: 1.7 }, 1200);
+        setTimeout(() => { if (!reduce) globe.controls().autoRotate = true; }, 6000); }
+    }
   }
   const chips = document.getElementById('map-chips');
-  chips.innerHTML = order.map(n => `<button class="chip" data-n="${n}">${n}</button>`).join('') + '<button class="chip" data-n="">All</button>';
-  chips.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
-    if (!b.dataset.n) { [main, eu].forEach(m => m.g.selectAll('path').classed('dim', false)); card.innerHTML = defaultCard; chips.querySelectorAll('button').forEach(x => x.classList.remove('on')); if (timer) clearInterval(timer), timer = null; return; }
-    spotlight(b.dataset.n, true); });
-  const defaultCard = card.innerHTML;
-  if (!reduce) { spotlight(order[0]); timer = setInterval(() => { i = (i + 1) % order.length; spotlight(order[i]); }, 4200); }
+  chips.innerHTML = order.map(n => `<button class="chip" data-n="${n}">${n}</button>`).join('');
+  chips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) focus(b.dataset.n, true); });
+  if (!reduce) { focus(order[0]); timer = setInterval(() => { i = (i + 1) % order.length; focus(order[i]); }, 4500); }
 
-  // partner cards (replace the bar chart)
   document.getElementById('partner-cards').innerHTML = partners.slice(0, 12).map(c => {
     const ins = instOf(c.name).slice(0, 2).map(x => x.name).join(' · ');
-    return `<div class="pcard" style="--c:${shade(t(c.papers))}"><b>${fmt(c.papers)}</b><h3>${c.name}</h3>${ins ? `<p>${ins}</p>` : ''}</div>`;
+    return `<div class="pcard" style="--c:${rainbow(c.papers)}"><b>${fmt(c.papers)}</b><h3>${c.name}</h3>${ins ? `<p>${ins}</p>` : ''}</div>`;
   }).join('');
 })();
