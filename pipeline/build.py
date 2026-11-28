@@ -368,9 +368,15 @@ def shortcode(m: re.Match) -> str:
     if kind == "team":
         return '<div class="people">' + "".join(person_card(x) for x in SITE["team"]) + "</div>"
     if kind == "fellows":
+        people = SITE["mres_students"] if arg == "mres" else SITE["previous_fellows"]
+        def face(x):
+            if x.get("photo"):
+                return f'<img src="/static/media/{x["photo"]}" alt="{esc(x["name"])}" loading="lazy" width="140" height="140">'
+            ini = "".join(wd[0] for wd in x["name"].replace("Dr ", "").split()[:2])
+            return f'<span class="fellow-ini" aria-hidden="true">{esc(ini)}</span>'
         return '<div class="fellows">' + "".join(
-            f'<figure class="fellow reveal"><img src="/static/media/{x["photo"]}" alt="{esc(x["name"])}" loading="lazy" width="140" height="140"><figcaption><b>{esc(x["name"])}</b><span>{esc(x["note"])}</span></figcaption></figure>'
-            for x in SITE["previous_fellows"]) + "</div>"
+            f'<figure class="fellow reveal">{face(x)}<figcaption><b>{esc(x["name"])}</b><span>{esc(x["note"])}</span></figcaption></figure>'
+            for x in people) + "</div>"
     if kind == "awards":
         return awards_html(arg == "highlight")
     if kind == "funding":

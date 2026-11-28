@@ -428,3 +428,4 @@ lite-youtube iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .pcard h3{margin:6px 0 6px;font-size:1.1rem}
 .pcard p{margin:0;color:var(--muted);font-size:.85rem}
 @media (max-width:900px){.atlas{grid-template-columns:1fr}.atlas-key{display:none}}
+.fellow-ini{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;flex:none;font:700 1.8rem var(--f-head);color:var(--rose);border:2px solid var(--line2);background:rgba(224,40,62,.12)}
