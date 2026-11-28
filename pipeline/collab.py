@@ -125,6 +125,7 @@ def _norm_inst(name: str) -> str:
         (r"national heart research institute singapore|national heart cent(re|er) singapore", "National Heart Centre Singapore"),
         (r"national university of singapore", "National University of Singapore"),
         (r"barts|william harvey|queen mary", "Barts / Queen Mary University of London"),
+        (r"minneapolis heart", "Minneapolis Heart Institute"),
         (r"national institute for health", ""),
     ]
     for rx, canon in rules:
@@ -159,7 +160,7 @@ def analyse(papers: list[dict]) -> dict:
 
     countries = [{"name": c, "papers": n, "lat": COUNTRIES[c][0], "lng": COUNTRIES[c][1]}
                  for c, n in by_country.most_common()]
-    institutions = [{"name": i, "papers": n, "country": inst_country.get(i, "")} for i, n in by_inst.most_common(40)]
+    institutions = [{"name": i, "papers": n, "country": inst_country.get(i, "")} for i, n in by_inst.most_common(200)]
 
     # co-author network: people on >= MIN_SHARED of the papers, links weighted by shared papers
     core = {a: s for a, s in author_papers.items() if len(s) >= MIN_SHARED}

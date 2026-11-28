@@ -345,6 +345,8 @@ def shortcode(m: re.Match) -> str:
             cards.append(f'<div class="funder reveal"><div class="mark" style="background:linear-gradient(135deg,{f["colour"]},#0d0607 160%)">{esc(f["short"])}</div>'
                          f'<h3>{esc(f["name"])}</h3><p>{esc(f["note"])}</p></div>')
         return '<div class="funder-grid">' + "".join(cards) + "</div>"
+    if kind == "countrymax":
+        return str(max((c["papers"] for c in COLLAB["countries"] if c["name"] != "United Kingdom"), default=1))
     if kind == "inst":
         return str(next((i["papers"] for i in COLLAB["institutions"] if i["name"] == arg), 0))
     if kind == "country":

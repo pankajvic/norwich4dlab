@@ -1,26 +1,27 @@
-<!--{"title": "Collaborators worldwide: a global cardiac MRI research network | Norwich 4D Lab", "description": "The Norwich 4D Lab publishes with partners in [[collab:countries]] countries, from Leiden and Singapore to the USA. See our collaborations on a 3D world map.", "path": "collaborators.html", "nav": "/collaborators.html", "head": "<script src=\"https://unpkg.com/globe.gl@2\" defer></script><script src=\"/static/js/collab.js\" defer></script>"}-->
+<!--{"title": "Collaborators worldwide: a global cardiac MRI research network | Norwich 4D Lab", "description": "The Norwich 4D Lab publishes with partners in [[collab:countries]] countries, from Leiden and Singapore to the USA. Explore our collaborations on an interactive world map.", "path": "collaborators.html", "nav": "/collaborators.html", "head": "<script src=\"https://cdn.jsdelivr.net/npm/d3@7\" defer></script><script src=\"https://cdn.jsdelivr.net/npm/topojson-client@3\" defer></script><script src=\"/static/js/collab.js\" defer></script>"}-->
 <section class="page-hero"><canvas aria-hidden="true"></canvas><div class="wrap">
 <span class="eyebrow">Collaborators</span><h1>Norwich to the world</h1>
-<p class="lead">Heart imaging research is a team effort. Our papers bring together cardiologists, physicists, engineers and data scientists in [[collab:countries]] countries. The map and figures below are drawn from the author addresses in PubMed and update as new papers appear.</p>
+<p class="lead">Heart imaging research is a team effort. Our papers bring together cardiologists, physicists, engineers and data scientists in [[collab:countries]] countries. The map is drawn from the author addresses in PubMed and updates as new papers appear.</p>
 <div class="stat-row"><div><b>[[collab:countries]]</b><span>countries</span></div><div><b>[[collab:international]]</b><span>papers with international co-authors</span></div></div>
 </div></section>
 
 <section class="section"><div class="wrap">
-<div class="section-head reveal"><div><span class="eyebrow">World map</span><h2>Where our co-authors work</h2></div><p>Partner countries are lit up; the taller the column, the more papers we have written together. Arcs run from Norwich. Drag to turn the globe, scroll to zoom, hover for numbers.</p></div>
-<div class="grid-2" style="grid-template-columns:1.6fr 1fr;align-items:start">
-<div class="globe-wrap reveal"><div id="globe" role="img" aria-label="3D world map: partner countries raised by number of shared papers, with arcs from Norwich"></div><div class="globe-legend">Column height: shared papers</div></div>
-<div class="chart reveal d1"><h3>Shared papers by country</h3><p class="sub">Outside the UK</p><div id="country-bars"></div></div>
+<div class="section-head reveal"><div><span class="eyebrow">World map</span><h2>Where our research partners are</h2></div><p>The deeper the red, the more papers we have written together. Arcs fly from Norwich to each partner. Hover over a country for its institutions; click a country or a name below to focus on it.</p></div>
+<div class="atlas reveal">
+<div class="atlas-map"><svg id="worldmap" data-w="1000" data-h="520" role="img" aria-label="World map with partner countries shaded by number of shared papers and arcs from Norwich"></svg><div id="map-tip" class="map-tip" hidden></div>
+<div class="atlas-key"><span>Shared papers</span><i></i><span class="ends"><em>1</em><em>[[countrymax]]</em></span></div></div>
+<aside class="atlas-side">
+<div id="spot" class="spot"><span class="eyebrow">Spotlight</span><h3>Our partners</h3><p>Each of our main partner countries is highlighted in turn.</p></div>
+<div class="europe"><span class="eyebrow">Europe close-up</span><svg id="europemap" data-w="420" data-h="360" role="img" aria-label="Close-up map of European partner countries"></svg></div>
+</aside>
 </div>
+<div id="map-chips" class="chips" style="margin-top:20px"></div>
 </div></section>
 
 <section class="section alt"><div class="wrap">
-<div class="section-head reveal"><div><span class="eyebrow">Highlights</span><h2>Partnerships that last</h2></div></div>
-<div class="grid-3">
-<div class="card reveal"><h3>The Netherlands</h3><p>Leiden University Medical Center is our most frequent international partner, on [[inst:Leiden University Medical Center]] shared papers.</p></div>
-<div class="card reveal d1"><h3>Singapore</h3><p>With the National Heart Centre Singapore and the National University of Singapore, co-authors in Singapore appear on [[country:Singapore]] of our papers.</p></div>
-<div class="card reveal d2"><h3>United States</h3><p>Co-authors in the United States appear on [[country:United States]] papers.</p></div>
-</div>
-<p style="margin-top:24px">In the UK, the lab grew out of Dr Garg's training in Leeds and Sheffield, and both remain close collaborators: the University of Leeds appears on [[inst:University of Leeds]] papers and the University of Sheffield on [[inst:University of Sheffield]].</p>
+<div class="section-head reveal"><div><span class="eyebrow">Partner countries</span><h2>Who we publish with</h2></div><p>Countries outside the UK, by number of shared papers, with their most frequent partner institutions.</p></div>
+<div id="partner-cards" class="pcards"></div>
+<p style="margin-top:28px">In the UK, the lab grew out of Dr Garg's training in Leeds and Sheffield, and both remain close collaborators: the University of Leeds appears on [[inst:University of Leeds]] papers and the University of Sheffield on [[inst:University of Sheffield]].</p>
 </div></section>
 
 <section class="section"><div class="wrap">
