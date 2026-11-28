@@ -385,6 +385,13 @@ def shortcode(m: re.Match) -> str:
                 stories.append(it["story"])
         chips = '<button class="chip on" data-f="">All stories</button>' + "".join(f'<button class="chip" data-f="{esc(x)}">{esc(x)}</button>' for x in stories)
         return f'<div class="chips" id="press-filter">{chips}</div><div class="presswall" id="presswall">' + "".join(press_card(it, i) for i, it in enumerate(items)) + "</div>"
+    if kind == "broadcast":
+        icons = {"TV": "📺", "radio": "📻", "print": "📰", "news": "📰", "news agency": "📰"}
+        rows = sorted(PRESS.get("broadcast", []), key=lambda x: str(x["date"]), reverse=True)
+        return '<div class="onair">' + "".join(
+            f'<div class="onair-item reveal"><span class="medium">{esc(x["medium"])}</span>'
+            f'<b>{esc(x["outlet"])}</b><span class="when">{dt.date.fromisoformat(str(x["date"])).strftime("%B %Y")}</span>'
+            f'<p>{esc(x["title"])}</p></div>' for x in rows) + "</div>"
     if kind == "pressfeature":
         it = next(x for x in PRESS["stories"] if x["outlet"] == arg)
         return press_card(it, 0, big=True)

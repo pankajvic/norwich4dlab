@@ -96,3 +96,10 @@ Citations shown on the site are Google Scholar's (profile sLtSJawAAAAJ), read on
 rules allow the profile page but not paging, so per-paper counts come from Scholar for the 100 papers on the
 profile page and from OpenAlex for the rest. If Google blocks a run, the previous figures are kept.
 The site does not show an h-index or funding amounts (investigator's decision, 28 Nov 2026).
+
+## Press and photos
+- data/press.yaml holds every news story (linked, with a headline snapshot from pipeline/capture_press.py),
+  the BBC and UEA films, and broadcast or print coverage recorded by the UEA press office (listed, not linked).
+  Add a story there, then run capture_press.py and build.py.
+- pipeline/photo_bokeh.py gives the team photo its portrait treatment (guests removed, venue blurred into
+  bokeh). It needs rembg: python -m venv .venv-photo, then .venv-photo/Scripts/pip install "rembg[cpu]" opencv-python-headless.

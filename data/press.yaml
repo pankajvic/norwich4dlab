@@ -51,3 +51,51 @@ stories:
   - {date: 2025-05-08, outlet: "University of Sheffield", title: "Cutting-edge MRI could revolutionise diagnosis of common heart problem aortic stenosis", url: "https://sheffield.ac.uk/news/cutting-edge-mri-could-revolutionise-diagnosis-common-heart-problem-aortic-stenosis", story: "4D flow in aortic stenosis", type: "press release"}
   # 2026
   - {date: 2026-01-28, outlet: "News-Medical", title: "Cardiac MRI breakthrough could be a game changer for assessing advanced heart failure", url: "https://www.news-medical.net/news/20260128/Cardiac-MRI-breakthrough-could-be-a-game-changer-for-assessing-advanced-heart-failure.aspx", story: "Oxygen in heart failure by MRI", type: "news", feature: true}
+  # added from the press office emails and web search, 28 Nov 2026
+  - {date: 2026-04-24, outlet: "University of East Anglia", title: "One in three NHS heart scans 'fail' but new research shows which patients are most at risk", url: "https://www.uea.ac.uk/about/news/article/one-in-three-nhs-heart-scans-fail-but-new-research-shows-which-patients-are-most-at-risk", story: "Heart scans that fail", type: "press release"}
+  - {date: 2026-04-23, outlet: "GB News", title: "NHS scans 'fail' up to one in three times as thousands of patients left 'without answers'", url: "https://www.gbnews.com/health/nhs-scan-echocardiogram-fail-patients", story: "Heart scans that fail", type: "news"}
+  - {date: 2026-04-23, outlet: "News-Medical", title: "Many heart scans fail to provide clear diagnostic results", url: "https://www.news-medical.net/news/20260423/Many-heart-scans-fail-to-provide-clear-diagnostic-results.aspx", story: "Heart scans that fail", type: "news"}
+  - {date: 2026-04-24, outlet: "Hits Radio Norfolk", title: "A third of common NHS heart scans 'fail' says UEA study", url: "https://www.hellorayo.co.uk/hits-radio/norfolk/news/uea-study-nhs-heart-scans-fail", story: "Heart scans that fail", type: "radio"}
+  - {date: 2025-05-01, outlet: "Medical Xpress", title: "Is your heart aging too fast? MRI technique reveals how unhealthy lifestyles can add decades", url: "https://medicalxpress.com/news/2025-05-heart-aging-fast-mri-technique.html", story: "Heart age by MRI", type: "news", no_snapshot: true}
+  - {date: 2025-05-01, outlet: "EurekAlert!", title: "Is your heart aging too fast?", url: "https://www.eurekalert.org/news-releases/1082311", story: "Heart age by MRI", type: "news"}
+  - {date: 2025-05-01, outlet: "Mirage News", title: "Is Your Heart Aging Prematurely?", url: "https://www.miragenews.com/is-your-heart-aging-prematurely-1453497/", story: "Heart age by MRI", type: "news", no_snapshot: true}
+  - {date: 2025-05-04, outlet: "The Sentinel (Assam)", title: "Unhealthy lifestyles may be ageing your heart too fast", url: "https://www.sentinelassam.com/topheadlines/unhealthy-lifestyles-may-be-ageing-your-heart-too-fast", story: "Heart age by MRI", type: "news", no_snapshot: true}
+  - {date: 2025-05-13, outlet: "TCTMD", title: "Four-dimensional flow CMR shows promise in aortic stenosis", url: "https://www.tctmd.com/news/four-dimensional-flow-cmr-shows-promise-aortic-stenosis", story: "4D flow in aortic stenosis", type: "news", no_snapshot: true}
+  - {date: 2024-08-12, outlet: "EurekAlert!", title: "Breakthrough heart MRI technique accurately predicts heart failure risk in general population", url: "https://www.eurekalert.org/news-releases/1054137", story: "Heart failure risk in UK Biobank", type: "news"}
+  - {date: 2024-08-12, outlet: "Cardiovascular Business", title: "MRI results help cardiologists predict heart failure risk", url: "https://cardiovascularbusiness.com/topics/clinical/heart-failure/mri-results-help-cardiologists-predict-heart-failure-risk", story: "Heart failure risk in UK Biobank", type: "news"}
+  - {date: 2024-08-12, outlet: "Medical Xpress", title: "Breakthrough heart MRI technique accurately predicts heart failure risk in general population", url: "https://medicalxpress.com/news/2024-08-mri-technique-accurately-heart-failure.html", story: "Heart failure risk in UK Biobank", type: "news", no_snapshot: true}
+  - {date: 2024-08-12, outlet: "News-Medical", title: "MRI scans show potential to replace invasive heart tests by predicting heart failure risk", url: "https://www.news-medical.net/news/20240812/MRI-scans-show-potential-to-replace-invasive-heart-tests-by-predicting-heart-failure-risk.aspx", story: "Heart failure risk in UK Biobank", type: "news"}
+  - {date: 2024-05-15, outlet: "ScienceDaily", title: "New cardiac research will save women's lives by improving detection of heart failure", url: "https://www.sciencedaily.com/releases/2024/05/240515122745.htm", story: "Heart failure in women", type: "news"}
+  - {date: 2024-07-12, outlet: "Newsbeezer (South Africa)", title: "Groundbreaking method for analyzing cardiac MRI scans developed using AI", url: "https://newsbeezer.com/southafrica/groundbreaking-method-for-analyzing-cardiac-mri-scans-developed-using-ai/", story: "AI for heart MRI", type: "news", no_snapshot: true}
+  - {date: 2022-05-05, outlet: "ScienceDaily", title: "How MRI could revolutionize heart failure diagnosis", url: "https://www.sciencedaily.com/releases/2022/05/220505085633.htm", story: "Heart pressure by MRI", type: "news"}
+  - {date: 2022-05-05, outlet: "University of East Anglia", title: "How MRI could revolutionise heart failure diagnosis", url: "https://www.uea.ac.uk/news/-/article/how-mri-could-revolutionise-heart-failure-diagnosis", story: "Heart pressure by MRI", type: "press release"}
+  - {date: 2022-09-23, outlet: "Business Standard", title: "Novel cutting-edge tech to diagnose heart failure in record time developed", url: "https://www.business-standard.com/article/current-affairs/novel-cutting-edge-tech-to-diagnose-heart-failure-in-record-time-developed-122092300622_1.html", story: "Super-fast 4D flow MRI", type: "news", no_snapshot: true}
+  - {date: 2022-09-23, outlet: "Daijiworld", title: "Novel cutting-edge tech to diagnose heart failure in record time developed", url: "https://www.daijiworld.com/news/newsDisplay?newsID=1002941", story: "Super-fast 4D flow MRI", type: "news"}
+  - {date: 2022-09-23, outlet: "Punjab News Express", title: "Novel cutting-edge tech to diagnose heart failure in record time developed", url: "https://www.punjabnewsexpress.com/technology/news/novel-cutting-edge-tech-to-diagnose-heart-failure-in-record-time-developed-182971", story: "Super-fast 4D flow MRI", type: "news"}
+  - {date: 2022-09-23, outlet: "MENAFN", title: "Novel cutting-edge tech to diagnose heart failure in record time developed", url: "https://menafn.com/1104913576/Novel-Cutting-Edge-Tech-To-Diagnose-Heart-Failure-In-Record-Time-Developed", story: "Super-fast 4D flow MRI", type: "news", no_snapshot: true}
+  - {date: 2021-08-21, outlet: "Eastern Daily Press", feature: true, title: "Meet the doctor pioneering 4D technology to treat heart disease", url: "https://www.edp24.co.uk/news/health/how-4d-mri-technology-helps-treat-heart-disease-8242790", story: "4D flow MRI in Norwich", type: "news"}
+  - {date: 2021-08-21, outlet: "East Anglian Daily Times", title: "Meet the doctor pioneering 4D technology to treat heart disease", url: "https://www.eadt.co.uk/news/health/how-4d-mri-technology-helps-treat-heart-disease-8242790", story: "4D flow MRI in Norwich", type: "news"}
+  - {date: 2021-08-21, outlet: "Cambs Times", title: "Meet the doctor pioneering 4D technology to treat heart disease", url: "https://www.cambstimes.co.uk/news/health/how-4d-mri-technology-helps-treat-heart-disease-8242790", story: "4D flow MRI in Norwich", type: "news", no_snapshot: true}
+  - {date: 2021-08-21, outlet: "The Comet", title: "Meet the doctor pioneering 4D technology to treat heart disease", url: "https://www.thecomet.net/news/health/how-4d-mri-technology-helps-treat-heart-disease-8242790", story: "4D flow MRI in Norwich", type: "news"}
+  - {date: 2021-07-29, outlet: "European Heart Journal (CardioPulse)", title: "4D flow MRI in clinical practice: feature by Mark Nicholls", url: "https://doi.org/10.1093/eurheartj/ehab487", story: "4D flow MRI in Norwich", type: "feature", no_snapshot: true}
+
+# Broadcast and print coverage recorded by the UEA press office (coverage reports from
+# Lisa Horton and colleagues). No public web link exists for these, so they are listed, not linked.
+broadcast:
+  - {date: 2026-04-24, outlet: "Daily Mail", medium: "print", title: "A third of costly heart tests 'fail' in the NHS"}
+  - {date: 2026-04-24, outlet: "The Sun", medium: "print", title: "'Failure' on heart tests"}
+  - {date: 2026-04-24, outlet: "The Telegraph", medium: "news", title: "Heart scans that fail"}
+  - {date: 2026-04-24, outlet: "Eastern Daily Press", medium: "print", title: "Heart scan results"}
+  - {date: 2026-04-24, outlet: "Western Morning News", medium: "print", title: "Third of NHS heart scans may 'fail'"}
+  - {date: 2026-04-23, outlet: "LBC", medium: "radio", title: "Heart scans that fail"}
+  - {date: 2026-04-23, outlet: "BBC Radio Norfolk", medium: "radio", title: "Heart scans that fail"}
+  - {date: 2026-04-23, outlet: "BBC Suffolk", medium: "radio", title: "Heart scans that fail"}
+  - {date: 2026-04-23, outlet: "Greatest Hits Radio", medium: "radio", title: "Heart scans that fail"}
+  - {date: 2026-01-28, outlet: "Bloomberg Radio and CBS News Radio", medium: "radio", title: "MRI could spare heart patients risky invasive tests"}
+  - {date: 2026-01-28, outlet: "SWNS", medium: "news agency", title: "Heart patients could be spared 'risky' invasive tests, thanks to MRI breakthrough"}
+  - {date: 2025-05-09, outlet: "Heart FM and LBC", medium: "radio", title: "4D flow MRI in aortic stenosis"}
+  - {date: 2025-05-01, outlet: "Fortune, India Today, CNN Brasil, O Globo, Yahoo", medium: "news", title: "Heart age by MRI: nearly 100 stories worldwide"}
+  - {date: 2024-08-13, outlet: "Daily Mirror", medium: "print", title: "Page lead: heart failure risk by MRI"}
+  - {date: 2022-09-22, outlet: "BBC Breakfast and BBC Look East", medium: "TV", title: "Breakthrough in MRI scans: super-fast 4D flow"}
+  - {date: 2022-04-27, outlet: "BBC Radio Norfolk", medium: "radio", title: "Norwich Research Park science slot"}
+  - {date: 2021-06-16, outlet: "BBC Look East", medium: "TV", title: "Norwich 4D heart scan, a first for a UK hospital"}
