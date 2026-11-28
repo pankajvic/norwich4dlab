@@ -184,5 +184,11 @@
     [q, th, yr, so].forEach(el => el.addEventListener('input', run)); run();
   }
 
+  /* Press wall: filter clippings by study */
+  const pf = $('#press-filter');
+  if (pf) pf.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return;
+    $$('.chip', pf).forEach(c => c.classList.toggle('on', c === b));
+    $$('#presswall .clipping').forEach(c => { c.hidden = !!b.dataset.f && c.dataset.story !== b.dataset.f; }); });
+
   $$('[data-thisyear]').forEach(e => e.textContent = new Date().getFullYear());
 })();

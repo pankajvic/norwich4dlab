@@ -359,3 +359,26 @@ lite-youtube iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .plot2d.tall{height:400px}
 .hbars a.hbar{color:inherit}
 .hbars a.hbar:hover span{color:#fff}
+
+/* press wall: tilted newspaper clippings */
+.videos.one{grid-template-columns:1fr}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.chip{background:rgba(255,255,255,.04);border:1px solid var(--line2);color:var(--ink2);border-radius:999px;padding:8px 14px;font:500 .86rem var(--f-body);cursor:pointer}
+.chip.on,.chip:hover{background:rgba(224,40,62,.2);border-color:var(--rose);color:#fff}
+.presswall{columns:4 250px;column-gap:26px}
+.clipping{--tilt:0deg;display:inline-block;width:100%;margin:0 0 30px;break-inside:avoid;color:inherit;transform:rotate(var(--tilt));transition:transform .35s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+.clipping:hover{transform:rotate(0) scale(1.04);z-index:2;position:relative}
+.clipping .paper{background:#f3efe6;padding:8px 8px 0;border-radius:3px 3px 0 0;overflow:hidden}
+.clipping .paper img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left top;filter:sepia(.12) contrast(1.02)}
+.clipping .cap{background:#f3efe6;color:#1d1416;padding:10px 12px 14px;border-radius:0 0 3px 3px}
+.clipping .outlet{display:inline-block;font:700 .7rem/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#9e1428;padding:4px 7px;border-radius:3px;margin-right:8px}
+.clipping .when{font-size:.75rem;color:#6d5a5c}
+.clipping .cap b{display:block;margin-top:8px;font:600 .98rem/1.3 var(--f-serif);color:#1d1416}
+.clip-text{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:18px;background:repeating-linear-gradient(0deg,#f3efe6 0 22px,#ece6da 22px 23px)}
+.clip-text b{font:800 1.3rem/1 var(--f-serif);color:#9e1428}
+.clip-text span{font:600 1.05rem/1.25 var(--f-serif);color:#1d1416}
+.clipping.big{transform:rotate(1.4deg)}
+.clipping.big .paper img{aspect-ratio:16/11}
+.clipping.big .cap b{font-size:1.25rem}
+.clipping[hidden]{display:none}
+@media (max-width:600px){.presswall{columns:1}.clipping{--tilt:0deg!important}}

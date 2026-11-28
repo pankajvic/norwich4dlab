@@ -57,6 +57,23 @@ if SCHOLAR:
         if _c is not None and _c >= _p["citations"]:
             _p["citations"], _p["cite_src"] = _c, "Google Scholar"
 COLLAB = COLLAB_MOD.analyse(PAPERS)
+PRESS = yaml.safe_load((DATA / "press.yaml").read_text("utf-8")) if (DATA / "press.yaml").exists() else {"stories": [], "videos": []}
+
+
+def _pslug(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:70]
+
+
+def press_card(it: dict, i: int, big: bool = False) -> str:
+    d = dt.date.fromisoformat(str(it["date"]))
+    snap = ROOT / "static" / "press" / f"{_pslug(it['outlet'] + '-' + it['title'])}.jpg"
+    img = (f'<img src="/static/press/{snap.name}" alt="" loading="lazy">' if snap.exists() and not it.get("no_snapshot")
+           else f'<div class="clip-text"><b>{esc(it["outlet"])}</b><span>{esc(it["title"])}</span></div>')
+    tilt = [-2.6, 1.8, -1.2, 2.4, -0.6, 1.1][i % 6]
+    return (f'<a class="clipping{" big" if big else ""}" style="--tilt:{tilt}deg" href="{esc(it["url"])}" target="_blank" rel="noopener" data-story="{esc(it["story"])}">'
+            f'<div class="paper">{img}</div><div class="cap"><span class="outlet">{esc(it["outlet"])}</span>'
+            f'<span class="when">{d.strftime("%B %Y")}</span><b>{esc(it["title"])}</b></div></a>')
+
 TODAY = dt.date.today()
 esc = html.escape
 
@@ -285,11 +302,13 @@ def post_card(m: dict) -> str:
             f'<h3>{esc(m["title"])}</h3><p>{esc(m["description"])}</p><span class="date">{d}</span></div></a>')
 
 
-def videos_html() -> str:
+def videos_html(which: str = "") -> str:
+    vs = PRESS.get("videos") or SITE["media"]["videos"]
+    vs = vs[:1] if which == "first" else vs[1:] if which == "rest" else vs
     return "".join(
         f'<div class="video reveal"><lite-youtube videoid="{v["id"]}" title="{esc(v["title"])}">'
         f'<a href="https://www.youtube.com/watch?v={v["id"]}" class="yt" style="background-image:url(https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg)" target="_blank" rel="noopener"><span class="play"></span></a></lite-youtube>'
-        f'<p><b>{esc(v["title"])}</b><br><small>{esc(v["source"])}</small></p></div>' for v in SITE["media"]["videos"])
+        f'<p><b>{esc(v["title"])}</b><br><small>{esc(v["source"])}</small></p></div>' for v in vs)
 
 
 def shortcode(m: re.Match) -> str:
@@ -357,7 +376,23 @@ def shortcode(m: re.Match) -> str:
             f'<li class="reveal"><span class="yr">{f["year"]}</span><div><b>{esc(f["funder"])}</b><span>{esc(f["title"])}</span></div><span class="amt">{esc(f["amount"])}</span></li>'
             for f in SITE["funding"]) + "</ul>"
     if kind == "videos":
-        return f'<div class="videos">{videos_html()}</div>'
+        return f'<div class="videos{" one" if arg == "first" else ""}">{videos_html(arg)}</div>'
+    if kind == "presswall":
+        items = sorted(PRESS["stories"], key=lambda x: str(x["date"]), reverse=True)
+        stories = []
+        for it in items:
+            if it["story"] not in stories:
+                stories.append(it["story"])
+        chips = '<button class="chip on" data-f="">All stories</button>' + "".join(f'<button class="chip" data-f="{esc(x)}">{esc(x)}</button>' for x in stories)
+        return f'<div class="chips" id="press-filter">{chips}</div><div class="presswall" id="presswall">' + "".join(press_card(it, i) for i, it in enumerate(items)) + "</div>"
+    if kind == "pressfeature":
+        it = next(x for x in PRESS["stories"] if x["outlet"] == arg)
+        return press_card(it, 0, big=True)
+    if kind == "pressstat":
+        if arg == "stories":
+            return str(len(PRESS["stories"]))
+        if arg == "outlets":
+            return str(len({x["outlet"] for x in PRESS["stories"]}))
     if kind == "press":
         return '<ul class="press">' + "".join(
             f'<li class="reveal"><a href="{esc(x["url"])}" target="_blank" rel="noopener"><span>{esc(x["outlet"])}</span>{esc(x["title"])}</a></li>'
