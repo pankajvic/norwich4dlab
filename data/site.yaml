@@ -46,9 +46,7 @@ team:
   - {name: David Hewson, role: "MRI Lead Radiographer", detail: "Led the development and optimisation of 4D flow imaging at NNUH and leads MRI safety.", photo: head-david.jpg}
 
 
-mres_students:
-  - {name: Tiya Bali, note: "MRes 2025, distinction: sex differences in pressure-volume loops"}
-  - {name: Aradhai Bana, note: "MRes 2025, distinction: MRI-derived filling pressure after heart attack"}
+mres_students: []
 previous_fellows:
   - {name: Dr Hosamadin Assadi, note: "PhD, AI for cardiac MRI analysis", photo: head-hosam-assadi.jpg}
   - {name: Dr Zia Mehmood, note: "Aortic flow in aortic stenosis and TAVI", photo: head-zia-mehmood.jpg}
