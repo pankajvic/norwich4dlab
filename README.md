@@ -77,7 +77,7 @@ Shortcodes usable in any page: `[[pmid:123]]` citation chip, `[[clip:name]]` MRI
   Hilmar Spohr, Hosam Assadi and Zia Mehmood were on the old site and are now listed only as alumni or not at all.
 - The UK HFpEF Registry involvement mentioned on the heart-failure patient page.
 - Tom Newman's and Sam Jenkins's award entries come from the CV; check the wording.
-- **Gareth Matthews's CV** (a Gmail draft asking for it is waiting in pankajvic@gmail.com Drafts): his page
+- **Gareth Matthews's CV**: his page
   states only what is confirmed (Associate Professor in Electrophysiology, former NIHR Clinical Lecturer, BSCMR
   Young Investigator Award 2023, research focus).
 - Captions on the two new photos: the London Valves photo names Alex Gall; the evening photo is captioned only
