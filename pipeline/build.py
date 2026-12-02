@@ -154,7 +154,7 @@ ICON = {
     "youtube": '<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9L15.8 12z"/></svg>',
     "award": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>',
 }
-LOGO = """<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="lg" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ff5a6e"/><stop offset="1" stop-color="#8e0f22"/></radialGradient></defs><path d="M24 41s-15-9.4-15-20.2C9 15 13 11 17.6 11c3 0 5.2 1.6 6.4 3.8C25.2 12.6 27.4 11 30.4 11 35 11 39 15 39 20.8 39 31.6 24 41 24 41z" fill="url(#lg)"/><path d="M6 25h9l3-6 5 13 4-10 3 3h12" fill="none" stroke="#FFE8EA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>"""
+LOGO = '<img class="logo-mark" src="/static/img/logo-mark.png" alt="" width="44" height="44">'  # original 4D Lab heart-in-circle
 
 NAV = [("/", "Home"), (None, "Research", [("/research.html", "Research themes"), ("/structural-interventions.html", "Structural interventions"), ("/4d-flow-mri.html", "4D flow MRI")]), ("/team.html", "Team"),
        ("/publications.html", "Publications"), ("/impact.html", "Impact"),
@@ -471,7 +471,7 @@ def head(meta: dict) -> str:
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Norwich4DLab">
 <meta name="twitter:creator" content="@HeartinMagnet">
-<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/static/img/logo.png">
 <link rel="alternate" type="application/rss+xml" title="Norwich 4D Lab blog" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&display=swap" rel="stylesheet">
@@ -512,7 +512,7 @@ def footer() -> str:
     return f"""</main>
 <footer class="site-footer"><div class="wrap">
 <div class="cols">
-<div class="about"><a class="brand" href="/">{LOGO}<span><b>Norwich 4D Lab</b><small>UEA · NNUH</small></span></a>
+<div class="about"><a href="/" aria-label="Norwich 4D Lab, home"><img class="logo-full" src="/static/img/logo-full.png" alt="4DLAB, Advanced Quantitative Cardiac Solutions" width="200" height="183" loading="lazy"></a>
 <p>An award-winning cardiovascular imaging research lab at the University of East Anglia and the Norfolk and Norwich University Hospitals, founded in 2020 by Dr Pankaj Garg.</p>
 <div class="socials">{soc}</div></div>
 <div><h4>Research</h4><ul><li><a href="/research.html">Research themes</a></li><li><a href="/4d-flow-mri.html">4D flow MRI</a></li><li><a href="/publications.html">Publications</a></li><li><a href="/impact.html">Research impact</a></li><li><a href="/awards.html">Awards</a></li></ul></div>
