@@ -1,0 +1,39 @@
+# Norwich 4D Lab
+
+> The Norwich 4D Lab is an award-winning cardiovascular imaging and physiology research group at the University of East Anglia and the Norfolk and Norwich University Hospitals, led by Dr Pankaj Garg. We develop 4D flow MRI, cardiac MRI and artificial-intelligence methods that measure how the heart pumps, fills and ages, without invasive tests.
+
+Led by Dr Pankaj Garg (MD (Hons), PGCME, PhD, MRCP, FHEA, FESC, FRCP), Associate Professor in Cardiovascular Medicine, University of East Anglia; Honorary Consultant Cardiologist, Norfolk and Norwich University Hospitals.
+Publications: 245 peer-reviewed papers, 10,349 citations (Google Scholar, 2026-11-28).
+Awards: NNUH Staff Awards winners twice (Research Team Award, November 2022; Research and Innovation Award, November 2026); student Young Investigator awards from BSCMR, BSE and the British Heart Valve Society.
+
+## Key pages
+
+- [Home](https://www.norwich4dlab.com/)
+- [Dr Pankaj Garg, cardiologist and 4D flow MRI researcher](https://www.norwich4dlab.com/pankaj-garg.html)
+- [4D flow MRI in Norwich](https://www.norwich4dlab.com/4d-flow-mri.html)
+- [Research themes](https://www.norwich4dlab.com/research.html)
+- [All publications](https://www.norwich4dlab.com/publications.html)
+- [Research impact](https://www.norwich4dlab.com/impact.html)
+- [Patient information on cardiac MRI](https://www.norwich4dlab.com/patients/)
+- [Masters of Research](https://www.norwich4dlab.com/mres.html)
+- [PhD opportunities](https://www.norwich4dlab.com/phd.html)
+- [Awards](https://www.norwich4dlab.com/awards.html)
+- [Blog](https://www.norwich4dlab.com/blog/)
+
+## Most-cited papers
+
+- Cardiac T1 Mapping and Extracellular Volume (ECV) in clinical practice: a comprehensive review. J Cardiovasc Magn Reson 2016. https://doi.org/10.1186/s12968-016-0308-4
+- Risk Factors Associated With Post-COVID-19 Condition: A Systematic Review and Meta-analysis. JAMA Intern Med 2023. https://doi.org/10.1001/jamainternmed.2023.0750
+- Cardiac biomarkers of acute coronary syndrome: from history to high-sensitivity cardiac troponin. Intern Emerg Med 2017. https://doi.org/10.1007/s11739-017-1612-1
+- 4D Flow cardiovascular magnetic resonance consensus statement: 2023 update. J Cardiovasc Magn Reson 2023. https://doi.org/10.1186/s12968-023-00942-z
+- Deep Learning-based Method for Fully Automatic Quantification of Left Ventricle Function from Cine MR Images: A Multivendor, Multicenter Study. Radiology 2019. https://doi.org/10.1148/radiol.2018180513
+- Athletic Cardiac Adaptation in Males Is a Consequence of Elevated Myocyte Mass. Circ Cardiovasc Imaging 2016. https://doi.org/10.1161/CIRCIMAGING.115.003579
+- Assessment of mitral valve regurgitation by cardiovascular magnetic resonance imaging. Nat Rev Cardiol 2020. https://doi.org/10.1038/s41569-019-0305-z
+- Cardiac-MRI Predicts Clinical Worsening and Mortality in Pulmonary Arterial Hypertension: A Systematic Review and Meta-Analysis. JACC Cardiovasc Imaging 2021. https://doi.org/10.1016/j.jcmg.2020.08.013
+- Assessing Myocardial Extracellular Volume by T1 Mapping to Distinguish Hypertrophic Cardiomyopathy From Athlete's Heart. J Am Coll Cardiol 2016. https://doi.org/10.1016/j.jacc.2016.02.054
+- Association Between Renin-Angiotensin-Aldosterone System Inhibitors and Clinical Outcomes in Patients With COVID-19: A Systematic Review and Meta-analysis. JAMA Netw Open 2021. https://doi.org/10.1001/jamanetworkopen.2021.3594
+- Diagnostic accuracy of CT pulmonary angiography in suspected pulmonary hypertension. Eur Radiol 2020. https://doi.org/10.1007/s00330-020-06846-1
+- Left ventricular blood flow kinetic energy after myocardial infarction - insights from 4D flow cardiovascular magnetic resonance. J Cardiovasc Magn Reson 2018. https://doi.org/10.1186/s12968-018-0483-6
+- Diabetes Mellitus, Microalbuminuria, and Subclinical Cardiac Disease: Identification and Monitoring of Individuals at Risk of Heart Failure. J Am Heart Assoc 2017. https://doi.org/10.1161/JAHA.117.005539
+- Fully automated, inline quantification of myocardial blood flow with cardiovascular magnetic resonance: repeatability of measurements in healthy subjects. J Cardiovasc Magn Reson 2018. https://doi.org/10.1186/s12968-018-0462-y
+- Cardiac magnetic resonance identifies raised left ventricular filling pressure: prognostic implications. Eur Heart J 2022. https://doi.org/10.1093/eurheartj/ehac207
