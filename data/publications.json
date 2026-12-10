@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T19:19+00:00",
+ "updated": "2026-12-10T21:14+00:00",
  "source": "https://www.ncbi.nlm.nih.gov/myncbi/1NQJa8wIuyFQa/bibliography/public/",
  "count": 246,
  "papers": [
@@ -37,7 +37,7 @@
    "month": "Dec",
    "date": "2026-12-02",
    "doi": "10.1016/j.jacadv.2026.103577",
-   "pmcid": "",
+   "pmcid": "PMC13850527",
    "types": [
     "Journal Article"
    ],
@@ -851,7 +851,7 @@
    "citations_by_year": {
     "2026": 1
    },
-   "fwci": 1.9137,
+   "fwci": 1.8954,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -2200,7 +2200,7 @@
    "citations_by_year": {
     "2026": 2
    },
-   "fwci": 4.4616,
+   "fwci": 4.3999,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -2285,7 +2285,7 @@
    "citations_by_year": {
     "2026": 6
    },
-   "fwci": 0.7536,
+   "fwci": 0.7473,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -2504,7 +2504,7 @@
    "citations_by_year": {
     "2026": 2
    },
-   "fwci": 0.2153,
+   "fwci": 0.2128,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -3575,7 +3575,7 @@
     "2026": 8,
     "2025": 3
    },
-   "fwci": 4.4779,
+   "fwci": 4.4527,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -3702,7 +3702,7 @@
    "citations_by_year": {
     "2026": 4
    },
-   "fwci": 1.6216,
+   "fwci": 1.6191,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -4097,7 +4097,7 @@
     "2026": 1,
     "2025": 2
    },
-   "fwci": 0.1496,
+   "fwci": 0.1479,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -5484,13 +5484,13 @@
    "grants": [
     "British Heart Foundation"
    ],
-   "citations": 36,
+   "citations": 37,
    "citations_by_year": {
-    "2026": 19,
+    "2026": 20,
     "2025": 14,
     "2024": 3
    },
-   "fwci": 2.2183,
+   "fwci": 2.2661,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -6177,7 +6177,7 @@
     "2025": 27,
     "2024": 9
    },
-   "fwci": 1.2518,
+   "fwci": 1.2366,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -6247,13 +6247,13 @@
     ]
    ],
    "grants": [],
-   "citations": 33,
+   "citations": 34,
    "citations_by_year": {
     "2026": 15,
     "2025": 15,
-    "2024": 3
+    "2024": 4
    },
-   "fwci": 2.8175,
+   "fwci": 2.8987,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -7657,14 +7657,14 @@
     "NHLBI NIH HHS",
     "NINDS NIH HHS"
    ],
-   "citations": 386,
+   "citations": 388,
    "citations_by_year": {
     "2026": 161,
-    "2025": 127,
+    "2025": 128,
     "2024": 81,
-    "2023": 17
+    "2023": 18
    },
-   "fwci": 40.3796,
+   "fwci": 40.5332,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -7789,7 +7789,7 @@
     "2024": 4,
     "2023": 2
    },
-   "fwci": 3.6709,
+   "fwci": 3.6586,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -8533,7 +8533,7 @@
     "2026": 2,
     "2025": 1
    },
-   "fwci": 0.3169,
+   "fwci": 0.3134,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -9012,14 +9012,14 @@
     ]
    ],
    "grants": [],
-   "citations": 972,
+   "citations": 975,
    "citations_by_year": {
-    "2026": 241,
+    "2026": 243,
     "2025": 284,
     "2024": 318,
     "2023": 129
    },
-   "fwci": 34.5083,
+   "fwci": 34.4469,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -9621,7 +9621,7 @@
     "2024": 6,
     "2023": 5
    },
-   "fwci": 1.202,
+   "fwci": 1.2015,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -10442,7 +10442,7 @@
     "2024": 1,
     "2023": 2
    },
-   "fwci": 0.601,
+   "fwci": 0.6007,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -11060,7 +11060,7 @@
     "2023": 1,
     "2022": 2
    },
-   "fwci": 0.8366,
+   "fwci": 0.8371,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -12587,7 +12587,7 @@
     "2023": 6,
     "2022": 2
    },
-   "fwci": 0.5313,
+   "fwci": 0.5302,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -13282,7 +13282,7 @@
     "2023": 2,
     "2022": 7
    },
-   "fwci": 0.5313,
+   "fwci": 0.5302,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -14527,16 +14527,16 @@
     "British Heart Foundation",
     "Wellcome Trust"
    ],
-   "citations": 37,
+   "citations": 38,
    "citations_by_year": {
     "2026": 6,
-    "2025": 3,
+    "2025": 4,
     "2024": 6,
     "2023": 11,
     "2022": 7,
     "2021": 4
    },
-   "fwci": 3.9799,
+   "fwci": 3.9798,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -15228,7 +15228,7 @@
     "2022": 11,
     "2021": 7
    },
-   "fwci": 1.1219,
+   "fwci": 1.1202,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -15662,16 +15662,16 @@
    "grants": [
     "Wellcome Trust"
    ],
-   "citations": 43,
+   "citations": 44,
    "citations_by_year": {
     "2026": 11,
-    "2025": 8,
+    "2025": 9,
     "2024": 9,
     "2023": 8,
     "2022": 5,
     "2021": 2
    },
-   "fwci": 0.6473,
+   "fwci": 0.6463,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -16616,19 +16616,19 @@
    "grants": [
     "Wellcome Trust"
    ],
-   "citations": 207,
+   "citations": 209,
    "citations_by_year": {
     "2026": 21,
-    "2025": 40,
+    "2025": 41,
     "2024": 37,
     "2023": 32,
     "2022": 25,
-    "2021": 40,
+    "2021": 41,
     "2020": 10,
     "2015": 1,
     "2014": 1
    },
-   "fwci": 3.3161,
+   "fwci": 3.3568,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -16956,17 +16956,17 @@
     ]
    ],
    "grants": [],
-   "citations": 71,
+   "citations": 72,
    "citations_by_year": {
     "2026": 8,
     "2025": 4,
     "2024": 9,
-    "2023": 11,
+    "2023": 12,
     "2022": 13,
     "2021": 13,
     "2020": 13
    },
-   "fwci": 5.7235,
+   "fwci": 5.7233,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -17974,19 +17974,19 @@
    "grants": [
     "British Heart Foundation"
    ],
-   "citations": 234,
+   "citations": 235,
    "citations_by_year": {
     "2026": 14,
     "2025": 24,
     "2024": 18,
-    "2023": 27,
+    "2023": 28,
     "2022": 56,
     "2021": 33,
     "2020": 41,
     "2019": 19,
     "2018": 2
    },
-   "fwci": 9.6262,
+   "fwci": 9.6413,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -18348,10 +18348,10 @@
    "grants": [
     "British Heart Foundation"
    ],
-   "citations": 107,
+   "citations": 108,
    "citations_by_year": {
     "2026": 12,
-    "2025": 10,
+    "2025": 11,
     "2024": 19,
     "2023": 17,
     "2022": 20,
@@ -18359,7 +18359,7 @@
     "2020": 8,
     "2019": 6
    },
-   "fwci": 3.6927,
+   "fwci": 3.6968,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -18641,11 +18641,11 @@
     "Medical Research Council",
     "Wellcome Trust"
    ],
-   "citations": 56,
+   "citations": 57,
    "citations_by_year": {
     "2026": 6,
     "2025": 9,
-    "2024": 10,
+    "2024": 11,
     "2023": 7,
     "2022": 7,
     "2021": 6,
@@ -18653,7 +18653,7 @@
     "2019": 2,
     "2018": 1
    },
-   "fwci": 0.6194,
+   "fwci": 0.6231,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -19068,7 +19068,7 @@
     "2020": 2,
     "2019": 1
    },
-   "fwci": 3.2003,
+   "fwci": 3.192,
    "top10": true,
    "open_access": false,
    "altmetric": null,
@@ -20243,12 +20243,12 @@
     ]
    ],
    "grants": [],
-   "citations": 434,
+   "citations": 436,
    "citations_by_year": {
     "2026": 42,
-    "2025": 49,
+    "2025": 50,
     "2024": 63,
-    "2023": 79,
+    "2023": 80,
     "2022": 59,
     "2021": 40,
     "2020": 43,
@@ -20256,7 +20256,7 @@
     "2018": 17,
     "2017": 7
    },
-   "fwci": 4.2371,
+   "fwci": 4.2365,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -20758,11 +20758,11 @@
     ]
    ],
    "grants": [],
-   "citations": 1050,
+   "citations": 1054,
    "citations_by_year": {
-    "2026": 128,
+    "2026": 129,
     "2025": 141,
-    "2024": 154,
+    "2024": 155,
     "2023": 126,
     "2022": 134,
     "2021": 117,
@@ -20773,7 +20773,7 @@
     "2016": 3,
     "2015": 1
    },
-   "fwci": 6.569,
+   "fwci": 6.5597,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -21946,7 +21946,7 @@
    "grants": [
     "British Heart Foundation"
    ],
-   "citations": 130,
+   "citations": 131,
    "citations_by_year": {
     "2026": 12,
     "2025": 12,
@@ -21962,7 +21962,7 @@
     "2015": 1,
     "2013": 1
    },
-   "fwci": 6.2131,
+   "fwci": 6.2098,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -23254,14 +23254,14 @@
     []
    ],
    "grants": [],
-   "citations": 9,
+   "citations": 10,
    "citations_by_year": {
     "2017": 1,
     "2015": 1,
     "2013": 3,
     "2012": 1
    },
-   "fwci": 1.2738,
+   "fwci": 1.2711,
    "top10": false,
    "open_access": false,
    "altmetric": null,
