@@ -1,8 +1,91 @@
 {
- "updated": "2026-12-11T22:18+00:00",
+ "updated": "2026-12-12T20:59+00:00",
  "source": "https://www.ncbi.nlm.nih.gov/myncbi/1NQJa8wIuyFQa/bibliography/public/",
- "count": 246,
+ "count": 247,
  "papers": [
+  {
+   "pmid": "43165095",
+   "title": "Cardiac MRI-derived coronary perfusion pressure and its association with perfusion, remodelling and clinical outcomes in heart failure patients.",
+   "abstract": "PURPOSE: Coronary perfusion pressure (CPP), approximated as diastolic arterial pressure minus left-sided filling pressure, may provide an integrated marker of haemodynamic vulnerability in heart failure. We assessed whether cardiovascular magnetic resonance (CMR)-derived CPP relates to quantitative perfusion, remodelling, and outcomes. METHODS: In a prospective cohort, ambulatory adults with heart failure diagnosed within 12 months underwent same-day clinical assessment and CMR. Pulmonary capillary wedge pressure (PCWP) was estimated non-invasively using CMR-derived left atrial volume, left ventricular mass, and sex. CPP was defined as brachial diastolic pressure minus CMR-PCWP. Resting myocardial blood flow (MBF) was measured by in-line perfusion mapping and diffuse remodelling by extracellular volume fraction (ECV). The primary outcome was a composite of all-cause death and heart-failure hospitalisation. RESULTS: Five hundred eighty-two participants were included (383 men; median age 63 years; 308/223/51 NYHA I/II/III). CPP decreased with advancing NYHA class (57, 55, 53 mmHg; P = 0.03) and declined stepwise across MBF bands (P < 0.0001). Compared to CPP > 49 mmHg, CPP ≤ 49 mmHg was associated with higher NT-proBNP, larger ventricular volumes, lower ejection fraction, higher ECV, and lower resting MBF (0.57 vs. 0.61 mL·g - 1·min - 1; P = 0.013). Complete follow-up was available in 562 patients. Over 3 ± 2 years, 80 outcome events (14%) occurred. Event rates were 18.2% for CPP ≤ 49 mmHg vs. 12.9% for CPP > 49 mmHg (hazard ratio 1.92, 95% CI 1.13-3.28; log-rank P = 0.02); this association was attenuated after adjusting for CMR-PCWP (P = 0.12). CONCLUSION: CMR-derived CPP aligns with quantitative perfusion and identifies a congestion-remodelling phenotype associated with worse unadjusted outcomes. Its independent prognostic value remains uncertain.",
+   "authors": [
+    "Garg P",
+    "Li R",
+    "Newman TA",
+    "Gosling R",
+    "Gall A",
+    "Chambers B",
+    "Patel R",
+    "Matthews G",
+    "Swoboda PP"
+   ],
+   "journal": "Int J Cardiovasc Imaging",
+   "journal_full": "The international journal of cardiovascular imaging",
+   "year": 2026,
+   "month": "Dec",
+   "date": "2026-12-10",
+   "doi": "10.1007/s10554-026-03877-5",
+   "pmcid": "",
+   "types": [
+    "Journal Article"
+   ],
+   "mesh": [],
+   "keywords": [
+    "Blood pressure",
+    "Coronary circulation",
+    "Haemodynamics",
+    "Heart failure",
+    "Magnetic resonance imaging",
+    "Pulmonary wedge pressure"
+   ],
+   "affiliations": [
+    [
+     "Norwich Medical School, University of East Anglia, Norwich Research Park, Norwich, Norfolk, NR4 7UQ, UK. p.garg@uea.ac.uk.",
+     "Norfolk and Norwich University Hospitals NHS Foundation Trust, Norfolk, UK. p.garg@uea.ac.uk."
+    ],
+    [
+     "Norwich Medical School, University of East Anglia, Norwich Research Park, Norwich, Norfolk, NR4 7UQ, UK.",
+     "Norfolk and Norwich University Hospitals NHS Foundation Trust, Norfolk, UK."
+    ],
+    [
+     "School of Medicine and Population Health, University of Sheffield, Sheffield, UK.",
+     "Sheffield Teaching Hospitals NHS Foundation Trust, Sheffield, UK."
+    ],
+    [
+     "School of Medicine and Population Health, University of Sheffield, Sheffield, UK.",
+     "Sheffield Teaching Hospitals NHS Foundation Trust, Sheffield, UK."
+    ],
+    [
+     "Norwich Medical School, University of East Anglia, Norwich Research Park, Norwich, Norfolk, NR4 7UQ, UK.",
+     "Norfolk and Norwich University Hospitals NHS Foundation Trust, Norfolk, UK."
+    ],
+    [
+     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds, UK."
+    ],
+    [
+     "Leeds Teaching Hospitals NHS Trust, Leeds, UK."
+    ],
+    [
+     "Norwich Medical School, University of East Anglia, Norwich Research Park, Norwich, Norfolk, NR4 7UQ, UK.",
+     "Norfolk and Norwich University Hospitals NHS Foundation Trust, Norfolk, UK."
+    ],
+    [
+     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds, UK.",
+     "Leeds Teaching Hospitals NHS Trust, Leeds, UK."
+    ]
+   ],
+   "grants": [
+    "British Heart Foundation",
+    "National Institute for Health and Care Research",
+    "Wellcome Trust"
+   ],
+   "citations": 0,
+   "citations_by_year": {},
+   "fwci": 0.0,
+   "top10": false,
+   "open_access": true,
+   "altmetric": null,
+   "first_seen": "2026-12-12"
+  },
   {
    "pmid": "43131966",
    "title": "Restoring Physiological Flow, an Emerging Measure of Valve Performance Following Aortic Valve Interventions.",
@@ -332,7 +415,7 @@
    "citations_by_year": {
     "2026": 1
    },
-   "fwci": 0.7017,
+   "fwci": 0.6912,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -349,7 +432,7 @@
    "journal": "Clin Med (Lond)",
    "journal_full": "Clinical medicine (London, England)",
    "year": 2026,
-   "month": "Oct",
+   "month": "Nov",
    "date": "2026-10-15",
    "doi": "10.1016/j.clinme.2026.100661",
    "pmcid": "PMC13737737",
@@ -666,9 +749,11 @@
    "grants": [
     "Wellcome Trust"
    ],
-   "citations": 0,
-   "citations_by_year": {},
-   "fwci": 0.0,
+   "citations": 1,
+   "citations_by_year": {
+    "2026": 1
+   },
+   "fwci": 1.8411,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -767,9 +852,11 @@
     "Edwards Lifesciences (United States)",
     "Wellcome Trust"
    ],
-   "citations": 0,
-   "citations_by_year": {},
-   "fwci": 0.0,
+   "citations": 1,
+   "citations_by_year": {
+    "2026": 1
+   },
+   "fwci": 1.8411,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -1259,11 +1346,11 @@
     ]
    ],
    "grants": [],
-   "citations": 1,
+   "citations": 2,
    "citations_by_year": {
-    "2026": 1
+    "2026": 2
    },
-   "fwci": 1.8572,
+   "fwci": 3.6822,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -1442,7 +1529,7 @@
    "citations_by_year": {
     "2026": 2
    },
-   "fwci": 4.2584,
+   "fwci": 4.2001,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -2115,7 +2202,7 @@
    "citations_by_year": {
     "2026": 3
    },
-   "fwci": 2.1052,
+   "fwci": 2.0735,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -2196,11 +2283,11 @@
     ]
    ],
    "grants": [],
-   "citations": 2,
+   "citations": 3,
    "citations_by_year": {
-    "2026": 2
+    "2026": 3
    },
-   "fwci": 4.3115,
+   "fwci": 6.4094,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -2285,7 +2372,7 @@
    "citations_by_year": {
     "2026": 6
    },
-   "fwci": 0.7473,
+   "fwci": 0.733,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -2565,11 +2652,11 @@
    "grants": [
     "Wellcome Trust"
    ],
-   "citations": 3,
+   "citations": 4,
    "citations_by_year": {
-    "2026": 3
+    "2026": 4
    },
-   "fwci": 0.3182,
+   "fwci": 0.4221,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -2740,7 +2827,7 @@
    "citations_by_year": {
     "2026": 4
    },
-   "fwci": 1.5223,
+   "fwci": 1.5135,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -3199,7 +3286,7 @@
    "citations_by_year": {
     "2026": 3
    },
-   "fwci": 1.201,
+   "fwci": 1.1939,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -3417,7 +3504,7 @@
    "citations_by_year": {
     "2026": 5
    },
-   "fwci": 2.0016,
+   "fwci": 1.9898,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -3702,7 +3789,7 @@
    "citations_by_year": {
     "2026": 4
    },
-   "fwci": 1.6013,
+   "fwci": 1.5919,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -4029,7 +4116,7 @@
     "2026": 21,
     "2025": 15
    },
-   "fwci": 2.1992,
+   "fwci": 2.1686,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -5173,7 +5260,7 @@
     "2025": 8,
     "2024": 3
    },
-   "fwci": 4.4017,
+   "fwci": 4.381,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -5490,7 +5577,7 @@
     "2025": 14,
     "2024": 3
    },
-   "fwci": 2.2603,
+   "fwci": 2.2288,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -5908,7 +5995,7 @@
     "2025": 3,
     "2024": 3
    },
-   "fwci": 1.6249,
+   "fwci": 1.6047,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -6171,13 +6258,13 @@
    "grants": [
     "Wellcome Trust"
    ],
-   "citations": 67,
+   "citations": 68,
    "citations_by_year": {
-    "2026": 32,
+    "2026": 33,
     "2025": 26,
     "2024": 9
    },
-   "fwci": 1.2121,
+   "fwci": 1.2271,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -6460,7 +6547,7 @@
     "2024": 7,
     "2023": 1
    },
-   "fwci": 1.7797,
+   "fwci": 1.7588,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -6956,13 +7043,13 @@
     ]
    ],
    "grants": [],
-   "citations": 24,
+   "citations": 25,
    "citations_by_year": {
-    "2026": 7,
+    "2026": 8,
     "2025": 12,
     "2024": 5
    },
-   "fwci": 3.2235,
+   "fwci": 3.3431,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -7423,7 +7510,7 @@
     "2025": 14,
     "2024": 4
    },
-   "fwci": 3.6345,
+   "fwci": 3.5973,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -7664,7 +7751,7 @@
     "2024": 82,
     "2023": 18
    },
-   "fwci": 40.3446,
+   "fwci": 40.2452,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -8339,14 +8426,14 @@
     "Medical Research Council",
     "Wellcome Trust"
    ],
-   "citations": 44,
+   "citations": 45,
    "citations_by_year": {
-    "2026": 13,
+    "2026": 14,
     "2025": 18,
     "2024": 11,
     "2023": 2
    },
-   "fwci": 1.5183,
+   "fwci": 1.5485,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -8422,7 +8509,7 @@
     "2024": 1,
     "2023": 2
    },
-   "fwci": 0.8375,
+   "fwci": 0.8277,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -9012,14 +9099,14 @@
     ]
    ],
    "grants": [],
-   "citations": 973,
+   "citations": 974,
    "citations_by_year": {
-    "2026": 243,
+    "2026": 244,
     "2025": 284,
     "2024": 318,
     "2023": 127
    },
-   "fwci": 34.2924,
+   "fwci": 34.2237,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -9829,15 +9916,15 @@
     ]
    ],
    "grants": [],
-   "citations": 62,
+   "citations": 63,
    "citations_by_year": {
-    "2026": 20,
+    "2026": 21,
     "2025": 21,
     "2024": 15,
     "2023": 5,
     "2022": 1
    },
-   "fwci": 1.8687,
+   "fwci": 1.8616,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -10646,7 +10733,7 @@
    "citations_by_year": {
     "2023": 1
    },
-   "fwci": 0.1316,
+   "fwci": 0.127,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -10959,7 +11046,7 @@
     "2023": 6,
     "2022": 4
    },
-   "fwci": 3.9614,
+   "fwci": 3.9574,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -12033,7 +12120,7 @@
     "2023": 23,
     "2022": 9
    },
-   "fwci": 11.5206,
+   "fwci": 11.5024,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -12409,7 +12496,7 @@
     "2023": 9,
     "2022": 2
    },
-   "fwci": 1.1929,
+   "fwci": 1.1887,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -13385,15 +13472,15 @@
     ]
    ],
    "grants": [],
-   "citations": 22,
+   "citations": 23,
    "citations_by_year": {
-    "2026": 4,
+    "2026": 5,
     "2025": 4,
     "2024": 3,
     "2023": 5,
     "2022": 6
    },
-   "fwci": 1.99,
+   "fwci": 1.98,
    "top10": false,
    "open_access": false,
    "altmetric": null,
@@ -14107,16 +14194,16 @@
     ]
    ],
    "grants": [],
-   "citations": 140,
+   "citations": 139,
    "citations_by_year": {
     "2026": 5,
-    "2025": 13,
+    "2025": 12,
     "2024": 16,
     "2023": 27,
     "2022": 49,
     "2021": 30
    },
-   "fwci": 3.3612,
+   "fwci": 3.3586,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -15003,7 +15090,7 @@
     "2021": 8,
     "2020": 8
    },
-   "fwci": 4.8718,
+   "fwci": 4.8644,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -16021,16 +16108,16 @@
     "Medical Research Council",
     "Wellcome Trust"
    ],
-   "citations": 23,
+   "citations": 24,
    "citations_by_year": {
-    "2026": 3,
+    "2026": 4,
     "2025": 4,
     "2024": 5,
     "2023": 6,
     "2022": 3,
     "2021": 2
    },
-   "fwci": 1.5193,
+   "fwci": 1.5104,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -16256,7 +16343,7 @@
     "2020": 2,
     "2012": 1
    },
-   "fwci": 3.2479,
+   "fwci": 3.2429,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -16732,9 +16819,9 @@
    "grants": [
     "British Heart Foundation"
    ],
-   "citations": 44,
+   "citations": 45,
    "citations_by_year": {
-    "2026": 6,
+    "2026": 7,
     "2025": 10,
     "2024": 8,
     "2023": 9,
@@ -16742,7 +16829,7 @@
     "2021": 4,
     "2020": 4
    },
-   "fwci": 1.6143,
+   "fwci": 1.6061,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -17496,17 +17583,17 @@
     ]
    ],
    "grants": [],
-   "citations": 36,
+   "citations": 37,
    "citations_by_year": {
     "2026": 7,
-    "2025": 5,
+    "2025": 6,
     "2024": 3,
     "2023": 6,
     "2022": 4,
     "2021": 5,
     "2020": 6
    },
-   "fwci": 0.6632,
+   "fwci": 0.6627,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -17647,7 +17734,7 @@
     "2019": 5,
     "2018": 1
    },
-   "fwci": 4.9801,
+   "fwci": 4.9736,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -18348,9 +18435,9 @@
    "grants": [
     "British Heart Foundation"
    ],
-   "citations": 109,
+   "citations": 110,
    "citations_by_year": {
-    "2026": 12,
+    "2026": 13,
     "2025": 11,
     "2024": 20,
     "2023": 17,
@@ -18359,7 +18446,7 @@
     "2020": 8,
     "2019": 6
    },
-   "fwci": 3.6879,
+   "fwci": 3.6853,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -19001,7 +19088,7 @@
     "2019": 1,
     "2018": 1
    },
-   "fwci": 0.3342,
+   "fwci": 0.3333,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -19227,9 +19314,9 @@
    "grants": [
     "British Heart Foundation"
    ],
-   "citations": 90,
+   "citations": 91,
    "citations_by_year": {
-    "2026": 3,
+    "2026": 4,
     "2025": 10,
     "2024": 8,
     "2023": 7,
@@ -19241,7 +19328,7 @@
     "2017": 1,
     "2014": 1
    },
-   "fwci": 1.2578,
+   "fwci": 1.2567,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -20243,20 +20330,20 @@
     ]
    ],
    "grants": [],
-   "citations": 437,
+   "citations": 439,
    "citations_by_year": {
     "2026": 42,
     "2025": 50,
     "2024": 62,
     "2023": 81,
     "2022": 59,
-    "2021": 41,
+    "2021": 42,
     "2020": 43,
-    "2019": 35,
+    "2019": 36,
     "2018": 17,
     "2017": 7
    },
-   "fwci": 4.2445,
+   "fwci": 4.2749,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -20590,7 +20677,7 @@
     "2017": 3,
     "2016": 1
    },
-   "fwci": 3.7224,
+   "fwci": 3.6802,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -20758,9 +20845,9 @@
     ]
    ],
    "grants": [],
-   "citations": 1049,
+   "citations": 1050,
    "citations_by_year": {
-    "2026": 130,
+    "2026": 131,
     "2025": 141,
     "2024": 155,
     "2023": 126,
@@ -20773,7 +20860,7 @@
     "2016": 3,
     "2015": 1
    },
-   "fwci": 6.5204,
+   "fwci": 6.51,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -21555,9 +21642,9 @@
    "grants": [
     "British Heart Foundation"
    ],
-   "citations": 46,
+   "citations": 47,
    "citations_by_year": {
-    "2026": 2,
+    "2026": 3,
     "2025": 1,
     "2024": 8,
     "2023": 5,
@@ -21569,7 +21656,7 @@
     "2017": 4,
     "2016": 2
    },
-   "fwci": 2.539,
+   "fwci": 2.5364,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -22306,7 +22393,7 @@
     "2016": 2,
     "2015": 1
    },
-   "fwci": 0.7246,
+   "fwci": 0.7173,
    "top10": false,
    "open_access": false,
    "altmetric": null,
@@ -22373,14 +22460,14 @@
     ]
    ],
    "grants": [],
-   "citations": 60,
+   "citations": 61,
    "citations_by_year": {
     "2026": 1,
     "2025": 3,
     "2024": 5,
     "2023": 2,
     "2022": 5,
-    "2021": 2,
+    "2021": 3,
     "2020": 4,
     "2019": 8,
     "2018": 5,
@@ -22388,7 +22475,7 @@
     "2016": 12,
     "2015": 3
    },
-   "fwci": 1.5629,
+   "fwci": 1.5531,
    "top10": false,
    "open_access": true,
    "altmetric": null,
