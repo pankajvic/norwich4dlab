@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T23:12+00:00",
+ "updated": "2026-12-16T01:28+00:00",
  "source": "https://www.ncbi.nlm.nih.gov/myncbi/1NQJa8wIuyFQa/bibliography/public/",
  "count": 247,
  "papers": [
@@ -585,7 +585,7 @@
    "journal": "Circ Cardiovasc Interv",
    "journal_full": "Circulation. Cardiovascular interventions",
    "year": 2026,
-   "month": "Sep",
+   "month": "Dec",
    "date": "2026-09-22",
    "doi": "10.1161/CIRCINTERVENTIONS.126.017313",
    "pmcid": "",
@@ -595,24 +595,21 @@
    ],
    "mesh": [],
    "keywords": [
-    "atrial fibrillation",
-    "blood pressure",
+    "aortic valve disease",
     "echocardiography",
-    "hypertension",
-    "myocardial infarction"
+    "transcatheter aortic valve replacement"
    ],
    "affiliations": [
     [
-     "The Heart Center, Rigshospitalet, Copenhagen, Denmark (A.M., O.D.B., A.A.K., N.V.)."
+     "Department of Cardiology, The Heart Center, Rigshospitalet, Copenhagen, Denmark (A.M., O.D.B., A.A.K., N.V.)."
     ],
     [
-     "The Heart Center, Rigshospitalet, Copenhagen, Denmark (A.M., O.D.B., A.A.K., N.V.).",
+     "Department of Cardiology, The Heart Center, Rigshospitalet, Copenhagen, Denmark (A.M., O.D.B., A.A.K., N.V.).",
      "Department of Clinical Medicine, University of Copenhagen, Denmark (O.D.B.)."
     ],
     [
      "Valve Science Center, Minneapolis Heart Institute Foundation, MN (V.N.B.).",
-     "Minneapolis Heart Institute at Abbott Northwestern Hospital, MN (V.N.B., J.L.C.).",
-     "Allina Health Minneapolis Heart Institute, Abbott Northwestern Hospital, Minneapolis, MN (V.N.B., J.L.C.)."
+     "Minneapolis Heart Institute at Abbott Northwestern Hospital, MN (V.N.B.)."
     ],
     [
      "Department of Cardiovascular Medicine, Mayo Clinic, Rochester, MN (C.S.R.)."
@@ -628,18 +625,16 @@
      "Harrington Heart and Vascular Institute, University Hospitals Cleveland Medical Center, OH (I.R., G.F.A.)."
     ],
     [
-     "Department of Infection, Immunity & Cardiovascular Disease, University of Sheffield, United Kingdom (A.M.K.R., B.P.).",
-     "Cleveland Clinic London and St Thomas' Hospital, United Kingdom (A.M.K.R., B.P.)."
+     "Department of Infection, Immunity & Cardiovascular Disease, University of Sheffield, United Kingdom (A.M.K.R)."
     ],
     [
-     "The Heart Center, Rigshospitalet, Copenhagen, Denmark (A.M., O.D.B., A.A.K., N.V.)."
+     "Department of Cardiology, The Heart Center, Rigshospitalet, Copenhagen, Denmark (A.M., O.D.B., A.A.K., N.V.)."
     ],
     [
-     "The Heart Center, Rigshospitalet, Copenhagen, Denmark (A.M., O.D.B., A.A.K., N.V.)."
+     "Department of Cardiology, The Heart Center, Rigshospitalet, Copenhagen, Denmark (A.M., O.D.B., A.A.K., N.V.)."
     ],
     [
-     "Department of Infection, Immunity & Cardiovascular Disease, University of Sheffield, United Kingdom (A.M.K.R., B.P.).",
-     "Cleveland Clinic London and St Thomas' Hospital, United Kingdom (A.M.K.R., B.P.)."
+     "Cleveland Clinic London and St Thomas' Hospital, United Kingdom (B.P.)."
     ],
     [
      "Department of Cardiology, Inselspital, Bern University Hospital, University of Bern, Switzerland (S.W.)."
@@ -649,8 +644,7 @@
      "Harrington Heart and Vascular Institute, University Hospitals Cleveland Medical Center, OH (I.R., G.F.A.)."
     ],
     [
-     "Minneapolis Heart Institute at Abbott Northwestern Hospital, MN (V.N.B., J.L.C.).",
-     "Allina Health Minneapolis Heart Institute, Abbott Northwestern Hospital, Minneapolis, MN (V.N.B., J.L.C.)."
+     "Allina Health Minneapolis Heart Institute, Abbott Northwestern Hospital, Minneapolis, MN (J.L.C.)."
     ],
     [
      "Norfolk and Norwich University Hospitals, United Kingdom (P.G.).",
@@ -864,8 +858,8 @@
   },
   {
    "pmid": "42315029",
-   "title": "Incremental Prognostic Impact of Quantitative Perfusion CMR and T1 Mapping in Patients with Heart Failure.",
-   "abstract": "BACKGROUND: Alterations in myocardial perfusion and fibrosis are key components in the pathophysiology of heart failure (HF). However, the incremental prognostic value of combining myocardial perfusion and fibrosis remains unclear. The purpose of this study was to evaluate the incremental prognostic value of myocardial perfusion and diffuse fibrosis as defined by cardiovascular magnetic resonance (CMR) in patients with HF. MATERIALS AND METHODS: We collected data from prospectively recruited patients who were clinically diagnosed with HF and referred for CMR assessment between November 2017 to April 2024. Stress/rest myocardial blood flow (MBF) and perfusion reserve (MPR) were calculated from QP-CMR. Extracellular volume fraction (ECV) was calculated using T1 mapping. The primary endpoint was defined as a composite of HF hospitalization (HFH) and all-cause mortality, based on the timing of the first event. Univariate and multivariate Cox regression analysis, and global chi-square analysis were used to assess prognostic performance. RESULTS: A total of 677 patients with HF (median (interquartile range) 63.2 (55.2-72.3) years; 436 male.) were enrolled. During a median 3.5 year follow-up, 109 patients (16.1%) reached the primary endpoints (59 deaths and 50 HFHs). Lower tertile of MPR [adjusted hazard ratio (aHR) 1.74 (95% confidence interval 1.18-2.56), p=0.005) and higher tertiles of native T1 [aHR 1.74 (1.16-2.59), p=0.007] and ECV [aHR 2.35 (1.58-3.49), p<0.001] were associated with the occurrence of the primary endpoint, whereas stress and rest MBF were not significantly associated. Patients exhibiting both high-risk MPR and high-risk ECV had the poorest prognosis [aHR 4.01 (2.28-7.03), p<0.001] whereas patients with only isolated high-risk MPR (aHR 1.74 (1.06-2.86), p=0.027), or high-risk ECV [aHR 2.36(1.36-4.09), p=0.002] demonstrated significantly worse prognoses than patients with both parameters within the low-risk range. Adding ECV to age, sex, and conventional parameters increased the global chi-square values from 33.79 to 50.34 (p<0.001), and further addition of MPR to 57.78 (p=0.006). CONCLUSIONS: QP-CMR and T1 mapping provide incremental, complementary prognostic information for predicting adverse outcomes in HF patients. Impaired myocardial perfusion may be an important marker for risk stratification in addition to myocardial fibrosis in HF patients.",
+   "title": "Incremental prognostic impact of quantitative perfusion CMR and T1 mapping in patients with heart failure.",
+   "abstract": "BACKGROUND: Alterations in myocardial perfusion and fibrosis are key components in the pathophysiology of heart failure (HF). However, the incremental prognostic value of combining myocardial perfusion and fibrosis remains unclear. The purpose of this study was to evaluate the incremental prognostic value of myocardial perfusion and diffuse fibrosis as defined by cardiovascular magnetic resonance (CMR) in patients with HF. MATERIALS AND METHODS: We collected data from prospectively recruited patients who were clinically diagnosed with HF and referred for CMR assessment between November 2017 to April 2024. Stress/rest myocardial blood flow (MBF) and perfusion reserve (MPR) were calculated from quantitative perfusion-CMR (QP-CMR). Extracellular volume (ECV) fraction was calculated using T1 mapping. The primary endpoint was defined as a composite of HF hospitalization (HFH) and all-cause mortality, based on the timing of the first event. Univariate and multivariate Cox regression analysis, and global chi-square analysis were used to assess prognostic performance. RESULTS: A total of 677 patients with HF (median (interquartile range) 63.2 (55.2-72.3) years; 436 male.) were enrolled. During a median 3.5 year follow-up, 109 patients (16.1%, 109/677) reached the primary endpoints (59 deaths and 50 HFHs). Lower tertile of MPR [adjusted hazard ratio (aHR) 1.74 (95% confidence interval 1.18-2.56), p=0.005) and higher tertiles of native T1 [aHR 1.74 (1.16-2.59), p=0.007] and ECV [aHR 2.35 (1.58-3.49), p<0.001] were associated with the occurrence of the primary endpoint, whereas stress and rest MBF were not significantly associated. Patients exhibiting both high-risk MPR and high-risk ECV had the poorest prognosis [aHR 4.01 (2.28-7.03), p<0.001] whereas patients with only isolated high-risk MPR (aHR 1.74 (1.06-2.86), p=0.027), or high-risk ECV [aHR 2.36(1.36-4.09), p=0.002] demonstrated significantly worse prognoses than patients with both parameters within the low-risk range. Adding ECV to age, sex, and conventional parameters increased the global chi-square values from 33.79 to 50.34 (p<0.001), and further addition of MPR to 57.78 (p=0.006). CONCLUSIONS: QP-CMR and T1 mapping provide incremental, complementary prognostic information for predicting adverse outcomes in HF patients. Impaired myocardial perfusion may be an important marker for risk stratification in addition to myocardial fibrosis in HF patients.",
    "authors": [
     "Takafuji M",
     "Sia CH",
@@ -900,37 +894,37 @@
    ],
    "affiliations": [
     [
-     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds, LS2 9JT, United Kingdom; Department of Radiology, Mie University Hospital, Japan."
+     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds LS2 9JT, United Kingdom; Department of Radiology, Mie University Hospital, Japan."
     ],
     [
-     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds, LS2 9JT, United Kingdom."
+     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds LS2 9JT, United Kingdom."
     ],
     [
-     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds, LS2 9JT, United Kingdom."
+     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds LS2 9JT, United Kingdom."
     ],
     [
-     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds, LS2 9JT, United Kingdom."
+     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds LS2 9JT, United Kingdom."
     ],
     [
-     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds, LS2 9JT, United Kingdom."
+     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds LS2 9JT, United Kingdom."
     ],
     [
-     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds, LS2 9JT, United Kingdom."
+     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds LS2 9JT, United Kingdom."
     ],
     [
-     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds, LS2 9JT, United Kingdom; Baker Heart and Diabetes Institute and University of Melbourne, Australia."
+     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds LS2 9JT, United Kingdom; Baker Heart and Diabetes Institute and University of Melbourne, Australia."
     ],
     [
-     "National Institutes for Health, National Heart, Lung, and Blood Institute, Bethesda, MD."
+     "National Institutes for Health, National Heart, Lung, and Blood Institute, Bethesda, MD, United States."
     ],
     [
-     "Department of Cardiovascular and Metabolic Health, Norwich Medical School, University of East Anglia, Norwich Research Park, Norwich NR4 7UQ, Norfolk, UK; Norfolk and Norwich University Hospitals NHS Foundation Trust, Norwich NR4 7UY, Norfolk, UK."
+     "Department of Cardiovascular and Metabolic Health, Norwich Medical School, University of East Anglia, Norwich Research Park, Norwich, Norfolk NR4 7UQ, United Kingdom; Norfolk and Norwich University Hospitals NHS Foundation Trust, Norwich, Norfolk NR4 7UY, UK."
     ],
     [
-     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds, LS2 9JT, United Kingdom."
+     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds LS2 9JT, United Kingdom."
     ],
     [
-     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds, LS2 9JT, United Kingdom. Electronic address: p.swoboda@leeds.ac.uk."
+     "Leeds Institute of Cardiovascular and Metabolic Medicine, University of Leeds, Leeds LS2 9JT, United Kingdom. Electronic address: p.swoboda@leeds.ac.uk."
     ]
    ],
    "grants": [],
@@ -938,7 +932,7 @@
    "citations_by_year": {
     "2026": 1
    },
-   "fwci": 1.8332,
+   "fwci": 1.8401,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -1529,7 +1523,7 @@
    "citations_by_year": {
     "2026": 2
    },
-   "fwci": 4.2001,
+   "fwci": 4.1555,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -2287,7 +2281,7 @@
    "citations_by_year": {
     "2026": 3
    },
-   "fwci": 6.4094,
+   "fwci": 6.3504,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -3030,7 +3024,7 @@
    "citations_by_year": {
     "2026": 10
    },
-   "fwci": 4.0032,
+   "fwci": 3.9594,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -3077,7 +3071,7 @@
    "citations_by_year": {
     "2025": 2
    },
-   "fwci": 0.8006,
+   "fwci": 0.7919,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -3662,7 +3656,7 @@
     "2026": 8,
     "2025": 3
    },
-   "fwci": 4.4035,
+   "fwci": 4.3553,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -3895,7 +3889,7 @@
     "2026": 4,
     "2025": 1
    },
-   "fwci": 2.0016,
+   "fwci": 1.9797,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -4003,7 +3997,7 @@
    "citations_by_year": {
     "2026": 6
    },
-   "fwci": 0.6941,
+   "fwci": 0.6849,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -4184,7 +4178,7 @@
     "2026": 1,
     "2025": 2
    },
-   "fwci": 0.1479,
+   "fwci": 0.1464,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -4655,8 +4649,8 @@
     "2026": 7,
     "2025": 5
    },
-   "fwci": 2.377,
-   "top10": true,
+   "fwci": 2.3718,
+   "top10": false,
    "open_access": true,
    "altmetric": null,
    "first_seen": "2026-11-28"
@@ -4901,13 +4895,13 @@
    "grants": [
     "Wellcome Trust"
    ],
-   "citations": 22,
+   "citations": 23,
    "citations_by_year": {
-    "2026": 13,
+    "2026": 14,
     "2025": 7,
     "2024": 2
    },
-   "fwci": 3.1996,
+   "fwci": 3.3158,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -6471,7 +6465,7 @@
    "citations_by_year": {
     "2025": 1
    },
-   "fwci": 0.1343,
+   "fwci": 0.1328,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -6744,7 +6738,7 @@
    "citations_by_year": {
     "2026": 1
    },
-   "fwci": 0.1343,
+   "fwci": 0.1328,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -7049,7 +7043,7 @@
     "2025": 12,
     "2024": 5
    },
-   "fwci": 3.3431,
+   "fwci": 3.3189,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -7095,7 +7089,7 @@
    "citations_by_year": {
     "2026": 1
    },
-   "fwci": 0.1343,
+   "fwci": 0.1328,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -7744,14 +7738,14 @@
     "NHLBI NIH HHS",
     "NINDS NIH HHS"
    ],
-   "citations": 390,
+   "citations": 391,
    "citations_by_year": {
-    "2026": 162,
+    "2026": 163,
     "2025": 128,
     "2024": 82,
     "2023": 18
    },
-   "fwci": 40.1595,
+   "fwci": 40.1906,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -9372,7 +9366,7 @@
     "2024": 7,
     "2023": 3
    },
-   "fwci": 2.773,
+   "fwci": 2.764,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -9916,15 +9910,15 @@
     ]
    ],
    "grants": [],
-   "citations": 63,
+   "citations": 64,
    "citations_by_year": {
-    "2026": 21,
+    "2026": 22,
     "2025": 21,
     "2024": 15,
     "2023": 5,
     "2022": 1
    },
-   "fwci": 1.8616,
+   "fwci": 1.8581,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -10096,14 +10090,14 @@
    "grants": [
     "Wellcome Trust"
    ],
-   "citations": 16,
+   "citations": 17,
    "citations_by_year": {
-    "2026": 4,
+    "2026": 5,
     "2025": 4,
     "2024": 6,
     "2023": 2
    },
-   "fwci": 0.4551,
+   "fwci": 0.4541,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -10669,15 +10663,15 @@
     "Medical Research Council",
     "Wellcome Trust"
    ],
-   "citations": 56,
+   "citations": 57,
    "citations_by_year": {
-    "2026": 15,
+    "2026": 16,
     "2025": 14,
     "2024": 17,
     "2023": 6,
     "2022": 4
    },
-   "fwci": 5.4402,
+   "fwci": 5.3963,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -11882,7 +11876,7 @@
     "2023": 8,
     "2022": 6
    },
-   "fwci": 5.1357,
+   "fwci": 5.1159,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -14614,16 +14608,16 @@
     "British Heart Foundation",
     "Wellcome Trust"
    ],
-   "citations": 38,
+   "citations": 39,
    "citations_by_year": {
-    "2026": 6,
+    "2026": 7,
     "2025": 4,
     "2024": 6,
     "2023": 11,
     "2022": 7,
     "2021": 4
    },
-   "fwci": 3.9798,
+   "fwci": 3.9509,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -16931,9 +16925,9 @@
     "Medical Research Council",
     "Wellcome Trust"
    ],
-   "citations": 52,
+   "citations": 53,
    "citations_by_year": {
-    "2026": 4,
+    "2026": 5,
     "2025": 7,
     "2024": 7,
     "2023": 8,
@@ -16942,7 +16936,7 @@
     "2020": 5,
     "2019": 1
    },
-   "fwci": 1.1496,
+   "fwci": 1.1464,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -19155,7 +19149,7 @@
     "2020": 2,
     "2019": 1
    },
-   "fwci": 3.0245,
+   "fwci": 3.0222,
    "top10": true,
    "open_access": false,
    "altmetric": null,
@@ -19809,7 +19803,7 @@
     "2018": 8,
     "2017": 1
    },
-   "fwci": 3.5559,
+   "fwci": 3.5193,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -20048,7 +20042,7 @@
     "2018": 5,
     "2017": 1
    },
-   "fwci": 2.1933,
+   "fwci": 2.1695,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -20330,7 +20324,7 @@
     ]
    ],
    "grants": [],
-   "citations": 439,
+   "citations": 440,
    "citations_by_year": {
     "2026": 42,
     "2025": 50,
@@ -20338,12 +20332,12 @@
     "2023": 81,
     "2022": 59,
     "2021": 42,
-    "2020": 43,
+    "2020": 44,
     "2019": 36,
     "2018": 17,
     "2017": 7
    },
-   "fwci": 4.2749,
+   "fwci": 4.3053,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -20493,7 +20487,7 @@
     "2018": 2,
     "2017": 3
    },
-   "fwci": 1.4619,
+   "fwci": 1.4463,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -20845,14 +20839,14 @@
     ]
    ],
    "grants": [],
-   "citations": 1052,
+   "citations": 1053,
    "citations_by_year": {
     "2026": 131,
     "2025": 141,
     "2024": 156,
     "2023": 126,
     "2022": 133,
-    "2021": 116,
+    "2021": 117,
     "2020": 117,
     "2019": 61,
     "2018": 47,
@@ -20860,7 +20854,7 @@
     "2016": 3,
     "2015": 1
    },
-   "fwci": 6.5029,
+   "fwci": 6.5015,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -21150,7 +21144,7 @@
     "2017": 2,
     "2016": 2
    },
-   "fwci": 2.1929,
+   "fwci": 2.1695,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -21273,7 +21267,7 @@
     "2018": 3,
     "2017": 1
    },
-   "fwci": 1.0964,
+   "fwci": 1.0848,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -21395,7 +21389,7 @@
     "2017": 2,
     "2016": 2
    },
-   "fwci": 1.2192,
+   "fwci": 1.2127,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -21642,7 +21636,7 @@
    "grants": [
     "British Heart Foundation"
    ],
-   "citations": 47,
+   "citations": 48,
    "citations_by_year": {
     "2026": 3,
     "2025": 1,
@@ -21651,13 +21645,13 @@
     "2022": 6,
     "2021": 5,
     "2020": 5,
-    "2019": 4,
+    "2019": 5,
     "2018": 4,
     "2017": 4,
     "2016": 2
    },
-   "fwci": 2.5364,
-   "top10": false,
+   "fwci": 2.7119,
+   "top10": true,
    "open_access": true,
    "altmetric": null,
    "first_seen": "2026-11-28"
@@ -21856,7 +21850,7 @@
     "2017": 8,
     "2016": 3
    },
-   "fwci": 4.7522,
+   "fwci": 4.7006,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -22033,14 +22027,14 @@
    "grants": [
     "British Heart Foundation"
    ],
-   "citations": 131,
+   "citations": 132,
    "citations_by_year": {
     "2026": 12,
     "2025": 12,
     "2024": 11,
     "2023": 9,
     "2022": 14,
-    "2021": 17,
+    "2021": 18,
     "2020": 19,
     "2019": 13,
     "2018": 12,
@@ -22049,7 +22043,7 @@
     "2015": 1,
     "2013": 1
    },
-   "fwci": 6.1567,
+   "fwci": 6.1469,
    "top10": true,
    "open_access": true,
    "altmetric": null,
