@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T11:03+00:00",
+ "updated": "2026-12-21T13:27+00:00",
  "source": "https://www.ncbi.nlm.nih.gov/myncbi/1NQJa8wIuyFQa/bibliography/public/",
  "count": 247,
  "papers": [
@@ -415,7 +415,7 @@
    "citations_by_year": {
     "2026": 1
    },
-   "fwci": 0.6639,
+   "fwci": 0.6628,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -945,7 +945,7 @@
    "citations_by_year": {
     "2026": 1
    },
-   "fwci": 1.7232,
+   "fwci": 1.7143,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -1861,7 +1861,7 @@
    "citations_by_year": {
     "2026": 7
    },
-   "fwci": 14.2396,
+   "fwci": 14.0903,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -2294,7 +2294,7 @@
    "citations_by_year": {
     "2026": 3
    },
-   "fwci": 6.1027,
+   "fwci": 6.0387,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -2379,7 +2379,7 @@
    "citations_by_year": {
     "2026": 6
    },
-   "fwci": 0.7094,
+   "fwci": 0.7078,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -2482,7 +2482,7 @@
    "citations_by_year": {
     "2026": 1
    },
-   "fwci": 2.0342,
+   "fwci": 2.0129,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -3037,7 +3037,7 @@
    "citations_by_year": {
     "2026": 10
    },
-   "fwci": 3.874,
+   "fwci": 3.8618,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -4125,7 +4125,7 @@
     "2026": 21,
     "2025": 15
    },
-   "fwci": 2.1216,
+   "fwci": 2.1181,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -4795,7 +4795,7 @@
     "2026": 8,
     "2025": 1
    },
-   "fwci": 1.2775,
+   "fwci": 1.2766,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -5587,7 +5587,7 @@
     "2025": 14,
     "2024": 3
    },
-   "fwci": 2.1805,
+   "fwci": 2.1769,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -6005,7 +6005,7 @@
     "2025": 4,
     "2024": 3
    },
-   "fwci": 1.7185,
+   "fwci": 1.7019,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -6557,7 +6557,7 @@
     "2024": 7,
     "2023": 1
    },
-   "fwci": 1.8261,
+   "fwci": 1.823,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -6907,7 +6907,7 @@
     "2025": 8,
     "2024": 8
    },
-   "fwci": 0.8636,
+   "fwci": 0.8627,
    "top10": false,
    "open_access": false,
    "altmetric": null,
@@ -7059,7 +7059,7 @@
     "2025": 12,
     "2024": 5
    },
-   "fwci": 3.4371,
+   "fwci": 3.4038,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -7520,7 +7520,7 @@
     "2025": 14,
     "2024": 4
    },
-   "fwci": 3.6629,
+   "fwci": 3.6552,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -7886,7 +7886,7 @@
     "2024": 4,
     "2023": 2
    },
-   "fwci": 3.6722,
+   "fwci": 3.6656,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -8013,7 +8013,7 @@
     "2024": 6,
     "2023": 2
    },
-   "fwci": 1.2004,
+   "fwci": 1.199,
    "top10": false,
    "open_access": false,
    "altmetric": null,
@@ -9109,14 +9109,14 @@
     ]
    ],
    "grants": [],
-   "citations": 988,
+   "citations": 989,
    "citations_by_year": {
-    "2026": 254,
+    "2026": 255,
     "2025": 288,
     "2024": 318,
     "2023": 127
    },
-   "fwci": 34.0492,
+   "fwci": 34.0185,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -9185,7 +9185,7 @@
     "2024": 11,
     "2023": 3
    },
-   "fwci": 1.8664,
+   "fwci": 1.8473,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -9382,7 +9382,7 @@
     "2024": 7,
     "2023": 3
    },
-   "fwci": 2.8835,
+   "fwci": 2.8785,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -9934,7 +9934,7 @@
     "2023": 5,
     "2022": 1
    },
-   "fwci": 1.8574,
+   "fwci": 1.8475,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -10256,7 +10256,7 @@
     "2023": 9,
     "2022": 5
    },
-   "fwci": 3.9475,
+   "fwci": 3.9252,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -10687,7 +10687,7 @@
     "2023": 6,
     "2022": 4
    },
-   "fwci": 5.3949,
+   "fwci": 5.3644,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -11330,7 +11330,7 @@
     "2023": 5,
     "2022": 4
    },
-   "fwci": 3.2767,
+   "fwci": 3.271,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -12130,7 +12130,7 @@
     "2023": 23,
     "2022": 9
    },
-   "fwci": 11.4751,
+   "fwci": 11.4195,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -12305,7 +12305,7 @@
     "2023": 13,
     "2022": 7
    },
-   "fwci": 1.1073,
+   "fwci": 1.1027,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -13059,7 +13059,7 @@
     "2022": 5,
     "2021": 2
    },
-   "fwci": 0.8458,
+   "fwci": 0.8452,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -13733,7 +13733,7 @@
     "2023": 3,
     "2022": 1
    },
-   "fwci": 0.8464,
+   "fwci": 0.8418,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -14213,7 +14213,7 @@
     "2022": 49,
     "2021": 30
    },
-   "fwci": 3.3628,
+   "fwci": 3.3618,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -14358,7 +14358,7 @@
     "2022": 7,
     "2021": 1
    },
-   "fwci": 1.9838,
+   "fwci": 1.9722,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -14493,7 +14493,7 @@
     "2022": 8,
     "2021": 5
    },
-   "fwci": 3.3739,
+   "fwci": 3.3617,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -14802,7 +14802,7 @@
     "2022": 8,
     "2021": 4
    },
-   "fwci": 0.8721,
+   "fwci": 0.8678,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -14861,7 +14861,7 @@
     "2023": 2,
     "2022": 1
    },
-   "fwci": 0.3968,
+   "fwci": 0.3944,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -15100,7 +15100,7 @@
     "2021": 8,
     "2020": 8
    },
-   "fwci": 4.8512,
+   "fwci": 4.835,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -15672,7 +15672,7 @@
     "2021": 14,
     "2020": 2
    },
-   "fwci": 2.3755,
+   "fwci": 2.3743,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -15768,7 +15768,7 @@
     "2022": 5,
     "2021": 2
    },
-   "fwci": 0.6441,
+   "fwci": 0.6417,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -16353,7 +16353,7 @@
     "2020": 2,
     "2012": 1
    },
-   "fwci": 3.3268,
+   "fwci": 3.3241,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -16634,7 +16634,7 @@
     "2020": 2,
     "2017": 1
    },
-   "fwci": 1.7494,
+   "fwci": 1.7459,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -16725,7 +16725,7 @@
     "2015": 1,
     "2014": 1
    },
-   "fwci": 3.3037,
+   "fwci": 3.2944,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -16839,7 +16839,7 @@
     "2021": 4,
     "2020": 4
    },
-   "fwci": 1.6034,
+   "fwci": 1.6004,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -17744,7 +17744,7 @@
     "2019": 5,
     "2018": 1
    },
-   "fwci": 4.9593,
+   "fwci": 4.9456,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -17977,7 +17977,7 @@
     "2019": 5,
     "2018": 1
    },
-   "fwci": 3.9936,
+   "fwci": 3.9836,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -18083,7 +18083,7 @@
     "2019": 19,
     "2018": 2
    },
-   "fwci": 9.6518,
+   "fwci": 9.6463,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -18456,7 +18456,7 @@
     "2020": 8,
     "2019": 6
    },
-   "fwci": 3.6672,
+   "fwci": 3.66,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -18586,7 +18586,7 @@
     "2018": 3,
     "2013": 1
    },
-   "fwci": 5.4376,
+   "fwci": 5.4269,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -18750,7 +18750,7 @@
     "2019": 2,
     "2018": 1
    },
-   "fwci": 0.6194,
+   "fwci": 0.6193,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -18878,7 +18878,7 @@
     "2019": 3,
     "2018": 2
    },
-   "fwci": 1.7047,
+   "fwci": 1.7001,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -19098,7 +19098,7 @@
     "2019": 1,
     "2018": 1
    },
-   "fwci": 0.3329,
+   "fwci": 0.3307,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -19602,7 +19602,7 @@
     "2019": 17,
     "2018": 6
    },
-   "fwci": 7.7723,
+   "fwci": 7.7337,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -19690,7 +19690,7 @@
     "2019": 1,
     "2018": 3
    },
-   "fwci": 0.6643,
+   "fwci": 0.6615,
    "top10": false,
    "open_access": false,
    "altmetric": null,
@@ -20058,7 +20058,7 @@
     "2018": 5,
     "2017": 1
    },
-   "fwci": 2.1701,
+   "fwci": 2.163,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -20186,7 +20186,7 @@
     "2018": 6,
     "2017": 4
    },
-   "fwci": 2.8935,
+   "fwci": 2.884,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -20503,7 +20503,7 @@
     "2018": 2,
     "2017": 3
    },
-   "fwci": 1.4467,
+   "fwci": 1.442,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -20687,7 +20687,7 @@
     "2017": 3,
     "2016": 1
    },
-   "fwci": 3.6588,
+   "fwci": 3.6527,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -20855,9 +20855,9 @@
     ]
    ],
    "grants": [],
-   "citations": 1059,
+   "citations": 1060,
    "citations_by_year": {
-    "2026": 135,
+    "2026": 136,
     "2025": 142,
     "2024": 156,
     "2023": 126,
@@ -20870,7 +20870,7 @@
     "2016": 3,
     "2015": 1
    },
-   "fwci": 6.4828,
+   "fwci": 6.4778,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -21160,7 +21160,7 @@
     "2017": 2,
     "2016": 2
    },
-   "fwci": 2.1701,
+   "fwci": 2.163,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -21405,7 +21405,7 @@
     "2017": 2,
     "2016": 2
    },
-   "fwci": 1.2128,
+   "fwci": 1.2106,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -21666,7 +21666,7 @@
     "2017": 4,
     "2016": 2
    },
-   "fwci": 2.7065,
+   "fwci": 2.7037,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -21744,7 +21744,7 @@
     "2017": 4,
     "2016": 2
    },
-   "fwci": 0.5528,
+   "fwci": 0.5524,
    "top10": false,
    "open_access": false,
    "altmetric": null,
@@ -22059,7 +22059,7 @@
     "2015": 1,
     "2013": 1
    },
-   "fwci": 6.1486,
+   "fwci": 6.1284,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -22404,7 +22404,7 @@
     "2016": 2,
     "2015": 1
    },
-   "fwci": 0.7156,
+   "fwci": 0.7146,
    "top10": false,
    "open_access": false,
    "altmetric": null,
@@ -22680,7 +22680,7 @@
     "2018": 2,
     "2016": 1
    },
-   "fwci": 0.5062,
+   "fwci": 0.5052,
    "top10": false,
    "open_access": false,
    "altmetric": null,
