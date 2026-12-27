@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-26T11:52+00:00",
+ "updated": "2026-12-27T11:59+00:00",
  "source": "https://www.ncbi.nlm.nih.gov/myncbi/1NQJa8wIuyFQa/bibliography/public/",
- "count": 247,
+ "count": 249,
  "papers": [
   {
    "pmid": "43165095",
@@ -208,6 +208,157 @@
    "open_access": true,
    "altmetric": null,
    "first_seen": "2026-12-08"
+  },
+  {
+   "pmid": "43175393",
+   "title": "Does Kinetic Energy Scale Linearly with Chamber Volume? A Four-Chamber Test of Volume Indexing in 4D Flow CMR Across Health and Heart Failure.",
+   "abstract": "Background/Objectives: Four-dimensional flow cardiovascular magnetic resonance measures intracardiac kinetic energy, which is conventionally divided by end-diastolic volume to account for chamber size. This removes size only if energy is proportional to volume, an assumption that has not been tested. We tested it in all four chambers. Methods: We analysed 309 studies from a single centre: 50 controls with a normal CMR, 100 patients with heart failure with preserved ejection fraction (HFpEF) and 159 studies in 156 patients with reduced ejection fraction (HFrEF). For each chamber, the slope relating whole-cycle mean kinetic energy to each of six candidate indexing parameters was estimated on logarithmic axes. A parameter was accepted only if kinetic energy was proportional to it (slope compatible with 1) and dividing by it left no relationship with chamber size. Results: Maximum chamber volume performed best. Its slope was 1.02 (95% confidence interval 0.87 to 1.16) in the left ventricle, equivalent to 1, and 0.92 (0.75 to 1.08) in the right, but in both atria, the slope excluded 1, at 0.61 (0.44 to 0.78) in the left and 0.71 (0.58 to 0.84) in the right. Measurement error did not explain the atrial departure, which in the left atrium was smaller without atrial fibrillation. No other parameter satisfied both requirements in the atria. Heart rate was the largest influence remaining in every index but left all four verdicts unchanged. Conclusions: End-diastolic volume is an appropriate denominator for ventricular kinetic energy, most firmly in the left ventricle. In the atria, no parameter removed chamber size, particularly in atrial fibrillation, so absolute energy should be reported with maximum atrial volume alongside, and any indexed value interpreted in light of the size offset it carries.",
+   "authors": [
+    "Gall A",
+    "Grafton-Clarke C",
+    "Li R",
+    "Mehmood Z",
+    "Matthews G",
+    "van der Geest RJ",
+    "Garg P"
+   ],
+   "journal": "J Clin Med",
+   "journal_full": "Journal of clinical medicine",
+   "year": 2026,
+   "month": "Dec",
+   "date": "2026-12-01",
+   "doi": "10.3390/jcm15239442",
+   "pmcid": "PMC13860069",
+   "types": [
+    "Journal Article"
+   ],
+   "mesh": [],
+   "keywords": [
+    "4D flow CMR",
+    "allometric scaling",
+    "chamber volume",
+    "heart failure",
+    "indexing",
+    "kinetic energy"
+   ],
+   "affiliations": [
+    [
+     "Norwich Medical School, University of East Anglia, Norwich NR4 7TJ, UK.",
+     "Department of Cardiology, Norfolk and Norwich University Hospitals NHS Foundation Trust, Norwich NR4 7UY, UK."
+    ],
+    [
+     "Norwich Medical School, University of East Anglia, Norwich NR4 7TJ, UK.",
+     "Department of Cardiology, Norfolk and Norwich University Hospitals NHS Foundation Trust, Norwich NR4 7UY, UK."
+    ],
+    [
+     "Norwich Medical School, University of East Anglia, Norwich NR4 7TJ, UK.",
+     "Department of Cardiology, Norfolk and Norwich University Hospitals NHS Foundation Trust, Norwich NR4 7UY, UK."
+    ],
+    [
+     "Norwich Medical School, University of East Anglia, Norwich NR4 7TJ, UK.",
+     "Department of Cardiology, Norfolk and Norwich University Hospitals NHS Foundation Trust, Norwich NR4 7UY, UK."
+    ],
+    [
+     "Norwich Medical School, University of East Anglia, Norwich NR4 7TJ, UK.",
+     "Department of Cardiology, Norfolk and Norwich University Hospitals NHS Foundation Trust, Norwich NR4 7UY, UK."
+    ],
+    [
+     "Division of Image Processing, Department of Radiology, Leiden University Medical Center, 2333 ZA Leiden, The Netherlands."
+    ],
+    [
+     "Norwich Medical School, University of East Anglia, Norwich NR4 7TJ, UK.",
+     "Department of Cardiology, Norfolk and Norwich University Hospitals NHS Foundation Trust, Norwich NR4 7UY, UK."
+    ]
+   ],
+   "grants": [
+    "Edwards Lifesciences (United States)"
+   ],
+   "citations": 0,
+   "citations_by_year": {},
+   "fwci": 0.0,
+   "top10": false,
+   "open_access": true,
+   "altmetric": null,
+   "first_seen": "2026-12-27"
+  },
+  {
+   "pmid": "43236886",
+   "title": "Cardiovascular magnetic resonance in valvular structural interventions: a practical roadmap.",
+   "abstract": "Structural valve intervention requires multi-modality imaging that extends beyond anatomy to haemodynamics, ventricular remodelling, and myocardial substrate. Cardiovascular magnetic resonance (CMR) contributes reference-standard biventricular volumes and function, tissue characterization with late gadolinium enhancement and mapping, and phase-contrast flow for operator-independent regurgitation quantification. In this review, we define where CMR adds value within predominantly echocardiography- and computed tomography (CT)-led pathways. In aortic valve disease, CMR helps resolve discordant severity, quantify regurgitant burden, phenotype myocardial decompensation, and, when CT is contraindicated, support transcatheter aortic valve implantation planning using non-contrast annular and access imaging. After implantation, CMR is particularly valuable for paravalvular regurgitation when echocardiography is limited by prosthetic artefact. In mitral disease, echocardiography remains central for mechanism and procedural guidance, whereas CMR adds reproducible quantification of regurgitant volume and fraction, ventricular and atrial remodelling, and myocardial scar or infiltration; 4D-flow is most useful in complex or post-repair jets. In the tricuspid and pulmonary pathways, CMR is especially important for assessing right ventricular volumes, regurgitant burden, and longitudinal follow-up after repair or replacement. Overall, CMR is best deployed as a targeted, question-driven complement to echocardiography and CT, rather than as a routine substitute.",
+   "authors": [
+    "Mehmood Z",
+    "Pavon AG",
+    "Naik G",
+    "Puri R",
+    "Mushtaq S",
+    "Greenwood J",
+    "Cavalcante JL",
+    "Nijveldt R",
+    "Rommel KP",
+    "Garg P"
+   ],
+   "journal": "Eur Heart J Valvular Struct Heart Dis",
+   "journal_full": "European heart journal. Valvular and structural heart disease",
+   "year": 2026,
+   "month": "Oct",
+   "date": "2026-12-01",
+   "doi": "10.1093/ehjvshd/xwag095",
+   "pmcid": "PMC13898839",
+   "types": [
+    "Journal Article",
+    "Review"
+   ],
+   "mesh": [],
+   "keywords": [
+    "4D-flow",
+    "Cardiovascular magnetic resonance",
+    "Flow quantification",
+    "Structural valvular interventions",
+    "Transcatheter aortic valve implantation",
+    "Valvular heart disease"
+   ],
+   "affiliations": [
+    [
+     "Norfolk and Norwich University Hospitals NHS Foundation Trust, Norwich, Norfolk 20138, UK.",
+     "Department of Cardiovascular and Metabolic Health, Norwich Medical School, University of East Anglia, Norwich Research Park, Norwich, Norfolk NR4 7UQ, UK."
+    ],
+    [
+     "Cardiocentro Ticino Institute, Ente Ospedaliero Cantonale, Lugano 6900, Switzerland."
+    ],
+    [
+     "Cardiology Department, Indraprastha Apollo Hospital, Mathura Road, New Delhi 110076, India."
+    ],
+    [
+     "Department of Cardiovascular Medicine, Heart, Vascular and Thoracic Institute, Cleveland Clinic, Cleveland, OH 44195, USA."
+    ],
+    [
+     "Cardiovascular CT Unit, Centro Cardiologico Monzino IRCCS, Via C. Parea 4, Milan 20138, Italy."
+    ],
+    [
+     "Baker Heart and Diabetes Institute, University of Melbourne, Monash University, Melbourne, Australia."
+    ],
+    [
+     "Cardiac Imaging, Allina Health Minneapolis Heart Institute, Minneapolis, MN 55407, USA."
+    ],
+    [
+     "Department of Cardiology, Radboud University Medical Center, Nijmegen, The Netherlands."
+    ],
+    [
+     "Center for Cardiology, University Medical Centre of the Johannes Gutenberg University, Mainz 55131, Germany."
+    ],
+    [
+     "Norfolk and Norwich University Hospitals NHS Foundation Trust, Norwich, Norfolk 20138, UK.",
+     "Department of Cardiovascular and Metabolic Health, Norwich Medical School, University of East Anglia, Norwich Research Park, Norwich, Norfolk NR4 7UQ, UK."
+    ]
+   ],
+   "grants": [],
+   "citations": 0,
+   "citations_by_year": {},
+   "fwci": 0.0,
+   "top10": false,
+   "open_access": true,
+   "altmetric": null,
+   "first_seen": "2026-12-27"
   },
   {
    "pmid": "43038807",
@@ -1861,7 +2012,7 @@
    "citations_by_year": {
     "2026": 7
    },
-   "fwci": 13.8604,
+   "fwci": 13.674,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -3037,7 +3188,7 @@
    "citations_by_year": {
     "2026": 10
    },
-   "fwci": 3.8371,
+   "fwci": 3.7815,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -3084,7 +3235,7 @@
    "citations_by_year": {
     "2025": 2
    },
-   "fwci": 0.7644,
+   "fwci": 0.7563,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -3293,7 +3444,7 @@
    "citations_by_year": {
     "2026": 3
    },
-   "fwci": 1.1466,
+   "fwci": 1.1344,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -3429,7 +3580,7 @@
    "citations_by_year": {
     "2026": 1
    },
-   "fwci": 0.3822,
+   "fwci": 0.3781,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -3513,7 +3664,7 @@
    "citations_by_year": {
     "2026": 5
    },
-   "fwci": 1.911,
+   "fwci": 1.8907,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -3671,7 +3822,7 @@
     "2026": 9,
     "2025": 3
    },
-   "fwci": 4.6045,
+   "fwci": 4.5378,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -3798,7 +3949,7 @@
    "citations_by_year": {
     "2026": 4
    },
-   "fwci": 1.5288,
+   "fwci": 1.5126,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -3904,7 +4055,7 @@
     "2026": 4,
     "2025": 1
    },
-   "fwci": 1.911,
+   "fwci": 1.8907,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -5264,13 +5415,13 @@
    "grants": [
     "Wellcome Trust"
    ],
-   "citations": 23,
+   "citations": 24,
    "citations_by_year": {
-    "2026": 12,
+    "2026": 13,
     "2025": 8,
     "2024": 3
    },
-   "fwci": 4.3831,
+   "fwci": 4.5632,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -6907,7 +7058,7 @@
     "2025": 8,
     "2024": 8
    },
-   "fwci": 0.8627,
+   "fwci": 0.8548,
    "top10": false,
    "open_access": false,
    "altmetric": null,
@@ -7330,13 +7481,13 @@
     "British Heart Foundation",
     "Wellcome Trust"
    ],
-   "citations": 15,
+   "citations": 16,
    "citations_by_year": {
-    "2026": 7,
+    "2026": 8,
     "2025": 5,
     "2024": 3
    },
-   "fwci": 1.9583,
+   "fwci": 2.0768,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -7514,13 +7665,13 @@
     "Department of Health",
     "Wellcome Trust"
    ],
-   "citations": 29,
+   "citations": 30,
    "citations_by_year": {
-    "2026": 11,
+    "2026": 12,
     "2025": 14,
     "2024": 4
    },
-   "fwci": 3.6527,
+   "fwci": 3.7584,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -9111,12 +9262,12 @@
    "grants": [],
    "citations": 992,
    "citations_by_year": {
-    "2026": 256,
-    "2025": 289,
+    "2026": 257,
+    "2025": 288,
     "2024": 319,
     "2023": 127
    },
-   "fwci": 33.875,
+   "fwci": 33.858,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -10248,15 +10399,15 @@
     "Medical Research Council",
     "Wellcome Trust"
    ],
-   "citations": 43,
+   "citations": 44,
    "citations_by_year": {
-    "2026": 13,
+    "2026": 14,
     "2025": 8,
     "2024": 8,
     "2023": 9,
     "2022": 5
    },
-   "fwci": 3.9252,
+   "fwci": 3.9305,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -11048,15 +11199,15 @@
     "British Heart Foundation",
     "Medical Research Council"
    ],
-   "citations": 39,
+   "citations": 40,
    "citations_by_year": {
-    "2026": 9,
+    "2026": 10,
     "2025": 11,
     "2024": 9,
     "2023": 6,
     "2022": 4
    },
-   "fwci": 3.9367,
+   "fwci": 3.9305,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -11892,7 +12043,7 @@
     "2023": 8,
     "2022": 6
    },
-   "fwci": 5.0906,
+   "fwci": 5.0878,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -17436,7 +17587,7 @@
     "2020": 1,
     "2019": 1
    },
-   "fwci": 1.0108,
+   "fwci": 1.0101,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -17540,7 +17691,7 @@
     "2019": 2,
     "2018": 1
    },
-   "fwci": 1.532,
+   "fwci": 1.5301,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -18456,7 +18607,7 @@
     "2020": 8,
     "2019": 6
    },
-   "fwci": 3.6588,
+   "fwci": 3.6572,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -18586,7 +18737,7 @@
     "2018": 3,
     "2013": 1
    },
-   "fwci": 5.4269,
+   "fwci": 5.4227,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -18686,7 +18837,7 @@
     "2020": 2,
     "2019": 2
    },
-   "fwci": 0.775,
+   "fwci": 0.7722,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -18750,7 +18901,7 @@
     "2019": 2,
     "2018": 1
    },
-   "fwci": 0.6195,
+   "fwci": 0.6186,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -19098,7 +19249,7 @@
     "2019": 1,
     "2018": 1
    },
-   "fwci": 0.3309,
+   "fwci": 0.3306,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -19819,7 +19970,7 @@
     "2018": 8,
     "2017": 1
    },
-   "fwci": 3.5084,
+   "fwci": 3.5058,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -20992,7 +21143,7 @@
     "2017": 1,
     "2016": 1
    },
-   "fwci": 1.5571,
+   "fwci": 1.5514,
    "top10": false,
    "open_access": true,
    "altmetric": null,
