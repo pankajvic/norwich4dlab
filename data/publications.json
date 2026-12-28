@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T11:59+00:00",
+ "updated": "2026-12-28T14:45+00:00",
  "source": "https://www.ncbi.nlm.nih.gov/myncbi/1NQJa8wIuyFQa/bibliography/public/",
  "count": 249,
  "papers": [
@@ -2008,11 +2008,11 @@
     ]
    ],
    "grants": [],
-   "citations": 7,
+   "citations": 8,
    "citations_by_year": {
-    "2026": 7
+    "2026": 8
    },
-   "fwci": 13.674,
+   "fwci": 15.5605,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -2445,7 +2445,7 @@
    "citations_by_year": {
     "2026": 4
    },
-   "fwci": 7.8809,
+   "fwci": 7.7803,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -2633,7 +2633,7 @@
    "citations_by_year": {
     "2026": 1
    },
-   "fwci": 1.9702,
+   "fwci": 1.9451,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -4271,12 +4271,12 @@
     ]
    ],
    "grants": [],
-   "citations": 36,
+   "citations": 37,
    "citations_by_year": {
-    "2026": 21,
+    "2026": 22,
     "2025": 15
    },
-   "fwci": 2.1126,
+   "fwci": 2.1582,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -5622,13 +5622,13 @@
    "grants": [
     "Wellcome Trust"
    ],
-   "citations": 29,
+   "citations": 30,
    "citations_by_year": {
     "2026": 13,
-    "2025": 14,
+    "2025": 15,
     "2024": 2
    },
-   "fwci": 0.4318,
+   "fwci": 0.4511,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -6708,7 +6708,7 @@
     "2024": 7,
     "2023": 1
    },
-   "fwci": 1.823,
+   "fwci": 1.8074,
    "top10": false,
    "open_access": true,
    "altmetric": null,
@@ -9260,14 +9260,14 @@
     ]
    ],
    "grants": [],
-   "citations": 992,
+   "citations": 993,
    "citations_by_year": {
     "2026": 257,
-    "2025": 288,
+    "2025": 289,
     "2024": 319,
     "2023": 127
    },
-   "fwci": 33.858,
+   "fwci": 33.8766,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -16864,19 +16864,19 @@
    "grants": [
     "Wellcome Trust"
    ],
-   "citations": 209,
+   "citations": 211,
    "citations_by_year": {
     "2026": 22,
     "2025": 41,
     "2024": 37,
     "2023": 32,
-    "2022": 25,
+    "2022": 27,
     "2021": 40,
     "2020": 10,
     "2015": 1,
     "2014": 1
    },
-   "fwci": 3.2944,
+   "fwci": 3.3766,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -20491,11 +20491,11 @@
     ]
    ],
    "grants": [],
-   "citations": 445,
+   "citations": 446,
    "citations_by_year": {
     "2026": 46,
     "2025": 50,
-    "2024": 62,
+    "2024": 63,
     "2023": 81,
     "2022": 59,
     "2021": 43,
@@ -20504,7 +20504,7 @@
     "2018": 17,
     "2017": 7
    },
-   "fwci": 4.2871,
+   "fwci": 4.2833,
    "top10": true,
    "open_access": true,
    "altmetric": null,
@@ -21006,12 +21006,12 @@
     ]
    ],
    "grants": [],
-   "citations": 1062,
+   "citations": 1063,
    "citations_by_year": {
     "2026": 137,
     "2025": 143,
     "2024": 156,
-    "2023": 126,
+    "2023": 127,
     "2022": 134,
     "2021": 117,
     "2020": 117,
@@ -21021,7 +21021,7 @@
     "2016": 3,
     "2015": 1
    },
-   "fwci": 6.4754,
+   "fwci": 6.4701,
    "top10": true,
    "open_access": true,
    "altmetric": null,
