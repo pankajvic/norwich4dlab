@@ -463,3 +463,4 @@ lite-youtube iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .motion-toggle .i-play,.motion-toggle[aria-pressed=true] .i-pause{display:none}
 .motion-toggle[aria-pressed=true] .i-play{display:block}
 @media (prefers-reduced-motion:reduce){.motion-toggle{display:none}}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
