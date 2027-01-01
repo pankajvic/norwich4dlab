@@ -1,113 +1,108 @@
 {
  "source": "https://scholar.google.com/citations?hl=en&user=sLtSJawAAAAJ",
- "fetched": "2026-11-28",
- "total": 10349,
- "since_label": "Since 2021",
- "since": 8637,
+ "fetched": "2027-01-01",
+ "total": 10625,
+ "since_label": "Since 2022",
+ "since": 8898,
  "per_year": {
   "2015": 33,
   "2016": 98,
-  "2017": 153,
-  "2018": 271,
+  "2017": 155,
+  "2018": 270,
   "2019": 396,
-  "2020": 598,
-  "2021": 804,
-  "2022": 1159,
-  "2023": 1243,
-  "2024": 1669,
-  "2025": 1948,
-  "2026": 1752
+  "2020": 601,
+  "2021": 812,
+  "2022": 1160,
+  "2023": 1241,
+  "2024": 1678,
+  "2025": 1919,
+  "2026": 2007
  },
  "papers": [
   {
    "title": "Cardiac T1 mapping and extracellular volume (ECV) in clinical practice: a comprehensive review",
-   "citations": 1212,
+   "citations": 1233,
    "year": 2016
   },
   {
    "title": "Risk factors associated with post− COVID-19 condition: a systematic review and meta-analysis",
-   "citations": 1086,
+   "citations": 1117,
    "year": 2023
   },
   {
    "title": "Cardiac biomarkers of acute coronary syndrome: from history to high-sensitivity cardiac troponin",
-   "citations": 505,
+   "citations": 511,
    "year": 2017
   },
   {
    "title": "4D Flow cardiovascular magnetic resonance consensus statement: 2023 update",
-   "citations": 437,
+   "citations": 458,
    "year": 2023
   },
   {
    "title": "Deep learning–based method for fully automatic quantification of left ventricle function from cine MR images: a multivendor, multicenter study",
-   "citations": 279,
+   "citations": 281,
    "year": 2019
   },
   {
    "title": "Athletic cardiac adaptation in males is a consequence of elevated myocyte mass",
-   "citations": 265,
+   "citations": 267,
    "year": 2016
   },
   {
    "title": "Assessment of mitral valve regurgitation by cardiovascular magnetic resonance imaging",
-   "citations": 229,
+   "citations": 233,
    "year": 2020
   },
   {
    "title": "Cardiac-MRI predicts clinical worsening and mortality in pulmonary arterial hypertension: a systematic review and meta-analysis",
-   "citations": 183,
+   "citations": 190,
    "year": 2021
   },
   {
    "title": "Assessing myocardial extracellular volume by T1 mapping to distinguish hypertrophic cardiomyopathy from athlete’s heart",
-   "citations": 178,
+   "citations": 181,
    "year": 2016
   },
   {
    "title": "Association between renin-angiotensin-aldosterone system inhibitors and clinical outcomes in patients with COVID-19: a systematic review and meta-analysis",
-   "citations": 156,
+   "citations": 158,
    "year": 2021
   },
   {
    "title": "Diagnostic accuracy of CT pulmonary angiography in suspected pulmonary hypertension",
-   "citations": 123,
+   "citations": 125,
    "year": 2020
   },
   {
    "title": "Left ventricular blood flow kinetic energy after myocardial infarction-insights from 4D flow cardiovascular magnetic resonance",
-   "citations": 120,
+   "citations": 124,
    "year": 2018
   },
   {
    "title": "Diabetes mellitus, microalbuminuria, and subclinical cardiac disease: identification and monitoring of individuals at risk of heart failure",
-   "citations": 119,
+   "citations": 121,
    "year": 2017
   },
   {
    "title": "Fully automated, inline quantification of myocardial blood flow with cardiovascular magnetic resonance: repeatability of measurements in healthy subjects",
-   "citations": 118,
+   "citations": 120,
    "year": 2018
   },
   {
-   "title": "A machine learning cardiac magnetic resonance approach to extract disease features and automate pulmonary arterial hypertension diagnosis",
-   "citations": 114,
-   "year": 2021
-  },
-  {
    "title": "Cardiac magnetic resonance identifies raised left ventricular filling pressure: prognostic implications",
-   "citations": 113,
+   "citations": 117,
    "year": 2022
   },
   {
-   "title": "Clinical applications of intra-cardiac four-dimensional flow cardiovascular magnetic resonance: a systematic review",
-   "citations": 108,
-   "year": 2017
+   "title": "A machine learning cardiac magnetic resonance approach to extract disease features and automate pulmonary arterial hypertension diagnosis",
+   "citations": 116,
+   "year": 2021
   },
   {
-   "title": "Aerobic capacity, physical activity and metabolic risk factors in firefighters compared with police officers and sedentary clerks",
-   "citations": 108,
-   "year": 2015
+   "title": "Clinical applications of intra-cardiac four-dimensional flow cardiovascular magnetic resonance: a systematic review",
+   "citations": 109,
+   "year": 2017
   },
   {
    "title": "Left ventricular thrombus formation in myocardial infarction is associated with altered left ventricular blood flow energetics",
@@ -115,18 +110,23 @@
    "year": 2019
   },
   {
+   "title": "Aerobic capacity, physical activity and metabolic risk factors in firefighters compared with police officers and sedentary clerks",
+   "citations": 107,
+   "year": 2015
+  },
+  {
    "title": "Sex-related differences in left ventricular remodeling in severe aortic stenosis and reverse remodeling after aortic valve replacement: a cardiovascular magnetic resonance study",
-   "citations": 99,
+   "citations": 101,
    "year": 2016
   },
   {
-   "title": "Diagnosis of pulmonary hypertension with cardiac MRI: derivation and validation of regression models",
-   "citations": 98,
+   "title": "Intracardiac 4D flow MRI in congenital heart disease: recommendations on behalf of the ISMRM Flow & Motion Study Group",
+   "citations": 99,
    "year": 2019
   },
   {
-   "title": "Intracardiac 4D flow MRI in congenital heart disease: recommendations on behalf of the ISMRM Flow & Motion Study Group",
-   "citations": 97,
+   "title": "Diagnosis of pulmonary hypertension with cardiac MRI: derivation and validation of regression models",
+   "citations": 99,
    "year": 2019
   },
   {
@@ -141,37 +141,37 @@
   },
   {
    "title": "Advanced analysis techniques for intra-cardiac flow evaluation from 4D flow MRI",
-   "citations": 81,
+   "citations": 82,
    "year": 2016
   },
   {
-   "title": "Echocardiographic evaluation of left atrial mechanics: function, history, novel techniques, advantages, and pitfalls",
-   "citations": 77,
-   "year": 2015
-  },
-  {
    "title": "Validation of artificial intelligence cardiac MRI measurements: relationship to heart catheterization and mortality prediction",
-   "citations": 76,
+   "citations": 79,
    "year": 2022
   },
   {
+   "title": "Echocardiographic evaluation of left atrial mechanics: function, history, novel techniques, advantages, and pitfalls",
+   "citations": 78,
+   "year": 2015
+  },
+  {
+   "title": "Advancements in cardiac structures segmentation: a comprehensive systematic review of deep learning in CT imaging",
+   "citations": 73,
+   "year": 2024
+  },
+  {
    "title": "Impact of age and diastolic function on novel, 4D flow CMR biomarkers of left ventricular blood flow kinetic energy",
-   "citations": 72,
+   "citations": 73,
    "year": 2018
   },
   {
    "title": "Role of cardiac T1 mapping and extracellular volume in the assessment of myocardial infarction",
-   "citations": 69,
+   "citations": 72,
    "year": 2018
   },
   {
-   "title": "Advancements in cardiac structures segmentation: a comprehensive systematic review of deep learning in CT imaging",
-   "citations": 67,
-   "year": 2024
-  },
-  {
    "title": "Rationale and clinical applications of 4D flow cardiovascular magnetic resonance in assessment of valvular heart disease: a comprehensive review",
-   "citations": 66,
+   "citations": 70,
    "year": 2022
   },
   {
@@ -181,53 +181,63 @@
   },
   {
    "title": "A systematic review of 4D-flow MRI derived mitral regurgitation quantification methods",
-   "citations": 60,
+   "citations": 62,
    "year": 2019
   },
   {
-   "title": "Extra-cellular expansion in the normal, non-infarcted myocardium is associated with worsening of regional myocardial function after acute myocardial infarction",
-   "citations": 57,
-   "year": 2017
-  },
-  {
-   "title": "Acute infarct extracellular volume mapping to quantify myocardial area at risk and chronic infarct size on cardiovascular magnetic resonance imaging",
-   "citations": 57,
-   "year": 2017
-  },
-  {
-   "title": "Validation of four-dimensional flow cardiovascular magnetic resonance for aortic stenosis assessment",
-   "citations": 56,
-   "year": 2020
-  },
-  {
    "title": "Diagnostic accuracy of handheld cardiac ultrasound device for assessment of left ventricular structure and function: systematic review and meta-analysis",
-   "citations": 55,
+   "citations": 58,
    "year": 2021
   },
   {
    "title": "Meta-analysis of echocardiographic quantification of left ventricular filling pressure",
-   "citations": 55,
+   "citations": 58,
    "year": 2021
   },
   {
-   "title": "Fully automatic cardiac four chamber and great vessel segmentation on CT pulmonary angiography using deep learning",
-   "citations": 53,
-   "year": 2022
+   "title": "Extra-cellular expansion in the normal, non-infarcted myocardium is associated with worsening of regional myocardial function after acute myocardial infarction",
+   "citations": 58,
+   "year": 2017
   },
   {
-   "title": "Acute reverse remodelling after transcatheter aortic valve implantation: a link between myocardial fibrosis and left ventricular mass regression",
-   "citations": 53,
-   "year": 2016
+   "title": "Acute infarct extracellular volume mapping to quantify myocardial area at risk and chronic infarct size on cardiovascular magnetic resonance imaging",
+   "citations": 58,
+   "year": 2017
+  },
+  {
+   "title": "Validation of four-dimensional flow cardiovascular magnetic resonance for aortic stenosis assessment",
+   "citations": 57,
+   "year": 2020
   },
   {
    "title": "Risk factors associated with post-COVID-19 condition: a systematic review and meta-analysis. JAMA Intern Med. 2023; 183 (6): 566–80",
+   "citations": 55,
+   "year": 2023
+  },
+  {
+   "title": "Fully automatic cardiac four chamber and great vessel segmentation on CT pulmonary angiography using deep learning",
+   "citations": 55,
+   "year": 2022
+  },
+  {
+   "title": "Myocardial effects of aldosterone antagonism in heart failure with preserved ejection fraction",
+   "citations": 55,
+   "year": 2020
+  },
+  {
+   "title": "Acute reverse remodelling after transcatheter aortic valve implantation: a link between myocardial fibrosis and left ventricular mass regression",
+   "citations": 54,
+   "year": 2016
+  },
+  {
+   "title": "Pathophysiology, emerging techniques for the assessment and novel treatment of aortic stenosis",
    "citations": 52,
    "year": 2023
   },
   {
-   "title": "Myocardial effects of aldosterone antagonism in heart failure with preserved ejection fraction",
+   "title": "The role of SGLT2 inhibitors in heart failure: a systematic review and meta‐analysis",
    "citations": 52,
-   "year": 2020
+   "year": 2021
   },
   {
    "title": "Ventricular flow analysis and its association with exertional capacity in repaired tetralogy of Fallot: 4D flow cardiovascular magnetic resonance study",
@@ -250,23 +260,13 @@
    "year": 2011
   },
   {
-   "title": "Pathophysiology, emerging techniques for the assessment and novel treatment of aortic stenosis",
-   "citations": 50,
-   "year": 2023
-  },
-  {
-   "title": "The role of SGLT2 inhibitors in heart failure: a systematic review and meta‐analysis",
-   "citations": 50,
-   "year": 2021
-  },
-  {
    "title": "Physical activity, cardiorespiratory fitness and carotid intima thickness: sedentary occupation as risk factor for atherosclerosis and obesity.",
    "citations": 50,
    "year": 2015
   },
   {
    "title": "Regression of left ventricular mass in athletes undergoing complete detraining is mediated by decrease in intracellular but not extracellular compartments",
-   "citations": 48,
+   "citations": 49,
    "year": 2019
   },
   {
@@ -280,9 +280,24 @@
    "year": 2017
   },
   {
+   "title": "Artificial intelligence as a diagnostic tool in non-invasive imaging in the assessment of coronary artery disease",
+   "citations": 46,
+   "year": 2023
+  },
+  {
    "title": "Right ventricular remodelling in pulmonary arterial hypertension predicts treatment response",
-   "citations": 45,
+   "citations": 46,
    "year": 2022
+  },
+  {
+   "title": "Standard and emerging CMR methods for mitral regurgitation quantification",
+   "citations": 46,
+   "year": 2021
+  },
+  {
+   "title": "Relationship between cardiac deformation parameters measured by cardiovascular magnetic resonance and aerobic fitness in endurance athletes",
+   "citations": 46,
+   "year": 2016
   },
   {
    "title": "Cardiovascular magnetic resonance imaging: emerging techniques and applications",
@@ -295,39 +310,29 @@
    "year": 2020
   },
   {
-   "title": "Relationship between cardiac deformation parameters measured by cardiovascular magnetic resonance and aerobic fitness in endurance athletes",
-   "citations": 45,
-   "year": 2016
-  },
-  {
-   "title": "Standard and emerging CMR methods for mitral regurgitation quantification",
-   "citations": 44,
-   "year": 2021
-  },
-  {
-   "title": "Artificial intelligence as a diagnostic tool in non-invasive imaging in the assessment of coronary artery disease",
-   "citations": 42,
-   "year": 2023
-  },
-  {
    "title": "Biomarkers associated with mortality in aortic stenosis: a systematic review and meta-analysis",
-   "citations": 42,
+   "citations": 43,
    "year": 2021
-  },
-  {
-   "title": "Machine learning cardiac-MRI features predict mortality in newly diagnosed pulmonary arterial hypertension",
-   "citations": 40,
-   "year": 2022
   },
   {
    "title": "The role of cardiac MRI in the management of ventricular arrhythmias in ischaemic and non-ischaemic dilated cardiomyopathy",
-   "citations": 40,
+   "citations": 42,
    "year": 2019
   },
   {
+   "title": "Machine learning cardiac-MRI features predict mortality in newly diagnosed pulmonary arterial hypertension",
+   "citations": 41,
+   "year": 2022
+  },
+  {
    "title": "Myocardial T1-mapping and extracellular volume in pulmonary arterial hypertension: a systematic review and meta-analysis",
-   "citations": 39,
+   "citations": 40,
    "year": 2021
+  },
+  {
+   "title": "Cardiovascular magnetic resonance imaging in mitral valve disease",
+   "citations": 38,
+   "year": 2025
   },
   {
    "title": "Myocardial strain and symptom severity in severe aortic stenosis: insights from cardiovascular magnetic resonance",
@@ -335,9 +340,19 @@
    "year": 2017
   },
   {
-   "title": "Cardiovascular magnetic resonance imaging in mitral valve disease",
+   "title": "Deep learning based automated left ventricle segmentation and flow quantification in 4D flow cardiac MRI",
    "citations": 37,
-   "year": 2025
+   "year": 2024
+  },
+  {
+   "title": "SAUN: Stack attention U‐Net for left ventricle segmentation from cardiac cine magnetic resonance imaging",
+   "citations": 36,
+   "year": 2021
+  },
+  {
+   "title": "Cardiac magnetic resonance in pulmonary hypertension—an update",
+   "citations": 36,
+   "year": 2020
   },
   {
    "title": "A systematic review of right ventricular diastolic assessment by 4D flow CMR",
@@ -345,14 +360,9 @@
    "year": 2019
   },
   {
-   "title": "Deep learning based automated left ventricle segmentation and flow quantification in 4D flow cardiac MRI",
+   "title": "Quality of reporting in AI cardiac MRI segmentation studies–A systematic review and recommendations for future studies",
    "citations": 35,
-   "year": 2024
-  },
-  {
-   "title": "SAUN: Stack attention U‐Net for left ventricle segmentation from cardiac cine magnetic resonance imaging",
-   "citations": 35,
-   "year": 2021
+   "year": 2022
   },
   {
    "title": "The utility of global longitudinal strain in the identification of prior myocardial infarction in patients with preserved left ventricular ejection fraction",
@@ -365,19 +375,19 @@
    "year": 2017
   },
   {
-   "title": "Quality of reporting in AI cardiac MRI segmentation studies–A systematic review and recommendations for future studies",
-   "citations": 34,
-   "year": 2022
-  },
-  {
-   "title": "Cardiac magnetic resonance in pulmonary hypertension—an update",
-   "citations": 34,
-   "year": 2020
-  },
-  {
    "title": "The impact of trans-catheter aortic valve replacement induced left-bundle branch block on cardiac reverse remodeling",
    "citations": 34,
    "year": 2017
+  },
+  {
+   "title": "Establishing minimally important differences for cardiac MRI end-points in pulmonary arterial hypertension",
+   "citations": 33,
+   "year": 2023
+  },
+  {
+   "title": "Right ventricular energetic biomarkers from 4D flow CMR are associated with exertional capacity in pulmonary arterial hypertension",
+   "citations": 33,
+   "year": 2022
   },
   {
    "title": "Mineralocorticoid receptor antagonist pre-treatment and early post-treatment to minimize reperfusion injury after ST-elevation myocardial infarction: The MINIMIZE STEMI trial",
@@ -385,12 +395,17 @@
    "year": 2019
   },
   {
-   "title": "Right ventricular energetic biomarkers from 4D flow CMR are associated with exertional capacity in pulmonary arterial hypertension",
+   "title": "A systematic review of artificial intelligence tools for chronic pulmonary embolism on CT pulmonary angiography",
+   "citations": 32,
+   "year": 2024
+  },
+  {
+   "title": "Training and clinical testing of artificial intelligence derived right atrial cardiovascular magnetic resonance measurements",
    "citations": 32,
    "year": 2022
   },
   {
-   "title": "Training and clinical testing of artificial intelligence derived right atrial cardiovascular magnetic resonance measurements",
+   "title": "Sodium glucose co-transporter 2 inhibitors in heart failure with preserved ejection fraction: a systematic review and meta-analysis",
    "citations": 32,
    "year": 2022
   },
@@ -400,19 +415,29 @@
    "year": 2011
   },
   {
-   "title": "A systematic review of artificial intelligence tools for chronic pulmonary embolism on CT pulmonary angiography",
-   "citations": 31,
-   "year": 2024
-  },
-  {
-   "title": "Establishing minimally important differences for cardiac MRI end-points in pulmonary arterial hypertension",
+   "title": "Early safety and feasibility of a first-in-class biomimetic transcatheter aortic valve-DurAVR",
    "citations": 31,
    "year": 2023
   },
   {
-   "title": "Sodium glucose co-transporter 2 inhibitors in heart failure with preserved ejection fraction: a systematic review and meta-analysis",
-   "citations": 31,
+   "title": "Multimodality imaging for the evaluation and management of patients with long-term (durable) left ventricular assist devices: A clinical consensus statement of the European …",
+   "citations": 30,
+   "year": 2024
+  },
+  {
+   "title": "Management of asymptomatic severe aortic stenosis: a systematic review and meta-analysis",
+   "citations": 30,
    "year": 2022
+  },
+  {
+   "title": "Impact of age, sex and ethnicity on intra-cardiac flow components and left ventricular kinetic energy derived from 4D flow CMR",
+   "citations": 30,
+   "year": 2021
+  },
+  {
+   "title": "CT derived left atrial size identifies left heart disease in suspected pulmonary hypertension: derivation and validation of predictive thresholds",
+   "citations": 30,
+   "year": 2018
   },
   {
    "title": "The role of left ventricular deformation in the assessment of microvascular obstruction and intramyocardial haemorrhage",
@@ -420,23 +445,8 @@
    "year": 2017
   },
   {
-   "title": "Management of asymptomatic severe aortic stenosis: a systematic review and meta-analysis",
+   "title": "Age-and sex-specific reference values of biventricular flow components and kinetic energy by 4D flow cardiovascular magnetic resonance in healthy subjects",
    "citations": 29,
-   "year": 2022
-  },
-  {
-   "title": "CT derived left atrial size identifies left heart disease in suspected pulmonary hypertension: derivation and validation of predictive thresholds",
-   "citations": 29,
-   "year": 2018
-  },
-  {
-   "title": "Multimodality imaging for the evaluation and management of patients with long-term (durable) left ventricular assist devices: A clinical consensus statement of the European …",
-   "citations": 28,
-   "year": 2024
-  },
-  {
-   "title": "Early safety and feasibility of a first-in-class biomimetic transcatheter aortic valve-DurAVR",
-   "citations": 28,
    "year": 2023
   },
   {
@@ -445,14 +455,19 @@
    "year": 2022
   },
   {
-   "title": "Impact of age, sex and ethnicity on intra-cardiac flow components and left ventricular kinetic energy derived from 4D flow CMR",
-   "citations": 28,
-   "year": 2021
+   "title": "Development and validation of AI-derived segmentation of four-chamber cine cardiac magnetic resonance",
+   "citations": 27,
+   "year": 2024
   },
   {
-   "title": "Age-and sex-specific reference values of biventricular flow components and kinetic energy by 4D flow cardiovascular magnetic resonance in healthy subjects",
+   "title": "Age-associated changes in 4D flow CMR derived tricuspid valvular flow and right ventricular blood flow kinetic energy",
    "citations": 27,
-   "year": 2023
+   "year": 2020
+  },
+  {
+   "title": "The role of cardiovascular multimodality imaging in the evaluation of Anderson–Fabry disease: from early diagnosis to therapy monitoring: A clinical consensus statement of the …",
+   "citations": 26,
+   "year": 2025
   },
   {
    "title": "The importance of three dimensional coronary artery reconstruction accuracy when computing virtual fractional flow reserve from invasive angiography",
@@ -460,9 +475,14 @@
    "year": 2021
   },
   {
-   "title": "Age-associated changes in 4D flow CMR derived tricuspid valvular flow and right ventricular blood flow kinetic energy",
+   "title": "Cardiovascular magnetic resonance measures of aortic stiffness in asymptomatic patients with type 2 diabetes: association with glycaemic control and clinical outcomes",
    "citations": 26,
-   "year": 2020
+   "year": 2018
+  },
+  {
+   "title": "Strategies for expanding donors pool in heart transplantation",
+   "citations": 25,
+   "year": 2022
   },
   {
    "title": "Cardiovascular examination using hand-held cardiac ultrasound",
@@ -475,29 +495,14 @@
    "year": 2019
   },
   {
-   "title": "Cardiovascular magnetic resonance measures of aortic stiffness in asymptomatic patients with type 2 diabetes: association with glycaemic control and clinical outcomes",
-   "citations": 25,
-   "year": 2018
-  },
-  {
    "title": "A novel and practical screening tool for the detection of silent myocardial infarction in patients with type 2 diabetes",
    "citations": 25,
    "year": 2016
   },
   {
-   "title": "Development and validation of AI-derived segmentation of four-chamber cine cardiac magnetic resonance",
-   "citations": 24,
-   "year": 2024
-  },
-  {
    "title": "Artificial Intelligence framework with traditional computer vision and deep learning approaches for optimal automatic segmentation of left ventricle with scar",
    "citations": 24,
    "year": 2023
-  },
-  {
-   "title": "Strategies for expanding donors pool in heart transplantation",
-   "citations": 24,
-   "year": 2022
   },
   {
    "title": "Repeatability and sensitivity to change of non-invasive end points in PAH: the RESPIRE study",
@@ -507,11 +512,6 @@
   {
    "title": "Clinical translation of three-dimensional scar, diffusion tensor imaging, four-dimensional flow, and quantitative perfusion in cardiac MRI: a comprehensive review",
    "citations": 24,
-   "year": 2021
-  },
-  {
-   "title": "Myocardial inflammation and energetics by cardiac MRI: a review of emerging techniques",
-   "citations": 23,
    "year": 2021
   }
  ]
