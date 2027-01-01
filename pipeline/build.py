@@ -26,6 +26,7 @@ import json
 import math
 import re
 import shutil
+import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -39,6 +40,21 @@ DATA = ROOT / "data"
 CONTENT = ROOT / "content"
 SITE = yaml.safe_load((DATA / "site.yaml").read_text("utf-8"))
 DOMAIN = SITE["domain"].rstrip("/")
+
+
+def clean(path: str) -> str:
+    """Clean address for an output file: foo.html -> /foo, patients/index.html -> /patients/ (Cloudflare Pages maps them)."""
+    p = "/" + path.lstrip("/")
+    if p.endswith("/index.html"):
+        return p[:-10]
+    return p[:-5] if p.endswith(".html") else p
+
+
+def clean_links(text: str) -> str:
+    """Rewrite links to the site's own .html pages (written in content or data) to clean addresses."""
+    rx = r'href="(?:' + re.escape(DOMAIN) + r')?(/(?!static/)[^"#?]*\.html)([#?][^"]*)?"'
+    return re.sub(rx, lambda m: f'href="{clean(m.group(1))}{m.group(2) or ""}"', text)
+
 PUBS = json.loads((DATA / "publications.json").read_text("utf-8"))
 PAPERS = PUBS["papers"]
 BY_PMID = {p["pmid"]: p for p in PAPERS}
@@ -67,7 +83,7 @@ def _pslug(s: str) -> str:
 def press_card(it: dict, i: int, big: bool = False) -> str:
     d = dt.date.fromisoformat(str(it["date"]))
     snap = ROOT / "static" / "press" / f"{_pslug(it['outlet'] + '-' + it['title'])}.jpg"
-    img = (f'<img src="/static/press/{snap.name}" alt="" loading="lazy">' if snap.exists() and not it.get("no_snapshot")
+    img = (f'<img src="/static/press/{snap.name}" alt="{esc(it["title"])}" loading="lazy">' if snap.exists() and not it.get("no_snapshot")
            else f'<div class="clip-text"><b>{esc(it["outlet"])}</b><span>{esc(it["title"])}</span></div>')
     tilt = [-2.6, 1.8, -1.2, 2.4, -0.6, 1.1][i % 6]
     return (f'<a class="clipping{" big" if big else ""}" style="--tilt:{tilt}deg" href="{esc(it["url"])}" target="_blank" rel="noopener" data-story="{esc(it["story"])}">'
@@ -152,16 +168,17 @@ ICON = {
     "uea": '<svg viewBox="0 0 24 24"><path d="M12 2 1 8l11 6 9-4.9V16h2V8zM5 12.5V16c0 2 3.1 4 7 4s7-2 7-4v-3.5l-7 3.8z"/></svg>',
     "linkedin": '<svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4 0-3.2-1.95-3.2S12.8 13.5 12.8 15.1V21H9z"/></svg>',
     "youtube": '<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9L15.8 12z"/></svg>',
+    "scholar": '<svg viewBox="0 0 24 24"><path d="M12 2 1 9.5l4.5 3.1A7 7 0 0 1 12 9a7 7 0 0 1 6.5 3.6L23 9.5zM12 11a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>',
     "award": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>',
 }
 LOGO = '<img class="logo-mark" src="/static/img/logo-mark.png" alt="" width="44" height="44">'  # original 4D Lab heart-in-circle
 
-NAV = [("/", "Home"), (None, "Research", [("/research.html", "Research themes"), ("/structural-interventions.html", "Structural interventions"), ("/4d-flow-mri.html", "4D flow MRI")]), ("/team.html", "Team"),
-       ("/publications.html", "Publications"), ("/impact.html", "Impact"),
-       (None, "Partners", [("/collaborators.html", "Collaborators worldwide"), ("/funders.html", "Funders")]),
+NAV = [("/", "Home"), (None, "Research", [("/research", "Research themes"), ("/structural-interventions", "Structural interventions"), ("/4d-flow-mri", "4D flow MRI")]), ("/team", "Team"),
+       ("/publications", "Publications"), ("/impact", "Impact"),
+       (None, "Partners", [("/collaborators", "Collaborators worldwide"), ("/funders", "Funders")]),
        ("/patients/", "Patients"),
-       (None, "Study with us", [("/mres.html", "Masters of Research"), ("/phd.html", "PhD and fellowships")]),
-       ("/blog/", "Blog"), ("/media.html", "Media"), ("/contact.html", "Contact")]
+       (None, "Study with us", [("/mres", "Masters of Research"), ("/phd", "PhD and fellowships")]),
+       ("/blog/", "Blog"), ("/media", "Media"), ("/contact", "Contact")]
 
 # ---------------------------------------------------------------- schema.org
 ORG = {
@@ -188,10 +205,10 @@ PERSON = {
     "name": "Pankaj Garg",
     "honorificPrefix": "Dr",
     "honorificSuffix": SITE["pi"]["honorifics"],
-    "jobTitle": ["Associate Professor in Cardiovascular Medicine", "Honorary Consultant Cardiologist"],
+    "jobTitle": "Associate Professor in Cardiovascular Medicine and Consultant Cardiologist",
     "description": "Cardiologist and cardiac MRI and 4D flow MRI specialist in Norwich, UK. Founder of the Norwich 4D Lab at the University of East Anglia.",
     "image": DOMAIN + "/static/media/lab-3.jpg",
-    "url": DOMAIN + "/pankaj-garg.html",
+    "url": DOMAIN + "/pankaj-garg",
     "worksFor": [{"@type": "CollegeOrUniversity", "name": "University of East Anglia"}, {"@type": "Hospital", "name": "Norfolk and Norwich University Hospitals"}],
     "affiliation": {"@id": DOMAIN + "/#lab"},
     "alumniOf": ["University of Leeds", "University of Sheffield", "Moscow Medical Academy", "University of Dundee"],
@@ -201,7 +218,8 @@ PERSON = {
     "sameAs": ["https://orcid.org/" + SITE["pi"]["orcid"], "https://x.com/HeartinMagnet",
                "https://research-portal.uea.ac.uk/en/persons/pankaj-garg/",
                "https://www.ncbi.nlm.nih.gov/myncbi/1NQJa8wIuyFQa/bibliography/public/",
-               "https://www.researchgate.net/profile/Pankaj_Garg2"],
+               "https://www.researchgate.net/profile/Pankaj_Garg2",
+               "https://scholar.google.com/citations?user=sLtSJawAAAAJ"],
 }
 WEBSITE = {"@type": "WebSite", "@id": DOMAIN + "/#website", "url": DOMAIN + "/", "name": "Norwich 4D Lab",
            "publisher": {"@id": DOMAIN + "/#lab"}, "inLanguage": "en-GB"}
@@ -229,7 +247,7 @@ def chip(pmid: str) -> str:
     first = p["authors"][0].split()[0] if p["authors"] else ""
     label = f'{first}{" et al." if len(p["authors"]) > 1 else ""}, {esc(p["journal"])} {p["year"]}'
     return (f'<a class="cite" href="https://pubmed.ncbi.nlm.nih.gov/{pmid}/" target="_blank" rel="noopener" '
-            f'title="{esc(p["title"])}">{label}</a>')
+            f'title="{esc(p["title"])}">{label}<span class="visually-hidden"> (opens in new tab)</span></a>')
 
 
 def paper_li(p: dict, badge: bool = False) -> str:
@@ -261,7 +279,7 @@ def clip(name: str, caption: str | None = None, cls: str = "figure") -> str:
     except Exception:
         pass
     cap = caption or caps.get(name, "")
-    return (f'<figure class="{cls}"><video class="clip" autoplay muted loop playsinline preload="none" '
+    return (f'<figure class="{cls}"><video class="clip" muted loop playsinline preload="none" '
             f'poster="/static/media/{name}.webp" aria-label="{esc(cap)}"><source src="/static/media/{name}.mp4" type="video/mp4"></video>'
             f'<figcaption>{esc(cap)}</figcaption></figure>')
 
@@ -288,14 +306,15 @@ def blog_posts() -> list[dict]:
         meta, body = split_meta(f)
         meta["date"] = f.name[:10]
         meta["slug"] = f.stem[11:]
-        meta["url"] = f"/blog/{meta['slug']}.html"
+        meta["file"] = f"blog/{meta['slug']}.html"
+        meta["url"] = clean(meta["file"])
         meta["body"] = body
         posts.append(meta)
     return posts
 
 
 def post_card(m: dict) -> str:
-    poster = f'<img src="/static/media/{m["clip"]}.webp" alt="" loading="lazy">' if m.get("clip") else ""
+    poster = f'<img src="/static/media/{m["clip"]}.webp" alt="{esc(m["title"])}" loading="lazy">' if m.get("clip") else ""
     dd = dt.date.fromisoformat(m["date"]); d = f"{dd.day} {dd.strftime('%B %Y')}"
     return (f'<a class="post-card reveal" href="{m["url"]}"><div class="thumb">{poster}</div><div class="body">'
             f'<span class="pill" style="--c:{THEME_COLOUR.get(m.get("theme_key", ""), "#e0283e")}">{esc(m.get("theme", ""))}</span>'
@@ -419,7 +438,7 @@ def shortcode(m: re.Match) -> str:
             cites[p["theme"]] += p["citations"]
         cards = []
         for i, (t, c, _) in enumerate(THEMES):
-            cards.append(f'<a class="card theme-card reveal d{i % 4}" style="--c:{c}" href="/publications.html?theme={esc(t)}">'
+            cards.append(f'<a class="card theme-card reveal d{i % 4}" style="--c:{c}" href="/publications?theme={esc(t)}">'
                          f'<span class="pill" style="--c:{c}">{esc(t)}</span><div class="n" style="margin-top:14px">{counts[t]}<small>papers</small></div>'
                          f'<p>{esc(THEME_BLURB[t])}</p><span class="more">See the papers →</span></a>')
         return '<div class="grid-4">' + "".join(cards) + "</div>"
@@ -444,34 +463,98 @@ def split_meta(f: Path) -> tuple[dict, str]:
 
 
 # ---------------------------------------------------------------- layout
-def head(meta: dict) -> str:
+SUFFIX = " | Norwich 4D Lab"
+
+
+def fit_title(meta: dict) -> str:
+    """Keep <title> to about 60 characters: full suffix if it fits, then the short one, then none."""
+    t = meta.get("seo_title") or meta["title"]
+    if len(t) <= 60 or not t.endswith(SUFFIX):
+        return t
+    base = t[: -len(SUFFIX)]
+    return base + " | 4D Lab" if len(base) + 9 <= 60 else base
+
+
+def _text(s: str) -> str:
+    """Visible text of an HTML fragment, as a reader sees it."""
+    s = re.sub(r"</?(?:p|li|ul|ol|div|br|h[1-6]|figure|figcaption|table|tr|td|th)\b[^>]*>", " ", s)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s))).strip()
+
+
+def faq_items(body: str) -> list[dict]:
+    """Questions shown on the page (question-style h2s and <details>), each with its visible answer verbatim."""
+    qa = [(m.group(1), m.group(2)) for m in re.finditer(r"<details[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>", body, re.S)]
+    qa += [(m.group(1), m.group(2)) for m in
+           re.finditer(r"<h2[^>]*>([^<]*\?)</h2>(.*?)(?=<h2|<div class=\"callout\"|</section>)", body, re.S)]
+    out = []
+    for q, a in qa:
+        q, a = _text(q), _text(a)
+        if q and a:
+            out.append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}})
+    return out
+
+
+def page_schema(meta: dict, body: str, canon: str) -> list[dict]:
+    """Per-page structured data: breadcrumbs everywhere; MedicalWebPage and FAQPage on patient pages."""
     path = meta["path"]
-    canon = DOMAIN + "/" + ("" if path == "index.html" else path.replace("index.html", ""))
-    schema = {"@context": "https://schema.org", "@graph": [ORG, PERSON, WEBSITE] + (meta.get("schema") or [])}
+    name = meta.get("h1") or meta["title"].split(" | ")[0]
+    crumbs = [("Home", DOMAIN + "/")]
+    if path.startswith("patients/"):
+        crumbs.append(("Patients", DOMAIN + "/patients/"))
+    elif path.startswith("blog/"):
+        crumbs.append(("Blog", DOMAIN + "/blog/"))
+    if canon not in (u for _, u in crumbs):
+        crumbs.append((name, canon))
+    out = [{"@type": "BreadcrumbList", "@id": canon + "#breadcrumb",
+            "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(crumbs, 1)]}]
+    if path.startswith("patients/"):
+        mp = {"@type": "MedicalWebPage", "@id": canon + "#webpage", "url": canon, "name": fit_title(meta),
+              "description": render(meta["description"]), "inLanguage": "en-GB", "audience": {"@type": "Patient"},
+              "isPartOf": {"@id": DOMAIN + "/#website"}, "publisher": {"@id": DOMAIN + "/#lab"},
+              "breadcrumb": {"@id": canon + "#breadcrumb"}}
+        reviewed = meta.get("reviewed") or meta.get("date")
+        if reviewed:
+            mp["lastReviewed"] = reviewed
+        out.append(mp)
+        faq = faq_items(body)
+        if faq:
+            out.append({"@type": "FAQPage", "@id": canon + "#faq", "url": canon, "mainEntity": faq})
+    return out
+
+
+def head(meta: dict, body: str = "") -> str:
+    path = meta["path"]
+    canon = DOMAIN + clean(path)
+    noindex = meta.get("noindex")
+    graph = [ORG, PERSON, WEBSITE] + (meta.get("schema") or []) + ([] if noindex else page_schema(meta, body, canon))
+    schema = {"@context": "https://schema.org", "@graph": graph}
     img = DOMAIN + "/static/media/" + meta.get("og", "whole-heart-flow.webp")
     extra = meta.get("head", "")
+    title = fit_title(meta)
+    links = ('<meta name="robots" content="noindex">' if noindex else
+             f'<link rel="canonical" href="{canon}">\n<meta property="og:url" content="{canon}">')
     return f"""<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.classList.add('js')</script>
-<title>{esc(meta['title'])}</title>
+<title>{esc(title)}</title>
 <meta name="description" content="{esc(render(meta['description']))}">
-<link rel="canonical" href="{canon}">
+{links}
 <meta name="theme-color" content="#0d0607">
 <meta name="author" content="Norwich 4D Lab">
 <meta property="og:type" content="{meta.get('ogtype', 'website')}">
 <meta property="og:site_name" content="Norwich 4D Lab">
-<meta property="og:title" content="{esc(meta['title'])}">
+<meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(render(meta['description']))}">
-<meta property="og:url" content="{canon}">
 <meta property="og:image" content="{img}">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Norwich4DLab">
 <meta name="twitter:creator" content="@HeartinMagnet">
-<link rel="icon" href="/static/img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/static/img/logo.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/static/img/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/static/img/logo.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Norwich 4D Lab blog" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&display=swap" rel="stylesheet">
@@ -499,8 +582,8 @@ def header(active: str) -> str:
             links.append(a(*item))
     return f"""<header class="site-header"><div class="wrap">
 <a class="brand" href="/" aria-label="Norwich 4D Lab, home">{LOGO}<span><b>Norwich 4D Lab</b><small>Cardiovascular imaging research</small></span></a>
-<button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<nav class="nav" aria-label="Main">{"".join(links)}</nav>
+<button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+<nav class="nav" id="site-nav" aria-label="Main">{"".join(links)}</nav>
 </div></header>
 <main id="main">
 """
@@ -515,12 +598,12 @@ def footer() -> str:
 <div class="about"><a href="/" aria-label="Norwich 4D Lab, home"><img class="logo-full" src="/static/img/logo-full.png" alt="4DLAB, Advanced Quantitative Cardiac Solutions" width="200" height="183" loading="lazy"></a>
 <p>An award-winning cardiovascular imaging research lab at the University of East Anglia and the Norfolk and Norwich University Hospitals, founded in 2020 by Dr Pankaj Garg.</p>
 <div class="socials">{soc}</div></div>
-<div><h4>Research</h4><ul><li><a href="/research.html">Research themes</a></li><li><a href="/4d-flow-mri.html">4D flow MRI</a></li><li><a href="/publications.html">Publications</a></li><li><a href="/impact.html">Research impact</a></li><li><a href="/awards.html">Awards</a></li></ul></div>
-<div><h4>People</h4><ul><li><a href="/team.html">Team</a></li><li><a href="/pankaj-garg.html">Dr Pankaj Garg</a></li><li><a href="/mres.html">Masters of Research</a></li><li><a href="/phd.html">PhD and fellowships</a></li></ul></div>
-<div><h4>Public</h4><ul><li><a href="/patients/">For patients</a></li><li><a href="/blog/">Blog</a></li><li><a href="/media.html">Media</a></li><li><a href="/cardiology-research-norwich.html">Cardiology research in Norwich</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+<div><p class="foot-title">Research</p><ul><li><a href="/research">Research themes</a></li><li><a href="/4d-flow-mri">4D flow MRI</a></li><li><a href="/publications">Publications</a></li><li><a href="/impact">Research impact</a></li><li><a href="/awards">Awards</a></li></ul></div>
+<div><p class="foot-title">People</p><ul><li><a href="/team">Team</a></li><li><a href="/pankaj-garg">Dr Pankaj Garg</a></li><li><a href="/mres">Masters of Research</a></li><li><a href="/phd">PhD and fellowships</a></li></ul></div>
+<div><p class="foot-title">Public</p><ul><li><a href="/patients/">For patients</a></li><li><a href="/blog/">Blog</a></li><li><a href="/media">Media</a></li><li><a href="/cardiology-research-norwich">Cardiology research in Norwich</a></li><li><a href="/contact">Contact</a></li></ul></div>
 </div>
 <p class="disclaimer">The Norwich 4D Lab is a research group. Information on this website is general and educational and is not a substitute for advice from your own doctor. If you have chest pain at rest, sudden severe breathlessness or collapse, call 999.</p>
-<div class="legal"><span>© <span data-thisyear></span> Norwich 4D Lab · University of East Anglia · Norfolk and Norwich University Hospitals</span><span>Publications updated {upd} from <a href="https://www.ncbi.nlm.nih.gov/myncbi/1NQJa8wIuyFQa/bibliography/public/" target="_blank" rel="noopener">My NCBI</a> · <a href="/privacy.html">Privacy</a> · <a href="/sitemap.xml">Sitemap</a></span></div>
+<div class="legal"><span>© <span data-thisyear></span> Norwich 4D Lab · University of East Anglia · Norfolk and Norwich University Hospitals</span><span>Publications updated {upd} from <a href="https://www.ncbi.nlm.nih.gov/myncbi/1NQJa8wIuyFQa/bibliography/public/" target="_blank" rel="noopener">My NCBI</a> · <a href="/privacy">Privacy</a> · <a href="/sitemap.xml">Sitemap</a></span></div>
 </div></footer>
 <script src="/static/js/main.js?v={BUILD_ID}" defer></script>
 </body></html>
@@ -528,7 +611,7 @@ def footer() -> str:
 
 
 def page(meta: dict, body: str) -> str:
-    return head(meta) + header(meta.get("nav", "/" + meta["path"])) + body + footer()
+    return clean_links(head(meta, body) + header(clean(meta.get("nav", meta["path"]))) + body + footer())
 
 
 def write(path: str, text: str) -> None:
@@ -544,8 +627,8 @@ def publications_page() -> tuple[dict, str]:
     opts = "".join(f'<option value="{esc(t)}">{esc(t)} ({counts[t]})</option>' for t, _, _ in THEMES if counts[t])
     yopts = "".join(f'<option value="{y}">{y}</option>' for y in yrs)
     items = "".join(paper_li(p, badge=True) for p in PAPERS)
-    meta = {"title": f"Publications: {STATS['papers']} papers in cardiac MRI and 4D flow | Norwich 4D Lab",
-            "description": f"All {STATS['papers']} peer-reviewed papers from Dr Pankaj Garg and the Norwich 4D Lab: 4D flow MRI, heart failure, valve disease and AI. Updated daily from PubMed.",
+    meta = {"title": f"Publications: {STATS['papers']} papers in cardiac MRI and 4D flow | 4D Lab",
+            "description": f"All {STATS['papers']} peer-reviewed papers from Dr Pankaj Garg and the Norwich 4D Lab: 4D flow MRI, heart failure, valve disease and AI, updated from PubMed.",
             "path": "publications.html",
             "head": '<script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script><script src="/static/js/altmetric.js?v=' + BUILD_ID + '" defer></script>'}
     body = f"""<section class="page-hero"><canvas aria-hidden="true"></canvas><div class="wrap">
@@ -627,7 +710,7 @@ def blog_post_page(m: dict) -> tuple[dict, str]:
            "image": DOMAIN + f"/static/media/{m.get('clip', 'whole-heart-flow')}.webp",
            "citation": [{"@type": "ScholarlyArticle", "name": p["title"], "url": paper_url(p),
                          "datePublished": p["date"], "isPartOf": p["journal_full"]} for p in ps]}
-    meta = {"title": f'{m["title"]} | Norwich 4D Lab', "description": m["description"], "path": m["url"].lstrip("/"),
+    meta = {"title": f'{m["title"]} | Norwich 4D Lab', "description": m["description"], "path": m["file"], "seo_title": m.get("seo_title"),
             "nav": "/blog/", "ogtype": "article", "og": f'{m.get("clip", "whole-heart-flow")}.webp', "schema": [art]}
     refs = "".join(f'<li>{authors_short(p, 3)}. {esc(p["title"])} <i>{esc(p["journal"])}</i> {p["year"]}. '
                    f'<a href="{paper_url(p)}" target="_blank" rel="noopener">Read the paper</a></li>' for p in ps)
@@ -664,15 +747,43 @@ def llms_txt() -> str:
              f"Publications: {STATS['papers']} peer-reviewed papers, {STATS['citations']:,} citations (Google Scholar, {SCHOLAR['fetched'] if SCHOLAR else PUBS['updated'][:10]}).",
              "Awards: NNUH Staff Awards winners twice (Research Team Award, November 2022; Research and Innovation Award, November 2026); student Young Investigator awards from BSCMR, BSE and the British Heart Valve Society.",
              "", "## Key pages", ""]
-    for path, label in [("/", "Home"), ("/pankaj-garg.html", "Dr Pankaj Garg, cardiologist and 4D flow MRI researcher"),
-                        ("/4d-flow-mri.html", "4D flow MRI in Norwich"), ("/research.html", "Research themes"),
-                        ("/publications.html", "All publications"), ("/impact.html", "Research impact"),
-                        ("/patients/", "Patient information on cardiac MRI"), ("/mres.html", "Masters of Research"),
-                        ("/phd.html", "PhD opportunities"), ("/awards.html", "Awards"), ("/blog/", "Blog")]:
+    for path, label in [("/", "Home"), ("/pankaj-garg", "Dr Pankaj Garg, cardiologist and 4D flow MRI researcher"),
+                        ("/4d-flow-mri", "4D flow MRI in Norwich"), ("/research", "Research themes"),
+                        ("/publications", "All publications"), ("/impact", "Research impact"),
+                        ("/patients/", "Patient information on cardiac MRI"), ("/mres", "Masters of Research"),
+                        ("/phd", "PhD opportunities"), ("/awards", "Awards"), ("/blog/", "Blog")]:
         lines.append(f"- [{label}]({DOMAIN}{path})")
     lines += ["", "## Most-cited papers", ""]
     lines += [f"- {p['title']} {p['journal']} {p['year']}. {paper_url(p)}" for p in top]
     return "\n".join(lines) + "\n"
+
+
+def lastmod(f: Path) -> str:
+    """Date of the source file's last git commit; the build date if git has no record of it."""
+    try:
+        d = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(f)], cwd=ROOT,
+                           capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        d = ""
+    return d or TODAY.isoformat()
+
+
+def not_found_page() -> tuple[dict, str]:
+    meta = {"title": "Page not found | Norwich 4D Lab", "description": "This page could not be found on the Norwich 4D Lab website.",
+            "path": "404.html", "nav": "", "noindex": True}
+    body = """<section class="page-hero"><canvas aria-hidden="true"></canvas><div class="wrap">
+<span class="eyebrow">Error 404</span><h1>Page not found</h1>
+<p class="lead">This page may have moved or no longer exists.</p>
+<div class="btn-row"><a class="btn btn-primary" href="/">Home</a><a class="btn btn-ghost" href="/patients/">For patients</a><a class="btn btn-ghost" href="/research">Our research</a></div>
+</div></section>"""
+    return meta, body
+
+
+def webmanifest() -> str:
+    return json.dumps({"name": "Norwich 4D Lab", "short_name": "4D Lab", "start_url": "/", "display": "browser",
+                       "background_color": "#0d0607", "theme_color": "#0d0607",
+                       "icons": [{"src": "/static/img/favicon.png", "sizes": "64x64", "type": "image/png"},
+                                 {"src": "/static/img/logo.png", "sizes": "512x512", "type": "image/png"}]}, indent=1)
 
 
 # ---------------------------------------------------------------- main
@@ -699,7 +810,7 @@ def main() -> None:
         meta, body = split_meta(f)
         meta.setdefault("path", f.name)
         write(meta["path"], page(meta, render(body)))
-        urls.append((meta["path"], meta.get("lastmod", TODAY.isoformat())))
+        urls.append((meta["path"], meta.get("lastmod") or lastmod(f)))
 
     m, b = publications_page(); write(m["path"], page(m, b)); urls.append((m["path"], PUBS["updated"][:10]))
     m, b = blog_index(); write(m["path"], page(m, b)); urls.append((m["path"], POSTS[0]["date"] if POSTS else TODAY.isoformat()))
@@ -709,15 +820,22 @@ def main() -> None:
     (OUT / "static" / "data").mkdir(parents=True, exist_ok=True)
     (OUT / "static" / "data" / "collab.json").write_text(json.dumps(COLLAB, ensure_ascii=False), "utf-8")
     (OUT / "static" / "data" / "impact.json").write_text(json.dumps(impact_data(), ensure_ascii=False), "utf-8")
+    m, b = not_found_page(); write(m["path"], page(m, b))
+    # IndexNow key file at the site root, where search engines look for it by default
+    for k in (ROOT / "static").glob("*.txt"):
+        if re.fullmatch(r"[0-9a-f]{32}", k.stem):
+            shutil.copy(k, OUT / k.name)
+    shutil.copy(ROOT / "static" / "img" / "favicon.ico", OUT / "favicon.ico")
+    write("site.webmanifest", webmanifest())
     write("feed.xml", feed())
     write("llms.txt", llms_txt())
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
-    sm = "".join(f"<url><loc>{DOMAIN}/{'' if u == 'index.html' else u.replace('index.html', '')}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
+    sm = "".join(f"<url><loc>{DOMAIN}{clean(u)}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     # Cloudflare Pages: long cache for media, short for pages.
     write("_headers", "/static/media/*\n  Cache-Control: public, max-age=31536000, immutable\n/static/*\n  Cache-Control: public, max-age=86400\n")
     # Old Weebly addresses keep their search ranking by redirecting permanently.
-    write("_redirects", "/mres-programme.html /mres.html 301\n/news.html /blog/ 301\n")
+    write("_redirects", "/mres-programme.html /mres 301\n/news.html /blog/ 301\n")
     print(f"built {len(urls)} pages · {STATS['papers']} papers · {STATS['citations']:,} citations · {len(POSTS)} posts")
 
 

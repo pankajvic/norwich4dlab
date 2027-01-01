@@ -22,9 +22,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }     # full history: sitemap lastmod is each page's last commit date
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
+
+      - name: Remember where this run started (IndexNow reports only what changed since)
+        id: base
+        run: |
+          BASE="${{ github.event.before }}"
+          [ "${{ github.event_name }}" = push ] && [ -n "$BASE" ] || BASE=$(git rev-parse HEAD)
+          echo "sha=$BASE" >> "$GITHUB_OUTPUT"
 
       - name: Read citations from Google Scholar (keeps the last figures if blocked)
         if: github.event_name != 'push'
@@ -66,17 +74,14 @@ jobs:
           git commit -q -m "site build $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" deploy
 
-      - name: "Tell search engines via IndexNow (Bing, Yandex, Seznam, Naver)"
+      - name: "Tell search engines via IndexNow (Bing, Yandex, Seznam, Naver): only the pages that changed"
         run: |
           KEY=$(basename static/*.txt .txt)
-          URLS=$(python - <<'EOF'
-          import json,re
-          sm=open('site/sitemap.xml').read()
-          print(json.dumps(re.findall(r'<loc>([^<]+)</loc>',sm)[:200]))
-          EOF
-          )
+          URLS=$(python pipeline/indexnow_urls.py "${{ steps.base.outputs.sha }}")
+          echo "IndexNow: $URLS"
+          [ "$URLS" = "[]" ] && exit 0
           curl -s -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' \
-            -d "{\"host\":\"www.norwich4dlab.com\",\"key\":\"$KEY\",\"keyLocation\":\"https://www.norwich4dlab.com/static/$KEY.txt\",\"urlList\":$URLS}" || true
+            -d "{\"host\":\"www.norwich4dlab.com\",\"key\":\"$KEY\",\"keyLocation\":\"https://www.norwich4dlab.com/$KEY.txt\",\"urlList\":$URLS}" || true
 
   # When fewer than 7 posts are queued, draft more with Claude and open a pull request for review.
   top-up-blog:

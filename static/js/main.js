@@ -7,8 +7,10 @@
 
   /* Menu and dropdowns */
   const toggle = $('.menu-toggle'), nav = $('.nav');
-  toggle && toggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('open'); toggle.setAttribute('aria-expanded', open);
+  const setMenu = open => { nav.classList.toggle('open', open); toggle.setAttribute('aria-expanded', open); };
+  toggle && toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  toggle && document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); toggle.focus(); }
   });
   $$('.drop > button').forEach(b => b.addEventListener('click', () => {
     const d = b.parentElement, open = d.classList.toggle('open'); b.setAttribute('aria-expanded', open);
@@ -32,17 +34,27 @@
   }), { threshold: .4 });
   $$('[data-count]').forEach(el => cio.observe(el));
 
+  /* Pause and play for moving content (WCAG 2.2.2): the hero heart, the rotating words and the other canvases */
+  let paused = false; const resumers = [];
+  const mt = $('.motion-toggle');
+  mt && mt.addEventListener('click', () => {
+    paused = !paused; mt.setAttribute('aria-pressed', paused); mt.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+    if (!paused) resumers.forEach(f => f());
+  });
+
   /* Word rotator */
   const rot = $('.rotator');
   if (rot) { const w = rot.dataset.words.split('|'); let i = 0; const set = () => rot.innerHTML = '<span>' + w[i] + '</span>'; set();
-    if (!reduce) setInterval(() => { i = (i + 1) % w.length; set(); }, 2800); }
+    if (!reduce) setInterval(() => { if (paused) return; i = (i + 1) % w.length; set(); }, 2800); }
 
-  /* Run an animation only while its canvas is on screen and the tab is visible */
+  /* Run an animation only while its canvas is on screen, the tab is visible and motion is not paused */
   const animate = (canvas, frame) => {
     let on = false, raf = 0;
-    const loop = t => { frame(t); if (on && !reduce) raf = requestAnimationFrame(loop); };
-    new IntersectionObserver(([e]) => { on = e.isIntersecting && !document.hidden; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(loop); }).observe(canvas);
-    document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); on = !document.hidden; if (on) raf = requestAnimationFrame(loop); });
+    const loop = t => { frame(t); if (on && !reduce && !paused) raf = requestAnimationFrame(loop); };
+    const start = () => { cancelAnimationFrame(raf); if (on && !paused) raf = requestAnimationFrame(loop); };
+    new IntersectionObserver(([e]) => { on = e.isIntersecting && !document.hidden; start(); }).observe(canvas);
+    document.addEventListener('visibilitychange', () => { on = !document.hidden; start(); });
+    resumers.push(start);
     frame(performance.now());
   };
   const fit = (c, ctx) => { const d = DPR(); const W = c.clientWidth, H = c.clientHeight; c.width = W * d; c.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); return [W, H]; };
@@ -158,10 +170,12 @@
       ctx.strokeStyle = gr; ctx.lineWidth = 2; ctx.shadowColor = 'rgba(255,60,80,.9)'; ctx.shadowBlur = 8; ctx.stroke(); ctx.shadowBlur = 0; });
   });
 
-  /* Looping MRI clips: load and play only when visible */
+  /* Looping MRI clips: load when near the screen, play only while visible, pause when off screen */
+  const lio = new IntersectionObserver(es => es.forEach(e => { const v = e.target;
+    if (e.isIntersecting) { if (v.preload === 'none') { v.preload = 'auto'; v.load(); } lio.unobserve(v); } }), { rootMargin: '300px' });
   const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target;
-    if (e.isIntersecting) { if (v.preload === 'none') { v.preload = 'auto'; v.load(); } if (!reduce) v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '200px' });
-  $$('video.clip').forEach(v => vio.observe(v));
+    if (e.isIntersecting) { if (!reduce) v.play().catch(() => {}); } else v.pause(); }), { threshold: .2 });
+  $$('video.clip').forEach(v => { lio.observe(v); vio.observe(v); });
 
   /* YouTube: show a thumbnail until clicked, then load the privacy-enhanced player */
   $$('lite-youtube').forEach(el => el.querySelector('a').addEventListener('click', e => { e.preventDefault();

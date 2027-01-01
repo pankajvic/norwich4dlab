@@ -16,22 +16,23 @@ socials:
   - {label: "Pankaj Garg on X", url: "https://x.com/HeartinMagnet", icon: x, handle: "@HeartinMagnet"}
   - {label: "Publications on PubMed (My NCBI)", url: "https://www.ncbi.nlm.nih.gov/myncbi/1NQJa8wIuyFQa/bibliography/public/", icon: pubmed}
   - {label: "ORCID", url: "https://orcid.org/0000-0002-5483-169X", icon: orcid}
+  - {label: "Pankaj Garg on Google Scholar", url: "https://scholar.google.com/citations?user=sLtSJawAAAAJ", icon: scholar}
   - {label: "UEA research profile", url: "https://research-portal.uea.ac.uk/en/persons/pankaj-garg/", icon: uea}
   - {label: "UEA 4D Lab page", url: "https://www.uea.ac.uk/groups-and-centres/metabolic-health/cardio-respiratory/4d-lab", icon: uea}
 
 pi:
   name: Dr Pankaj Garg
   honorifics: MD (Hons), PGCME, PhD, MRCP, FHEA, FESC, FRCP
-  role: Associate Professor in Cardiovascular Medicine, University of East Anglia
-  role2: Honorary Consultant Cardiologist, Norfolk and Norwich University Hospitals
+  role: Associate Professor in Cardiovascular Medicine and Consultant Cardiologist
+  role2: University of East Anglia and Norfolk and Norwich University Hospitals
   photo: pankaj-garg.jpg
   orcid: 0000-0002-5483-169X
   gmc: "6077219"
 
 team:
-  - {name: Dr Pankaj Garg, role: "Founder and Clinical Lead, 4D Lab", detail: "Associate Professor in Cardiovascular Medicine, UEA; Honorary Consultant Cardiologist, NNUH.", photo: head-pankaj.jpg, link: /pankaj-garg.html}
+  - {name: Dr Pankaj Garg, role: "Founder and Clinical Lead, 4D Lab", detail: "Associate Professor in Cardiovascular Medicine and Consultant Cardiologist, UEA and NNUH.", photo: head-pankaj.jpg, link: /pankaj-garg}
   - {name: Dr Chris Sawh, role: "Clinical Lead for Invasive Haemodynamics", detail: "Interventional cardiologist trained in advanced coronary procedures in Sheffield and in invasive haemodynamics in Toronto. Leads right heart and pressure-volume loop studies at NNUH.", photo: head-chris-sawh.jpg}
-  - {name: Dr Gareth Matthews, role: "Associate Professor in Electrophysiology", detail: "Associate Professor in Electrophysiology at UEA. Combines cardiac MRI with electroanatomical mapping to improve atrial fibrillation ablation.", photo: head-gareth.jpg, link: /gareth-matthews.html}
+  - {name: Dr Gareth Matthews, role: "Associate Professor in Electrophysiology", detail: "Associate Professor in Electrophysiology at UEA. Combines cardiac MRI with electroanatomical mapping to improve atrial fibrillation ablation.", photo: head-gareth.jpg, link: /gareth-matthews}
   - {name: Dr Hilmar Spohr, role: "Consultant Radiologist, app development lead", detail: "Radiologist with interests in chest, cardiac and neuro-imaging. Developed the CMR Guide app for Android and iOS with the BSCMR.", photo: head-hilmar-spohr.jpg}
   - {name: Dr Alisdair Ryding, role: "Consultant Interventional Cardiologist", detail: "Academic interventional cardiologist supporting the lab's invasive and coronary physiology research at NNUH."}
   - {name: Dr Ciaran Grafton-Clarke, role: "BHF Clinical Research Training Fellow", detail: "PhD on pulmonary artery flow in pulmonary hypertension, funded by a British Heart Foundation fellowship.", photo: head-ciaran.jpg}

@@ -3,6 +3,15 @@
    Data: /static/data/collab.json (rebuilt daily from PubMed affiliations) and
    world-atlas country outlines. */
 (async () => {
+  // d3, topojson and globe.gl load only when the globe or the Europe map comes near the screen
+  const target = document.querySelector('#globe, #europemap');
+  if (target && 'IntersectionObserver' in window) await new Promise(resolve => {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); resolve(); } }, { rootMargin: '600px' });
+    io.observe(target);
+  });
+  const load = src => new Promise((resolve, reject) => { const s = document.createElement('script'); s.src = src; s.onload = resolve; s.onerror = reject; document.head.appendChild(s); });
+  await Promise.all([load('https://cdn.jsdelivr.net/npm/d3@7'), load('https://cdn.jsdelivr.net/npm/topojson-client@3')]);
+  await load('https://cdn.jsdelivr.net/npm/globe.gl@2').catch(() => {});
   const d = await (await fetch('/static/data/collab.json')).json();
   const world = await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')).json();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

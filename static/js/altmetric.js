@@ -84,6 +84,7 @@
     // cumulative attention by the year each paper was published
     const years = d.years, perYear = years.map(y => rows.filter(r => r.p.y === y).reduce((a, r) => a + (r.info.score || 0), 0));
     let run = 0; const cum = perYear.map(v => (run += v));
+    await (window.plotlyReady || Promise.resolve());
     Plotly.newPlot('alt-cum', [{ x: years, y: cum, type: 'scatter', mode: 'lines', fill: 'tozeroy', line: { color: '#e8b04b', width: 2, shape: 'spline', smoothing: .4 },
       fillcolor: '#e8b04b33', hovertemplate: 'Papers published up to %{x}: <b>%{y:,.0f}</b> attention<extra></extra>' }],
       { ...base, margin: { l: 56, r: 12, t: 8, b: 36 }, hovermode: 'x', showlegend: false,

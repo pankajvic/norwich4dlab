@@ -1,6 +1,15 @@
 /* Research impact: simple 2D charts (Plotly basic). Data: /static/data/impact.json, rebuilt daily. */
+// Plotly loads only when the charts come near the screen; altmetric.js waits on the same promise.
+window.plotlyReady = new Promise(resolve => {
+  const el = document.getElementById('cites-cum') || document.querySelector('.plot2d');
+  const load = () => { const s = document.createElement('script'); s.src = 'https://cdn.plot.ly/plotly-basic-2.35.2.min.js'; s.onload = resolve; document.head.appendChild(s); };
+  if (!el || !('IntersectionObserver' in window)) return load();
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '600px' });
+  io.observe(el);
+});
 (async () => {
   const d = await (await fetch('/static/data/impact.json')).json();
+  await window.plotlyReady;
   const ink = '#f6ecec', muted = '#a88e90', grid = 'rgba(255,190,195,.12)';
   const fmt = n => Math.round(n).toLocaleString('en-GB');
   const cfg = { displaylogo: false, responsive: true, displayModeBar: false };
@@ -28,7 +37,7 @@
     const rows = d.themes.map((t, i) => [t, values[i], d.colours[i]]).sort((a, b) => b[1] - a[1]);
     const max = rows[0][1] || 1;
     document.getElementById(id).innerHTML = '<div class="hbars">' + rows.map(([t, v, c]) =>
-      `<a class="hbar" href="/publications.html?theme=${encodeURIComponent(t)}"><span>${t}</span><div><i style="width:${Math.max(1.5, 100 * v / max)}%;background:${c}"></i></div><b>${fmt(v)}</b></a>`).join('') + '</div>';
+      `<a class="hbar" href="/publications?theme=${encodeURIComponent(t)}"><span>${t}</span><div><i style="width:${Math.max(1.5, 100 * v / max)}%;background:${c}"></i></div><b>${fmt(v)}</b></a>`).join('') + '</div>';
   };
   hbars('theme-papers', d.theme_papers);
   hbars('theme-cites', d.theme_cites);
