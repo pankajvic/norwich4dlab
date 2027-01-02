@@ -1,9 +1,9 @@
 {
  "source": "https://scholar.google.com/citations?hl=en&user=sLtSJawAAAAJ",
- "fetched": "2027-01-01",
- "total": 10625,
+ "fetched": "2027-01-02",
+ "total": 10639,
  "since_label": "Since 2022",
- "since": 8898,
+ "since": 8092,
  "per_year": {
   "2015": 33,
   "2016": 98,
@@ -15,28 +15,29 @@
   "2022": 1160,
   "2023": 1241,
   "2024": 1678,
-  "2025": 1919,
-  "2026": 2007
+  "2025": 1920,
+  "2026": 2020,
+  "2027": 35
  },
  "papers": [
   {
    "title": "Cardiac T1 mapping and extracellular volume (ECV) in clinical practice: a comprehensive review",
-   "citations": 1233,
+   "citations": 1234,
    "year": 2016
   },
   {
    "title": "Risk factors associated with post− COVID-19 condition: a systematic review and meta-analysis",
-   "citations": 1117,
+   "citations": 1120,
    "year": 2023
   },
   {
    "title": "Cardiac biomarkers of acute coronary syndrome: from history to high-sensitivity cardiac troponin",
-   "citations": 511,
+   "citations": 512,
    "year": 2017
   },
   {
    "title": "4D Flow cardiovascular magnetic resonance consensus statement: 2023 update",
-   "citations": 458,
+   "citations": 460,
    "year": 2023
   },
   {
@@ -61,7 +62,7 @@
   },
   {
    "title": "Assessing myocardial extracellular volume by T1 mapping to distinguish hypertrophic cardiomyopathy from athlete’s heart",
-   "citations": 181,
+   "citations": 182,
    "year": 2016
   },
   {
@@ -106,7 +107,7 @@
   },
   {
    "title": "Left ventricular thrombus formation in myocardial infarction is associated with altered left ventricular blood flow energetics",
-   "citations": 107,
+   "citations": 108,
    "year": 2019
   },
   {
@@ -315,14 +316,14 @@
    "year": 2021
   },
   {
-   "title": "The role of cardiac MRI in the management of ventricular arrhythmias in ischaemic and non-ischaemic dilated cardiomyopathy",
-   "citations": 42,
-   "year": 2019
-  },
-  {
    "title": "Machine learning cardiac-MRI features predict mortality in newly diagnosed pulmonary arterial hypertension",
    "citations": 41,
    "year": 2022
+  },
+  {
+   "title": "The role of cardiac MRI in the management of ventricular arrhythmias in ischaemic and non-ischaemic dilated cardiomyopathy",
+   "citations": 41,
+   "year": 2019
   },
   {
    "title": "Myocardial T1-mapping and extracellular volume in pulmonary arterial hypertension: a systematic review and meta-analysis",
@@ -490,6 +491,11 @@
    "year": 2022
   },
   {
+   "title": "Clinical translation of three-dimensional scar, diffusion tensor imaging, four-dimensional flow, and quantitative perfusion in cardiac MRI: a comprehensive review",
+   "citations": 25,
+   "year": 2021
+  },
+  {
    "title": "Clinical evaluation of two dark blood methods of late gadolinium quantification of ischemic scar",
    "citations": 25,
    "year": 2019
@@ -505,12 +511,7 @@
    "year": 2023
   },
   {
-   "title": "Repeatability and sensitivity to change of non-invasive end points in PAH: the RESPIRE study",
-   "citations": 24,
-   "year": 2021
-  },
-  {
-   "title": "Clinical translation of three-dimensional scar, diffusion tensor imaging, four-dimensional flow, and quantitative perfusion in cardiac MRI: a comprehensive review",
+   "title": "Myocardial inflammation and energetics by cardiac MRI: a review of emerging techniques",
    "citations": 24,
    "year": 2021
   }
